@@ -6,7 +6,7 @@ Marwan Khater gathers what a business needs with the client's team, writes a spe
 
 Main skills:
 - AI agents: tool calling, structured outputs, guardrails and evaluation, in Arabic and English
-- Odoo ERP 16 to 20: custom modules, implementation, data migration, Egyptian accounting (VAT Form 10, withholding tax Form 41), HR, attendance and payroll
+- Odoo ERP 16 to 20: custom modules by inheritance only, OWL screens, porting to Odoo 20, implementation, data migration, Egyptian accounting (VAT Form 10, withholding tax Form 41), HR, attendance and payroll
 - RAG: vector and keyword search in PostgreSQL, reranking, LangGraph, Ragas evaluation
 - Automation and integrations: WhatsApp agents, voice agents, fingerprint devices, POS pipelines, ETL
 - Python, FastAPI, PostgreSQL, pgvector, SQL Server, Docker, GitHub Actions, Next.js
@@ -20,6 +20,10 @@ Each demo is rebuilt from a system that reached production, and runs with sample
 - [AI ordering agent for a restaurant](https://marwankhater.github.io/demos/restaurant-agent/): customers order on WhatsApp in plain Arabic and the confirmed order reaches the kitchen screen.
 - [WhatsApp booking agent](https://marwankhater.github.io/demos/booking-agent/): customers pick a free slot on WhatsApp and the booking is created in the ERP after they confirm.
 - [Voice AI agent for customer calls](https://marwankhater.github.io/demos/voice-agent/): a sample call where the agent answers general questions by voice in Egyptian Arabic.
+
+## Case study
+
+- [One HR, attendance and payroll system for a supermarket chain](https://marwankhater.github.io/case-studies/supermarket-erp/): live for nine branches and a head office on Odoo 19 ([in Arabic](https://marwankhater.github.io/ar/case-studies/supermarket-erp/)).
 
 ## Open source
 
