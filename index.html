@@ -55,6 +55,9 @@
   .bar nav a.cv { color: var(--ink); font-weight: 600; border: 1px solid #5E6876; border-radius: 8px; padding: 0 14px; }
   .bar nav a.cv:hover { border-color: var(--gold); }
 
+  .more { margin: 16px 0 0; font-size: 16px; }
+  .tools { margin: 18px 0 0; font-size: 16px; color: var(--body); }
+  .tools b { color: var(--ink); }
   /* intro */
   .intro { padding-block: 64px 24px; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 0 40px; align-items: start; }
   .intro .face { grid-row: 1 / span 2; }
@@ -170,8 +173,13 @@
     body { font-size: 16px; }
     .bar nav { gap: 16px; }
     .bar nav a.hide-s { display: none; }
-    .intro { grid-template-columns: 1fr; gap: 20px; padding-block: 32px 32px; }
-    .intro .face { width: 96px; height: 120px; border-radius: 12px; }
+    .intro { grid-template-columns: 88px minmax(0, 1fr); gap: 0 16px; padding-block: 28px 32px; }
+    .intro > div:not(.links) { display: contents; }
+    .intro .face { grid-row: 1 / span 4; width: 88px; height: 110px; border-radius: 12px; }
+    .intro h1, .intro .ar-name, .intro .role, .intro .where { grid-column: 2; }
+    .intro h1 { font-size: 32px; }
+    .intro .summary, .intro .links { grid-column: 1 / -1; }
+    .links { margin-top: 18px; }
     .summary { font-size: 17px; }
     .actions .btn { flex: 1 1 100%; }
     .role { font-size: 18px; }
@@ -200,7 +208,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar"><div class="wrap">
   <a class="me" href="./">Marwan Khater</a>
-  <nav aria-label="Sections"><a href="#demos">Demos</a><a href="#work" class="hide-xs">Work</a><a href="#experience" class="hide-s">Experience</a><a href="#skills" class="hide-s">Skills</a><a href="#contact" class="hide-s">Contact</a><a href="ar/" lang="ar" hreflang="ar">العربية</a><a class="cv" href="assets/Marwan_Khater_CV.pdf" target="_blank" rel="noopener">CV</a></nav>
+  <nav aria-label="Sections"><a href="#demos">Demos</a><a href="#work" class="hide-xs">Work</a><a href="#experience" class="hide-s">Experience</a><a href="#contact" class="hide-s">Contact</a><a href="ar/" lang="ar" hreflang="ar">العربية</a><a class="cv" href="assets/Marwan_Khater_CV.pdf" target="_blank" rel="noopener">CV</a></nav>
 </div></header>
 
 <main id="main">
@@ -215,8 +223,8 @@
     </div>
     <div class="links">
         <div class="actions">
-          <a class="btn main" href="mailto:marwanashraf410@gmail.com">Email me</a>
-          <a class="btn" href="#demos">Try the live demos</a>
+          <a class="btn main" href="#demos">Try the live demos</a>
+          <a class="btn" href="mailto:marwanashraf410@gmail.com">Email me</a>
         </div>
         <p class="elsewhere"><a href="https://www.linkedin.com/in/marwan-khater-811660219/" rel="noopener">LinkedIn</a><a href="https://github.com/Marwankhater" rel="noopener">GitHub</a><a href="https://wa.me/201202853088?text=Hi%20Marwan%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20talk." rel="noopener">WhatsApp</a><a href="assets/Marwan_Khater_CV.pdf" target="_blank" rel="noopener">View CV</a></p>
       </div>
@@ -246,6 +254,7 @@
         <li><b>AI agents that work with the ERP</b><span>WhatsApp and phone agents that answer from live data and write back to the system, with checks before every action.</span></li>
         <li><b>Full-stack and mobile</b><span>Python backends, REST APIs, Next.js web apps, and Android and iPhone apps.</span></li>
       </ul>
+      <p class="tools"><b>Tools I use:</b> Python, FastAPI, PostgreSQL, pgvector, LangGraph, Ragas, Odoo 16 to 20, OWL, SQL Server, Docker, GitHub Actions, Nginx, Next.js, React, PyTorch, OpenCV.</p>
     </div>
   </div></section>
 
@@ -294,34 +303,14 @@
     <h2 id="h-exp">Experience</h2>
     <div class="body">
       <ul class="jobs">
-        <li class="job"><h3>Senior AI Solutions Engineer</h3><span class="when">2026 to now</span><span class="at">AR-Corporates, Cairo</span>
-          <ul><li>Oversee every client project the company takes on, from scoping to handover, and lead the implementation. All reached production.</li><li>Took company-wide Odoo 19 ERPs from requirements and specs to go-live with each client’s team.</li><li>Integrated fingerprint devices and the point of sale with the ERP, with daily sales reconciliation, a nightly price collector and, in the first phase, GPS tracking.</li><li>Set up Egyptian tax accounting and built a corporate website in Next.js.</li></ul></li>
-        <li class="job"><h3>AI Solutions Engineer, freelance and consulting</h3><span class="when">2025 to now</span><span class="at">Remote</span>
-          <ul><li>ERP systems for a cinema, a library and retail shops, each from requirements to go-live.</li><li>AI agents for WhatsApp and phone calls that work with the client’s ERP, all of which reached production.</li><li>Company websites and mobile apps.</li></ul></li>
-        <li class="job"><h3>AI Engineer and Odoo Developer</h3><span class="when">2026</span><span class="at">EISAC Automation, a Siemens Authorized Partner, Cairo</span>
-          <ul><li>Developed and customized the company’s Odoo ERP systems.</li><li>Built a WhatsApp agent that answers management from the ERP, with summaries and alerts.</li><li>Built an AI assistant inside Odoo with conversation memory.</li></ul></li>
-        <li class="job"><h3>AI and Programming Instructor</h3><span class="when">2026</span><span class="at">iSchool, part-time</span>
-          <ul><li>Taught programming and AI through project-based lessons.</li></ul></li>
-        <li class="job"><h3>AI Code Evaluation Engineer</h3><span class="when">2024 to 2025</span><span class="at">Outlier, remote</span>
-          <ul><li>Reviewed and fixed code written by LLMs, including edge cases, to train the models.</li></ul></li>
-        <li class="job"><h3>ML Data Quality Engineer</h3><span class="when">2024 to 2025</span><span class="at">On Call, remote</span>
-          <ul><li>Built data validation workflows and prepared datasets for model training.</li></ul></li>
+        <li class="job"><h3>Senior AI Solutions Engineer</h3><span class="when">2026 to now</span><span class="at">AR-Corporates, Cairo</span><ul><li>Oversee every client project from scoping to handover and lead the implementation. All reached production.</li></ul></li>
+        <li class="job"><h3>AI Solutions Engineer, freelance and consulting</h3><span class="when">2025 to now</span><span class="at">Remote</span><ul><li>ERP systems, and WhatsApp and voice agents that work with the client’s ERP, all in production.</li></ul></li>
+        <li class="job"><h3>AI Engineer and Odoo Developer</h3><span class="when">2026</span><span class="at">EISAC Automation, a Siemens Authorized Partner, Cairo</span><ul><li>Odoo ERP development, and a WhatsApp agent that answers management from the ERP.</li></ul></li>
+        <li class="job"><h3>AI and Programming Instructor</h3><span class="when">2026</span><span class="at">iSchool, part-time</span><ul><li>Taught programming and AI through project-based lessons.</li></ul></li>
+        <li class="job"><h3>AI Code Evaluation Engineer</h3><span class="when">2024 to 2025</span><span class="at">Outlier, remote</span><ul><li>Reviewed and fixed code written by LLMs to train the models.</li></ul></li>
+        <li class="job"><h3>ML Data Quality Engineer</h3><span class="when">2024 to 2025</span><span class="at">On Call, remote</span><ul><li>Built data validation workflows and prepared training datasets.</li></ul></li>
       </ul>
-    </div>
-  </div></section>
-
-  <section class="sec" id="skills" aria-labelledby="h-skills"><div class="wrap">
-    <h2 id="h-skills">Skills</h2>
-    <div class="body">
-      <dl class="skills">
-        <dt>AI and LLMs</dt><dd>Agent design, tool calling, RAG, structured outputs, guardrails, evaluation, LangGraph</dd>
-        <dt>ERP</dt><dd>Odoo 16 to 20: custom modules, implementation, data migration, accounting and payroll</dd>
-        <dt>Solutions</dt><dd>Requirements analysis, technical specs, solution architecture, go-live</dd>
-        <dt>Backend and data</dt><dd>Python, Flask, REST APIs, PostgreSQL, pgvector, SQL Server, ETL pipelines</dd>
-        <dt>Web and mobile</dt><dd>Next.js, React, TypeScript, Android and iPhone apps</dd>
-        <dt>DevOps</dt><dd>Docker, GitHub Actions, Linux, Nginx, Git</dd>
-        <dt>ML and vision</dt><dd>PyTorch, TensorFlow, Keras, OpenCV, Arabic and English NLP</dd>
-      </dl>
+      <p class="more">Full details in the <a href="assets/Marwan_Khater_CV.pdf" target="_blank" rel="noopener">CV</a>.</p>
     </div>
   </div></section>
 

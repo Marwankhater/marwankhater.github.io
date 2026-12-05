@@ -54,6 +54,9 @@
   .bar nav a.cv { color: var(--ink); font-weight: 600; border: 1px solid #5E6876; border-radius: 8px; padding: 0 14px; }
   .bar nav a.cv:hover { border-color: var(--gold); }
 
+  .more { margin: 16px 0 0; font-size: 16px; }
+  .tools { margin: 18px 0 0; font-size: 16px; color: var(--body); }
+  .tools b { color: var(--ink); }
   /* intro */
   .intro { padding-block: 64px 24px; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 0 40px; align-items: start; }
   .intro .face { grid-row: 1 / span 2; }
@@ -169,8 +172,13 @@
     body { font-size: 16px; }
     .bar nav { gap: 16px; }
     .bar nav a.hide-s { display: none; }
-    .intro { grid-template-columns: 1fr; gap: 20px; padding-block: 32px 32px; }
-    .intro .face { width: 96px; height: 120px; border-radius: 12px; }
+    .intro { grid-template-columns: 88px minmax(0, 1fr); gap: 0 16px; padding-block: 28px 32px; }
+    .intro > div:not(.links) { display: contents; }
+    .intro .face { grid-row: 1 / span 4; width: 88px; height: 110px; border-radius: 12px; }
+    .intro h1, .intro .ar-name, .intro .role, .intro .where { grid-column: 2; }
+    .intro h1 { font-size: 32px; }
+    .intro .summary, .intro .links { grid-column: 1 / -1; }
+    .links { margin-top: 18px; }
     .summary { font-size: 17px; }
     .actions .btn { flex: 1 1 100%; }
     .role { font-size: 18px; }
@@ -217,7 +225,7 @@
 <a class="skip" href="#main">انتقل إلى المحتوى</a>
 <header class="bar"><div class="wrap">
   <a class="me" href="./">مروان خاطر</a>
-  <nav aria-label="الأقسام"><a href="#demos">العروض</a><a href="#work" class="hide-xs">الأعمال</a><a href="#experience" class="hide-s">الخبرة</a><a href="#skills" class="hide-s">المهارات</a><a href="#contact" class="hide-s">تواصل</a><a href="../" lang="en" hreflang="en">English</a><a class="cv" href="../assets/Marwan_Khater_CV.pdf" target="_blank" rel="noopener">CV</a></nav>
+  <nav aria-label="الأقسام"><a href="#demos">العروض</a><a href="#work" class="hide-xs">الأعمال</a><a href="#experience" class="hide-s">الخبرة</a><a href="#contact" class="hide-s">تواصل</a><a href="../" lang="en" hreflang="en">English</a><a class="cv" href="../assets/Marwan_Khater_CV.pdf" target="_blank" rel="noopener">CV</a></nav>
 </div></header>
 
 <main id="main">
@@ -232,8 +240,8 @@
     </div>
     <div class="links">
         <div class="actions">
-          <a class="btn main" href="mailto:marwanashraf410@gmail.com">راسلني بالبريد</a>
-          <a class="btn" href="#demos">جرّب العروض الحيّة</a>
+          <a class="btn main" href="#demos">جرّب العروض الحيّة</a>
+          <a class="btn" href="mailto:marwanashraf410@gmail.com">راسلني بالبريد</a>
         </div>
         <p class="elsewhere"><a href="https://www.linkedin.com/in/marwan-khater-811660219/" rel="noopener">LinkedIn</a><a href="https://github.com/Marwankhater" rel="noopener">GitHub</a><a href="https://wa.me/201202853088?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%85%D8%B1%D9%88%D8%A7%D9%86%D8%8C%20%D8%B4%D8%A7%D9%87%D8%AF%D8%AA%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%D9%88%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%AA%D8%AD%D8%AF%D8%AB%20%D9%85%D8%B9%D9%83." rel="noopener">واتساب</a><a href="../assets/Marwan_Khater_CV.pdf" target="_blank" rel="noopener">السيرة الذاتية</a></p>
       </div>
@@ -264,6 +272,7 @@
         <li><b>وكلاء ذكاء اصطناعي يعملون مع الـ ERP</b><span>وكلاء واتساب وهاتف يردّون من البيانات الحية ويكتبون في النظام، مع تحقق قبل كل إجراء.</span></li>
         <li><b>تطوير الويب والموبايل</b><span>خوادم Python، وواجهات REST، وتطبيقات ويب بـ Next.js، وتطبيقات أندرويد وآيفون.</span></li>
       </ul>
+      <p class="tools"><b>الأدوات:</b> <bdi dir="ltr">Python, FastAPI, PostgreSQL, pgvector, LangGraph, Ragas, Odoo 16–20, OWL, SQL Server, Docker, GitHub Actions, Nginx, Next.js, React, PyTorch, OpenCV</bdi>.</p>
     </div>
   </div></section>
 
@@ -284,28 +293,14 @@
     <h2 id="h-exp">الخبرة</h2>
     <div class="body">
       <ul class="jobs">
-        <li class="job"><h3>مهندس حلول ذكاء اصطناعي أول (Senior AI Solutions Engineer)</h3><span class="when">2026 حتى الآن</span><span class="at">AR-Corporates، القاهرة</span><ul><li>أشرف على كل مشروع عميل تستلمه الشركة، من تحديد النطاق حتى التسليم، وأقود التنفيذ. وكلها وصلت للإنتاج.</li><li>نقلت أنظمة أودو 19 ERP تغطي شركة العميل كلها من المتطلبات والمواصفات حتى التشغيل مع فريق كل عميل.</li><li>ربطت أجهزة البصمة ونقاط البيع بالـ ERP، مع مطابقة يومية للمبيعات وجامع ليلي للأسعار، وتتبع GPS في المرحلة الأولى.</li><li>أعددت المحاسبة الضريبية المصرية وبنيت موقع شركة بـ Next.js.</li></ul></li>
-        <li class="job"><h3>مهندس حلول ذكاء اصطناعي، عمل حر واستشارات</h3><span class="when">2025 حتى الآن</span><span class="at">عن بُعد</span><ul><li>أنظمة ERP لسينما ومكتبة ومتاجر تجزئة، كل منها من المتطلبات حتى التشغيل.</li><li>وكلاء ذكاء اصطناعي لواتساب والمكالمات الهاتفية يعملون مع الـ ERP الخاص بالعميل، وكلها وصلت إلى الإنتاج.</li><li>مواقع شركات وتطبيقات موبايل.</li></ul></li>
-        <li class="job"><h3>مهندس ذكاء اصطناعي ومطوّر أودو</h3><span class="when">2026</span><span class="at">EISAC Automation، شريك معتمد من Siemens، القاهرة</span><ul><li>طوّرت وخصّصت أنظمة أودو ERP الخاصة بالشركة.</li><li>بنيت وكيل واتساب يجيب الإدارة من الـ ERP، مع ملخصات وتنبيهات.</li><li>بنيت مساعد ذكاء اصطناعي داخل أودو بذاكرة للمحادثة.</li></ul></li>
+        <li class="job"><h3>مهندس حلول ذكاء اصطناعي أول (Senior AI Solutions Engineer)</h3><span class="when">2026 حتى الآن</span><span class="at">AR-Corporates، القاهرة</span><ul><li>أشرف على كل مشروع عميل من تحديد النطاق حتى التسليم، وأقود التنفيذ. وكلها وصلت للإنتاج.</li></ul></li>
+        <li class="job"><h3>مهندس حلول ذكاء اصطناعي، عمل حر واستشارات</h3><span class="when">2025 حتى الآن</span><span class="at">عن بُعد</span><ul><li>أنظمة ERP، ووكلاء واتساب ومكالمات يعملون مع الـ ERP الخاص بالعميل، وكلها في الإنتاج.</li></ul></li>
+        <li class="job"><h3>مهندس ذكاء اصطناعي ومطوّر أودو</h3><span class="when">2026</span><span class="at">EISAC Automation، شريك معتمد من Siemens، القاهرة</span><ul><li>تطوير أنظمة أودو ERP، ووكيل واتساب يجيب الإدارة من الـ ERP.</li></ul></li>
         <li class="job"><h3>مدرّس ذكاء اصطناعي وبرمجة</h3><span class="when">2026</span><span class="at">iSchool، دوام جزئي</span><ul><li>درّست البرمجة والذكاء الاصطناعي من خلال مشاريع عملية.</li></ul></li>
-        <li class="job"><h3>مهندس تقييم أكواد الذكاء الاصطناعي</h3><span class="when">2024 إلى 2025</span><span class="at">Outlier، عن بُعد</span><ul><li>راجعت وأصلحت أكواداً كتبتها نماذج لغوية كبيرة، بما فيها الحالات الحدّية، لتدريب النماذج.</li></ul></li>
-        <li class="job"><h3>مهندس جودة بيانات تعلّم الآلة</h3><span class="when">2024 إلى 2025</span><span class="at">On Call، عن بُعد</span><ul><li>بنيت مسارات للتحقق من البيانات وجهّزت مجموعات بيانات لتدريب النماذج.</li></ul></li>
+        <li class="job"><h3>مهندس تقييم أكواد الذكاء الاصطناعي</h3><span class="when">2024 إلى 2025</span><span class="at">Outlier، عن بُعد</span><ul><li>راجعت وأصلحت أكواداً كتبتها نماذج لغوية لتدريب النماذج.</li></ul></li>
+        <li class="job"><h3>مهندس جودة بيانات تعلّم الآلة</h3><span class="when">2024 إلى 2025</span><span class="at">On Call، عن بُعد</span><ul><li>بنيت مسارات للتحقق من البيانات وجهّزت بيانات التدريب.</li></ul></li>
       </ul>
-    </div>
-  </div></section>
-
-  <section class="sec" id="skills" aria-labelledby="h-skills"><div class="wrap">
-    <h2 id="h-skills">المهارات</h2>
-    <div class="body">
-      <dl class="skills">
-        <dt>الذكاء الاصطناعي والنماذج اللغوية</dt><dd>تصميم الوكلاء، واستدعاء الأدوات، وRAG، والمخرجات المنظّمة، وضوابط الأمان، والتقييم، وLangGraph</dd>
-        <dt>ERP</dt><dd>أودو من 16 إلى 20: موديولات مخصصة، وتطبيق، ونقل بيانات، وحسابات ورواتب</dd>
-        <dt>الحلول</dt><dd>تحليل المتطلبات، والمواصفات الفنية، ومعمارية الحلول، والتشغيل</dd>
-        <dt>الخوادم والبيانات</dt><dd>Python وFlask وواجهات REST وPostgreSQL وpgvector وSQL Server وخطوط ETL</dd>
-        <dt>الويب والموبايل</dt><dd>Next.js وReact وTypeScript وتطبيقات أندرويد وآيفون</dd>
-        <dt>DevOps</dt><dd>Docker وGitHub Actions وLinux وNginx وGit</dd>
-        <dt>تعلّم الآلة والرؤية</dt><dd>PyTorch وTensorFlow وKeras وOpenCV، ومعالجة اللغة العربية والإنجليزية</dd>
-      </dl>
+      <p class="more">التفاصيل كاملة في <a href="../assets/Marwan_Khater_CV.pdf" target="_blank" rel="noopener">السيرة الذاتية</a>.</p>
     </div>
   </div></section>
 
