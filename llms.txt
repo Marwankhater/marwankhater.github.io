@@ -1,0 +1,43 @@
+# Marwan Khater (مروان خاطر)
+
+> AI Solutions Engineer, Cairo, Egypt. Builds AI agents on WhatsApp and phone calls, and Odoo ERP systems, from the first requirements meeting to production.
+
+Marwan Khater gathers what a business needs with the client's team, writes a spec they can check, then builds and delivers it: company-wide Odoo ERPs, and AI agents that work with the ERP. Open to remote work and to relocating anywhere.
+
+Main skills:
+- AI agents: tool calling, structured outputs, guardrails and evaluation, in Arabic and English
+- Odoo ERP 16 to 20: custom modules, implementation, data migration, Egyptian accounting (VAT Form 10, withholding tax Form 41), HR, attendance and payroll
+- RAG: vector and keyword search in PostgreSQL, reranking, LangGraph, Ragas evaluation
+- Automation and integrations: WhatsApp agents, voice agents, fingerprint devices, POS pipelines, ETL
+- Python, FastAPI, PostgreSQL, pgvector, SQL Server, Docker, GitHub Actions, Next.js
+
+## Demos
+
+Each demo is rebuilt from a system that reached production, and runs with sample data. Every demo also has an Arabic version at the same path under /ar/ (for example [the voice agent in Arabic](https://marwankhater.github.io/ar/demos/voice-agent/)).
+
+- [Supermarket chain ERP on Odoo 19](https://marwankhater.github.io/demos/supermarket-erp/): the general manager's morning brief, fingerprint attendance and Egyptian payroll for a supermarket chain.
+- [WhatsApp AI agent for management](https://marwankhater.github.io/demos/management-agent/): managers ask about a branch on WhatsApp and get the figure from the ERP, plus a morning summary and alerts.
+- [AI ordering agent for a restaurant](https://marwankhater.github.io/demos/restaurant-agent/): customers order on WhatsApp in plain Arabic and the confirmed order reaches the kitchen screen.
+- [WhatsApp booking agent](https://marwankhater.github.io/demos/booking-agent/): customers pick a free slot on WhatsApp and the booking is created in the ERP after they confirm.
+- [Voice AI agent for customer calls](https://marwankhater.github.io/demos/voice-agent/): a sample call where the agent answers general questions by voice in Egyptian Arabic.
+
+## Open source
+
+- [Enterprise RAG engine](https://github.com/Marwankhater/enterprise-rag-engine): answers from company documents and a sales database, only from what the person asking may see; Ragas faithfulness 0.96 with no access leaks.
+- [OdooBot AI for Odoo 16](https://github.com/Marwankhater/AI_bot_for_odoo16): turns chat requests into Odoo quotations and orders, saved only after the user confirms.
+- [Deepfake detection](https://github.com/Marwankhater/DEEP-FAKE-DETECTION): MTCNN face detection and a fine-tuned CNN, per-video AUC 0.967 on held-out DFDC videos.
+
+## Profile
+
+- [Portfolio, English](https://marwankhater.github.io/)
+- [Portfolio, Arabic](https://marwankhater.github.io/ar/)
+- [CV (PDF)](https://marwankhater.github.io/assets/Marwan_Khater_CV.pdf)
+- [CV, AI/ML (PDF)](https://marwankhater.github.io/assets/Marwan_Khater_CV_AI_ML.pdf)
+- [LinkedIn](https://www.linkedin.com/in/marwan-khater-811660219/)
+- [GitHub](https://github.com/Marwankhater)
+
+## Contact
+
+- Email: marwanashraf410@gmail.com
+- WhatsApp: +20 120 285 3088
+- Location: Cairo, Egypt
