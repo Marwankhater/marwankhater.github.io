@@ -177,8 +177,8 @@
 <!-- 4. How it's built -->
 <section class="view" id="v-how" role="tabpanel" aria-labelledby="tab-how" hidden>
   <ul class="arch">
-    <li><b>16 custom Odoo 19 modules</b>Employees and branches, attendance, leave, payroll, travel allowances, expense approval, recruitment, the brief, reports and dashboards. No Odoo core file and no third-party module is modified; everything extends through inheritance.</li>
-    <li><b>4,000+ automated tests</b>Payroll figures, the attendance rules, the brief’s alerts and who can see what. A branch manager seeing another branch’s data is a failing test.</li>
+    <li><b>Custom Odoo 19 modules</b>Employees and branches, attendance, leave, payroll, travel allowances, expense approval, recruitment, the brief, reports and dashboards. No Odoo core file and no third-party module is modified; everything extends through inheritance.</li>
+    <li><b>Automated tests on every change</b>Payroll figures, the attendance rules, the brief’s alerts and who can see what. A branch manager seeing another branch’s data is a failing test.</li>
     <li><b>Fingerprint attendance agent</b>A small Python program on each branch PC, run as a scheduled task. It reads the devices and sends the punches to Odoo over HTTPS. Updates are signed.</li>
     <li><b>POS sales pipeline</b>Sales come in from the point-of-sale database (SQL Server) to PostgreSQL every day, and each day’s totals are reconciled against the source before anyone reports on them.</li>
     <li><b>Competitor price collector</b>Runs every night and stores competitors' shelf prices next to the chain’s own, for the commercial team.</li>
@@ -191,6 +191,7 @@
   <h2 id="sum-h">What problem does this solve?</h2>
   <p class="ans">This system gives a supermarket chain one place for HR, attendance and payroll across every branch, and it is live in production on Odoo 19. It is built as custom Odoo 19 modules: the general manager’s morning brief with alerts from fixed, tested rules, attendance from fingerprint devices, and Egyptian payroll. Around it sit a POS sales pipeline from SQL Server to PostgreSQL that reconciles each day’s figures, and a nightly competitor price collector. No AI model touches employee data, by the owner’s decision. This page lets you try three parts of it with sample data.</p>
   <p class="ans"><b>Stack:</b> Odoo 19, Python, PostgreSQL, SQL Server, Docker, GitHub Actions.</p>
+  <p class="ans">Short version: <a href="../../case-studies/supermarket-erp/">the case study</a>.</p>
 </section>
 </main>
 <footer class="site"><div class="wrap">
