@@ -219,13 +219,13 @@
   <section class="sec" id="demos" aria-labelledby="h-demos"><div class="wrap">
     <h2 id="h-demos">Live demos</h2>
     <div class="body">
-      <p class="lede">Rebuilt from systems running in production, with sample data. Each one explains how the real system works, and the chats carry an English line under every message.</p>
+      <p class="lede">Rebuilt from systems that reached production, with sample data. Each one explains how the real system works, and the chats carry an English line under every message.</p>
       <div class="cards">
         <a class="card wide" href="demos/supermarket-erp/"><div class="shot"><img src="assets/img/erp.webp" width="880" height="500" loading="lazy" decoding="async" alt="The general manager's morning brief: attendance by branch and the alerts behind it"></div><div class="txt"><h3>Supermarket chain ERP</h3><p>The morning brief, fingerprint attendance and Egyptian payroll.</p><i>Open demo</i></div></a>
         <a class="card" href="demos/management-agent/"><div class="shot"><img src="assets/img/mgmt.webp" width="880" height="500" loading="lazy" decoding="async" alt="WhatsApp chat with the management agent next to live ERP figures by branch"></div><div class="txt"><h3>WhatsApp agent for management</h3><p>Ask about a branch and get the figure from the ERP.</p><i>Open demo</i></div></a>
         <a class="card" href="demos/restaurant-agent/"><div class="shot"><img src="assets/img/restaurant.webp" width="880" height="500" loading="lazy" decoding="async" alt="A customer orders in Arabic on WhatsApp and the order appears on the kitchen screen"></div><div class="txt"><h3>Restaurant ordering agent</h3><p>Order in Arabic and watch it reach the kitchen screen.</p><i>Open demo</i></div></a>
         <a class="card" href="demos/booking-agent/"><div class="shot"><img src="assets/img/booking.webp" width="880" height="500" loading="lazy" decoding="async" alt="A booking made on WhatsApp appears in the ERP schedule"></div><div class="txt"><h3>Booking agent</h3><p>Pick a free slot and the booking appears in the ERP.</p><i>Open demo</i></div></a>
-        <a class="card" href="demos/voice-agent/"><div class="shot"><img src="assets/img/voice.webp" width="880" height="500" loading="lazy" decoding="async" alt="A voice agent on a customer call while it looks up the order"></div><div class="txt"><h3>Voice agent for calls</h3><p>Follow a sample call while the agent checks the order.</p><i>Open demo</i></div></a>
+        <a class="card" href="demos/voice-agent/"><div class="shot"><img src="assets/img/voice.webp" width="880" height="500" loading="lazy" decoding="async" alt="A voice agent on a sample customer call"></div><div class="txt"><h3>Voice agent for calls</h3><p>Follow a sample call with the voice agent.</p><i>Open demo</i></div></a>
       </div>
       <p class="lede" style="margin:18px 0 0">More demos, built by the team I founded and supervise, are on the <a href="https://mk-automation-eg.github.io/" rel="noopener">MK Automation site</a>.</p>
     </div>
@@ -247,29 +247,28 @@
   <section class="sec" id="work" aria-labelledby="h-work"><div class="wrap">
     <h2 id="h-work">Selected work</h2>
     <div class="body">
-      <p class="lede">Systems in production. Client names and data stay private.</p>
+      <p class="lede">Systems that reached production. Client names and data stay private.</p>
       <article class="case">
         <div class="top"><h3>Odoo 19 ERP for a supermarket chain</h3><span class="meta">Retail, AR-Corporates</span></div>
         <p>HR, attendance, payroll, hiring and sales analytics for every branch, built from requirements to go-live. Around it: fingerprint device agents, a POS sales pipeline from SQL Server to PostgreSQL that reconciles each day's figures, and a nightly competitor price collector.</p>
-        <ul class="nums"><li><b>16</b> custom modules</li><li><b>4,000+</b> automated tests</li><li>Live in production</li></ul>
+        <ul class="nums"><li>Live in production</li></ul>
         <p class="stack"><a href="demos/supermarket-erp/">Open demo</a></p>
         <p class="stack">Odoo 19, Python, PostgreSQL, SQL Server, Docker, GitHub Actions</p>
       </article>
       <article class="case">
         <div class="top"><h3>Odoo 19 ERP for a manufacturer and distributor</h3><span class="meta">Manufacturing, AR-Corporates</span></div>
-        <p>Production and supply chain, quality control per batch, live GPS for delivery vehicles and sales reps, and HR and payroll.</p>
-        <ul class="nums"><li><b>16</b> custom modules</li><li><b>2,400+</b> automated tests</li></ul>
+        <p>Production and supply chain, quality control per batch, and HR and payroll. Live GPS for delivery vehicles and sales reps ran in its first phase.</p>
         <p class="stack">Odoo 19, Python, PostgreSQL</p>
       </article>
       <article class="case">
         <div class="top"><h3>WhatsApp agent for management</h3><span class="meta">EISAC Automation</span></div>
         <p>Managers ask about any figure and get a live answer from the ERP, plus a morning summary and an alert when a number looks off. Also an AI assistant inside Odoo 16 that turns Arabic and English requests into checked ERP actions.</p>
         <p class="stack"><a href="demos/management-agent/">Open demo</a></p>
-        <p class="stack">LLMs, WhatsApp, Odoo 16, LLaMA 3.3 through Groq</p>
+        <p class="stack">LLMs, WhatsApp, Odoo 16</p>
       </article>
       <article class="case">
         <div class="top"><h3>Ordering, booking and voice agents</h3><span class="meta">Freelance clients</span></div>
-        <p>WhatsApp and phone agents that take orders and bookings and write them into the client's system. All of them run in production, including one that takes a restaurant's customer orders.</p>
+        <p>WhatsApp agents that take orders and bookings and write them into the client's system, and a voice agent that talks with customers. All of them reached production, including one that takes a restaurant's customer orders.</p>
         <p class="stack"><a href="demos/restaurant-agent/">Open demo</a></p>
         <p class="stack">LLMs, voice AI, WhatsApp, ERP integration</p>
       </article>
@@ -281,7 +280,7 @@
       <article class="case">
         <div class="top"><h3>Egyptian tax accounting, websites and apps</h3><span class="meta">Various</span></div>
         <p>Odoo accounting on the Egyptian localization with VAT (Form 10) and withholding tax (Form 41). Arabic and English company websites in Next.js. Android and iPhone apps, including a services marketplace and a ride booking app.</p>
-        <p class="stack">Odoo 19 Accounting, Next.js, React, TypeScript</p>
+        <p class="stack">Odoo 20 Accounting, Next.js, React, TypeScript</p>
       </article>
     </div>
   </div></section>
@@ -291,11 +290,11 @@
     <div class="body">
       <ul class="jobs">
         <li class="job"><h3>Senior AI Solutions Engineer</h3><span class="when">2026 to now</span><span class="at">AR-Corporates, Cairo</span>
-          <ul><li>Took two company-wide Odoo 19 ERPs from requirements and specs to go-live with each client's team.</li><li>Built the integrations: fingerprint attendance agents, a reconciled POS sales pipeline, GPS tracking and a nightly price collector.</li><li>Set up Egyptian tax accounting and built a corporate website in Next.js.</li></ul></li>
+          <ul><li>Took two company-wide Odoo 19 ERPs from requirements and specs to go-live with each client's team.</li><li>Integrated fingerprint devices and the point of sale with the ERP, with daily sales reconciliation, a nightly price collector and, in the first phase, GPS tracking.</li><li>Set up Egyptian tax accounting and built a corporate website in Next.js.</li></ul></li>
         <li class="job"><h3>AI Solutions Engineer, freelance and consulting</h3><span class="when">2025 to now</span><span class="at">Remote</span>
-          <ul><li>ERP systems for a cinema, a library and retail shops, each from requirements to go-live.</li><li>AI agents for WhatsApp and phone calls that work with the client's ERP, all running in production.</li><li>Company websites and mobile apps.</li></ul></li>
+          <ul><li>ERP systems for a cinema, a library and retail shops, each from requirements to go-live.</li><li>AI agents for WhatsApp and phone calls that work with the client's ERP, all of which reached production.</li><li>Company websites and mobile apps.</li></ul></li>
         <li class="job"><h3>AI Engineer and Odoo Developer</h3><span class="when">2026</span><span class="at">EISAC Automation, a Siemens Authorized Partner, Cairo</span>
-          <ul><li>Built a WhatsApp agent that answers management from the ERP, with summaries and alerts.</li><li>Built an AI assistant inside Odoo with conversation memory, using LLaMA 3.3 through Groq.</li></ul></li>
+          <ul><li>Developed and customized the company's Odoo ERP systems.</li><li>Built a WhatsApp agent that answers management from the ERP, with summaries and alerts.</li><li>Built an AI assistant inside Odoo with conversation memory.</li></ul></li>
         <li class="job"><h3>AI and Programming Instructor</h3><span class="when">2026</span><span class="at">iSchool, part-time</span>
           <ul><li>Taught programming and AI through project-based lessons.</li></ul></li>
         <li class="job"><h3>AI Code Evaluation Engineer</h3><span class="when">2024 to 2025</span><span class="at">Outlier, remote</span>
@@ -311,7 +310,7 @@
     <div class="body">
       <dl class="skills">
         <dt>AI and LLMs</dt><dd>Agent design, tool calling, RAG, structured outputs, guardrails, evaluation, LangChain</dd>
-        <dt>ERP</dt><dd>Odoo 16 to 19: custom modules, implementation, data migration, accounting and payroll</dd>
+        <dt>ERP</dt><dd>Odoo 16 to 20: custom modules, implementation, data migration, accounting and payroll</dd>
         <dt>Solutions</dt><dd>Requirements analysis, technical specs, solution architecture, go-live</dd>
         <dt>Backend and data</dt><dd>Python, Flask, REST APIs, PostgreSQL, pgvector, SQL Server, ETL pipelines</dd>
         <dt>Web and mobile</dt><dd>Next.js, React, TypeScript, Android and iPhone apps</dd>
@@ -326,7 +325,7 @@
     <div class="body">
       <ul class="repos">
         <li><div><h3>Enterprise RAG engine</h3><p>Answers questions from company documents and a sales database together, using only what the person asking is allowed to see. Vector and keyword search in PostgreSQL, a cross-encoder reranker, and a LangGraph agent that checks its evidence and verifies its claims before answering. With the reranker, the right passage is in the top five for every answerable test question. End to end, Ragas faithfulness is 0.96 with no access leaks, and an evaluation gate runs in CI. FastAPI, pgvector, Redis, Celery, LangGraph.</p></div><a class="go" href="https://github.com/Marwankhater/enterprise-rag-engine" rel="noopener">View code</a></li>
-        <li><div><h3>OdooBot AI for Odoo 16</h3><p>Type "create a quotation for Ahmed, 5 units" in Odoo chat. It finds the real customer and product, shows the total with tax, and saves only after you confirm. 84 automated tests in CI. Odoo 16, LLaMA 3.3, Groq.</p></div><a class="go" href="https://github.com/Marwankhater/AI_bot_for_odoo16" rel="noopener">View code</a></li>
+        <li><div><h3>OdooBot AI for Odoo 16</h3><p>Type "create a quotation for Ahmed, 5 units" in Odoo chat. It finds the real customer and product, shows the total with tax, and saves only after you confirm. Automated tests run in CI. Odoo 16.</p></div><a class="go" href="https://github.com/Marwankhater/AI_bot_for_odoo16" rel="noopener">View code</a></li>
         <li><div><h3>Restaurant reservation assistant</h3><p>Books a table and checks availability, in Arabic and English. Rasa 3, Python, SQLite.</p></div><a class="go" href="https://github.com/Marwankhater/restaurant_Chatbot_assistant" rel="noopener">View code</a></li>
         <li><div><h3>Deepfake detection</h3><p>MTCNN face detection and a fine-tuned CNN (EfficientNet-B0). Per-video AUC 0.967 on held-out DFDC videos, with tests and CI. Graduation project, graded Excellent.</p></div><a class="go" href="https://github.com/Marwankhater/DEEP-FAKE-DETECTION" rel="noopener">View code</a></li>
       </ul>
@@ -358,7 +357,7 @@
       <li><span>CV</span><a href="assets/Marwan_Khater_CV.pdf" target="_blank" rel="noopener">View CV (PDF)</a></li>
     </ul>
   </div>
-  <div class="fine"><span>Marwan Khater, Cairo, Egypt</span><span>Updated November 2026</span></div>
+  <div class="fine"><span>Marwan Khater, Cairo, Egypt</span><span>Updated December 2026</span></div>
 </div></footer>
 </body>
 </html>
