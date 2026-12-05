@@ -41,7 +41,7 @@
   a:hover { text-decoration-color: currentColor; }
   :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
   img { display: block; max-width: 100%; height: auto; }
-  .wrap { max-width: 1040px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
 
   /* top bar */
   .bar { position: sticky; top: 0; z-index: 10; background: var(--bg); background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); }
@@ -71,6 +71,8 @@
   .elsewhere a:hover { color: var(--ink); }
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 9px 18px; border-radius: 8px; border: 1px solid #5E6876; color: var(--ink); font-weight: 600; font-size: 16px; text-decoration: none; background: var(--raise); }
   .btn:hover { border-color: var(--gold); }
+  .btn:active, .card:active { transform: translateY(1px); }
+  h1, h2, h3 { text-wrap: balance; }
   .btn.main { background: var(--gold); border-color: var(--gold); color: var(--on-gold); }
   .btn.main:hover { background: var(--gold-hi); border-color: var(--gold-hi); }
   .btn svg { width: 17px; height: 17px; flex: none; }
@@ -138,6 +140,9 @@
   .repos li:last-child { border-bottom: 1px solid var(--rule); }
   .repos li > div { flex: 1 1 420px; min-width: 0; }
   .repos p { margin: 2px 0 0; font-size: 16px; color: var(--body); }
+  .faq h3 { margin: 0 0 4px; font-size: 17px; }
+  .faq p { margin: 0; font-size: 16px; color: var(--body); }
+  .faq > div + div { margin-top: 20px; }
   .repos a.go { font-weight: 600; font-size: 16px; white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px; }
 
   /* contact */
@@ -196,6 +201,7 @@
   :root { --sans: 'Plex Arabic', ui-sans-serif, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif; }
   h1, h2, .bar .me { letter-spacing: 0; }
   h1 { line-height: 1.25; }
+  h1, h2, h3, .bar .me { font-weight: 600; }
   .skip { left: auto; right: -9999px; }
   .skip:focus { right: 20px; left: auto; }
   .card.wide .shot { border-right: 0; border-left: 1px solid var(--rule); }
@@ -205,6 +211,7 @@
   .note { font-size: 14px; color: var(--muted); margin-top: 10px; }
   @media (max-width: 860px) { .card.wide .shot { border-left: 0; } }
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://marwankhater.github.io/ar/#faq","url":"https://marwankhater.github.io/ar/","inLanguage":"ar","about":{"@id":"https://marwankhater.github.io/#me"},"mainEntity":[{"@type":"Question","name":"مهندس حلول الذكاء الاصطناعي بيعمل إيه؟","acceptedAnswer":{"@type":"Answer","text":"بيحوّل اللي الشركة محتاجاه لنظام شغال فعلاً، من أول اجتماع لحد التشغيل. بقعد مع فريق العميل وأجمع المتطلبات، وأكتب مواصفات يقدروا يراجعوها، وبعدين أبني وأسلّم أنظمة أودو ERP ووكلاء ذكاء اصطناعي شغالين معاها."}},{"@type":"Question","name":"تقدر تعمل وكيل واتساب بالذكاء الاصطناعي مربوط بأودو؟","acceptedAnswer":{"@type":"Answer","text":"أيوه، بعمل وكلاء واتساب بيقروا من أودو ويكتبوا فيه، وشغالين في الإنتاج. واحد منهم بيرد على المديرين بالأرقام من الـ ERP ويبعت ملخص الصبح وتنبيهات، والباقيين بياخدوا الطلبات والحجوزات ويسجلوها في نظام العميل، ومفيش تغيير بيتحفظ غير بعد ما العميل يأكد. جرّبهم في العروض."}},{"@type":"Question","name":"بتعمل وكلاء صوت بيتكلموا مصري؟","acceptedAnswer":{"@type":"Answer","text":"أيوه، عملت وكيل صوتي بيرد على مكالمات العملاء ويتكلم معاهم بالمصري، ووصل للإنتاج عند عميل. تقدر تتابع مكالمة تجريبية في عرض الوكيل الصوتي."}},{"@type":"Question","name":"بتشتغل على أنهي إصدارات من أودو؟","acceptedAnswer":{"@type":"Answer","text":"من أودو 16 لحد 20. ده بيشمل موديولات مخصوصة، والتنفيذ، ونقل البيانات، والمحاسبة بضريبة القيمة المضافة المصرية (نموذج 10) وضريبة الخصم (نموذج 41)، والموارد البشرية والحضور والمرتبات."}},{"@type":"Question","name":"متاح للشغل عن بُعد؟","acceptedAnswer":{"@type":"Answer","text":"أيوه، متاح للشغل عن بُعد ومستعد أسافر لأي مكان. باخد مشاريع فريلانس أونلاين، واشتغلت عن بُعد مع شركات في أمريكا والكويت."}},{"@type":"Question","name":"أتواصل معاك إزاي؟","acceptedAnswer":{"@type":"Answer","text":"ابعت إيميل على marwanashraf410@gmail.com أو كلمني واتساب على +20 120 285 3088. أنا في القاهرة، مصر، والسيرة الذاتية موجودة PDF في الصفحة دي."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">انتقل إلى المحتوى</a>
@@ -237,11 +244,11 @@
     <div class="body">
       <p class="lede">مبنية من أنظمة وصلت إلى الإنتاج، ببيانات تجريبية. كل عرض يشرح كيف يعمل النظام الحقيقي.</p>
       <div class="cards">
-        <a class="card wide" href="../demos/supermarket-erp/"><div class="shot"><img src="../assets/img/erp.webp" width="880" height="500" loading="lazy" decoding="async" alt="التقرير الصباحي للمدير العام: الحضور لكل فرع والتنبيهات وراءه"></div><div class="txt"><h3>ERP لسلسلة سوبر ماركت</h3><p>التقرير الصباحي، والحضور بالبصمة، والرواتب على القانون المصري.</p><i>افتح العرض</i></div></a>
-<a class="card" href="../demos/management-agent/"><div class="shot"><img src="../assets/img/mgmt.webp" width="880" height="500" loading="lazy" decoding="async" alt="محادثة واتساب مع وكيل الإدارة بجانب أرقام الـ ERP الحية لكل فرع"></div><div class="txt"><h3>وكيل واتساب للإدارة</h3><p>اسأل عن أي فرع ويصلك الرقم من الـ ERP.</p><i>افتح العرض</i></div></a>
-<a class="card" href="../demos/restaurant-agent/"><div class="shot"><img src="../assets/img/restaurant.webp" width="880" height="500" loading="lazy" decoding="async" alt="عميل يطلب بالعربية على واتساب فيظهر الطلب على شاشة المطبخ"></div><div class="txt"><h3>وكيل طلبات المطعم</h3><p>اطلب بالعربي وشاهد الطلب يصل إلى شاشة المطبخ.</p><i>افتح العرض</i></div></a>
-<a class="card" href="../demos/booking-agent/"><div class="shot"><img src="../assets/img/booking.webp" width="880" height="500" loading="lazy" decoding="async" alt="حجز على واتساب يظهر في جدول الـ ERP"></div><div class="txt"><h3>وكيل الحجوزات</h3><p>اختر موعداً متاحاً ويظهر الحجز في الـ ERP.</p><i>افتح العرض</i></div></a>
-<a class="card" href="../demos/voice-agent/"><div class="shot"><img src="../assets/img/voice.webp" width="880" height="500" loading="lazy" decoding="async" alt="وكيل صوتي في مكالمة تجريبية مع عميل"></div><div class="txt"><h3>وكيل المكالمات الصوتية</h3><p>تابع مكالمة تجريبية مع الوكيل الصوتي.</p><i>افتح العرض</i></div></a>
+        <a class="card wide" href="demos/supermarket-erp/"><div class="shot"><img src="../assets/img/erp.webp" width="880" height="500" loading="lazy" decoding="async" alt="التقرير الصباحي للمدير العام: الحضور لكل فرع والتنبيهات وراءه"></div><div class="txt"><h3>ERP لسلسلة سوبر ماركت</h3><p>التقرير الصباحي، والحضور بالبصمة، والرواتب على القانون المصري.</p><i>افتح العرض</i></div></a>
+<a class="card" href="demos/management-agent/"><div class="shot"><img src="../assets/img/mgmt.webp" width="880" height="500" loading="lazy" decoding="async" alt="محادثة واتساب مع وكيل الإدارة بجانب أرقام الـ ERP الحية لكل فرع"></div><div class="txt"><h3>وكيل واتساب للإدارة</h3><p>اسأل عن أي فرع ويصلك الرقم من الـ ERP.</p><i>افتح العرض</i></div></a>
+<a class="card" href="demos/restaurant-agent/"><div class="shot"><img src="../assets/img/restaurant.webp" width="880" height="500" loading="lazy" decoding="async" alt="عميل يطلب بالعربية على واتساب فيظهر الطلب على شاشة المطبخ"></div><div class="txt"><h3>وكيل طلبات المطعم</h3><p>اطلب بالعربي وشاهد الطلب يصل إلى شاشة المطبخ.</p><i>افتح العرض</i></div></a>
+<a class="card" href="demos/booking-agent/"><div class="shot"><img src="../assets/img/booking.webp" width="880" height="500" loading="lazy" decoding="async" alt="حجز على واتساب يظهر في جدول الـ ERP"></div><div class="txt"><h3>وكيل الحجوزات</h3><p>اختر موعداً متاحاً ويظهر الحجز في الـ ERP.</p><i>افتح العرض</i></div></a>
+<a class="card" href="demos/voice-agent/"><div class="shot"><img src="../assets/img/voice.webp" width="880" height="500" loading="lazy" decoding="async" alt="وكيل صوتي في مكالمة تجريبية مع عميل"></div><div class="txt"><h3>وكيل المكالمات الصوتية</h3><p>تابع مكالمة تجريبية مع الوكيل الصوتي.</p><i>افتح العرض</i></div></a>
       </div>
       <p class="note">صفحات العروض بالإنجليزية، والمحادثات فيها بالعربية.</p>
     </div>
@@ -264,10 +271,10 @@
     <h2 id="h-work">أعمال مختارة</h2>
     <div class="body">
       <p class="lede">أنظمة وصلت إلى الإنتاج. أسماء العملاء وبياناتهم تبقى سرية.</p>
-      <article class="case"><div class="top"><h3>أودو 19 ERP لسلسلة سوبر ماركت</h3><span class="meta">تجزئة، AR-Corporates</span></div><p>الموارد البشرية والحضور والرواتب والتوظيف وتحليلات المبيعات لكل الفروع، من المتطلبات حتى التشغيل. وحوله: وكلاء لأجهزة البصمة، وخط بيانات لمبيعات نقاط البيع من SQL Server إلى PostgreSQL يطابق أرقام كل يوم، وجامع ليلي لأسعار المنافسين.</p><ul class="nums"><li>يعمل في الإنتاج</li></ul><p class="stack"><a href="../demos/supermarket-erp/">افتح العرض</a></p><p class="stack ltr">Odoo 19, Python, PostgreSQL, SQL Server, Docker, GitHub Actions</p></article>
+      <article class="case"><div class="top"><h3>أودو 19 ERP لسلسلة سوبر ماركت</h3><span class="meta">تجزئة، AR-Corporates</span></div><p>الموارد البشرية والحضور والرواتب والتوظيف وتحليلات المبيعات لكل الفروع، من المتطلبات حتى التشغيل. وحوله: وكلاء لأجهزة البصمة، وخط بيانات لمبيعات نقاط البيع من SQL Server إلى PostgreSQL يطابق أرقام كل يوم، وجامع ليلي لأسعار المنافسين.</p><ul class="nums"><li>يعمل في الإنتاج</li></ul><p class="stack"><a href="demos/supermarket-erp/">افتح العرض</a></p><p class="stack ltr">Odoo 19, Python, PostgreSQL, SQL Server, Docker, GitHub Actions</p></article>
       <article class="case"><div class="top"><h3>أودو 19 ERP لمصنع وموزّع</h3><span class="meta">تصنيع، AR-Corporates</span></div><p>الإنتاج وسلسلة الإمداد، ومراقبة الجودة لكل دفعة، والموارد البشرية والرواتب. وعمل تتبع GPS مباشر لسيارات التوزيع والمندوبين في مرحلته الأولى.</p><p class="stack ltr">Odoo 19, Python, PostgreSQL</p></article>
-      <article class="case"><div class="top"><h3>وكيل واتساب للإدارة</h3><span class="meta">EISAC Automation</span></div><p>يسأل المديرون عن أي رقم فيصلهم الرد مباشرة من الـ ERP، مع ملخص صباحي وتنبيه عندما يبدو رقم غير طبيعي. وأيضاً مساعد ذكاء اصطناعي داخل أودو 16 يحوّل الطلبات بالعربية والإنجليزية إلى إجراءات في الـ ERP يتم التحقق منها.</p><p class="stack"><a href="../demos/management-agent/">افتح العرض</a></p><p class="stack ltr">LLMs, WhatsApp, Odoo 16</p></article>
-      <article class="case"><div class="top"><h3>وكلاء الطلبات والحجوزات والمكالمات</h3><span class="meta">عملاء مستقلون</span></div><p>وكلاء واتساب يستقبلون الطلبات والحجوزات ويسجّلونها في نظام العميل، ووكيل صوتي يتحدث مع العملاء. كلها وصلت إلى الإنتاج، ومنها وكيل يستقبل طلبات عملاء مطعم.</p><p class="stack"><a href="../demos/restaurant-agent/">افتح العرض</a></p><p class="stack ltr">LLMs, voice AI, WhatsApp, ERP integration</p></article>
+      <article class="case"><div class="top"><h3>وكيل واتساب للإدارة</h3><span class="meta">EISAC Automation</span></div><p>يسأل المديرون عن أرقامهم فيصلهم الرد من الـ ERP، مع ملخص صباحي وتنبيه عندما يبدو رقم غير طبيعي. وأيضاً مساعد ذكاء اصطناعي داخل أودو 16 يحوّل الطلبات بالعربية والإنجليزية إلى إجراءات في الـ ERP يتم التحقق منها.</p><p class="stack"><a href="demos/management-agent/">افتح العرض</a></p><p class="stack ltr">LLMs, WhatsApp, Odoo 16</p></article>
+      <article class="case"><div class="top"><h3>وكلاء الطلبات والحجوزات والمكالمات</h3><span class="meta">عملاء مستقلون</span></div><p>وكلاء واتساب يستقبلون الطلبات والحجوزات ويسجّلونها في نظام العميل، ووكيل صوتي يتحدث مع العملاء. كلها وصلت إلى الإنتاج، ومنها وكيل يستقبل طلبات عملاء مطعم.</p><p class="stack"><a href="demos/restaurant-agent/">افتح العرض</a></p><p class="stack ltr">LLMs, voice AI, WhatsApp, ERP integration</p></article>
       <article class="case"><div class="top"><h3>أنظمة ERP للشركات الأصغر</h3><span class="meta">عملاء مستقلون</span></div><p>سينما ومكتبة ومتاجر تجزئة، كل منها يدير عمله اليومي على نظام بُني له: المبيعات والمخزون والحجوزات والحسابات، من أول اجتماع متطلبات حتى التشغيل.</p><p class="stack ltr">Odoo, Python, PostgreSQL</p></article>
       <article class="case"><div class="top"><h3>المحاسبة الضريبية المصرية والمواقع والتطبيقات</h3><span class="meta">متنوع</span></div><p>حسابات أودو على التوطين المصري مع ضريبة القيمة المضافة (نموذج 10) والخصم والإضافة (نموذج 41). مواقع شركات بالعربية والإنجليزية بـ Next.js. وتطبيقات أندرويد وآيفون، منها سوق للخدمات وتطبيق لحجز الرحلات.</p><p class="stack ltr">Odoo 20 Accounting, Next.js, React, TypeScript</p></article>
     </div>
@@ -277,7 +284,7 @@
     <h2 id="h-exp">الخبرة</h2>
     <div class="body">
       <ul class="jobs">
-        <li class="job"><h3>مهندس حلول ذكاء اصطناعي أول (Senior AI Solutions Engineer)</h3><span class="when">2026 حتى الآن</span><span class="at">AR-Corporates، القاهرة</span><ul><li>نقلت نظامَي أودو 19 ERP على مستوى شركتين كاملتين من المتطلبات والمواصفات حتى التشغيل مع فريق كل عميل.</li><li>ربطت أجهزة البصمة ونقاط البيع بالـ ERP، مع مطابقة يومية للمبيعات وجامع ليلي للأسعار، وتتبع GPS في المرحلة الأولى.</li><li>أعددت المحاسبة الضريبية المصرية وبنيت موقع شركة بـ Next.js.</li></ul></li>
+        <li class="job"><h3>مهندس حلول ذكاء اصطناعي أول (Senior AI Solutions Engineer)</h3><span class="when">2026 حتى الآن</span><span class="at">AR-Corporates، القاهرة</span><ul><li>أشرف على كل مشروع عميل تستلمه الشركة، من تحديد النطاق حتى التسليم، وأقود التنفيذ. وكلها وصلت للإنتاج.</li><li>نقلت أنظمة أودو 19 ERP تغطي شركة العميل كلها من المتطلبات والمواصفات حتى التشغيل مع فريق كل عميل.</li><li>ربطت أجهزة البصمة ونقاط البيع بالـ ERP، مع مطابقة يومية للمبيعات وجامع ليلي للأسعار، وتتبع GPS في المرحلة الأولى.</li><li>أعددت المحاسبة الضريبية المصرية وبنيت موقع شركة بـ Next.js.</li></ul></li>
         <li class="job"><h3>مهندس حلول ذكاء اصطناعي، عمل حر واستشارات</h3><span class="when">2025 حتى الآن</span><span class="at">عن بُعد</span><ul><li>أنظمة ERP لسينما ومكتبة ومتاجر تجزئة، كل منها من المتطلبات حتى التشغيل.</li><li>وكلاء ذكاء اصطناعي لواتساب والمكالمات الهاتفية يعملون مع الـ ERP الخاص بالعميل، وكلها وصلت إلى الإنتاج.</li><li>مواقع شركات وتطبيقات موبايل.</li></ul></li>
         <li class="job"><h3>مهندس ذكاء اصطناعي ومطوّر أودو</h3><span class="when">2026</span><span class="at">EISAC Automation، شريك معتمد من Siemens، القاهرة</span><ul><li>طوّرت وخصّصت أنظمة أودو ERP الخاصة بالشركة.</li><li>بنيت وكيل واتساب يجيب الإدارة من الـ ERP، مع ملخصات وتنبيهات.</li><li>بنيت مساعد ذكاء اصطناعي داخل أودو بذاكرة للمحادثة.</li></ul></li>
         <li class="job"><h3>مدرّس ذكاء اصطناعي وبرمجة</h3><span class="when">2026</span><span class="at">iSchool، دوام جزئي</span><ul><li>درّست البرمجة والذكاء الاصطناعي من خلال مشاريع عملية.</li></ul></li>
@@ -291,7 +298,7 @@
     <h2 id="h-skills">المهارات</h2>
     <div class="body">
       <dl class="skills">
-        <dt>الذكاء الاصطناعي والنماذج اللغوية</dt><dd>تصميم الوكلاء، واستدعاء الأدوات، وRAG، والمخرجات المنظّمة، وضوابط الأمان، والتقييم، وLangChain</dd>
+        <dt>الذكاء الاصطناعي والنماذج اللغوية</dt><dd>تصميم الوكلاء، واستدعاء الأدوات، وRAG، والمخرجات المنظّمة، وضوابط الأمان، والتقييم، وLangGraph</dd>
         <dt>ERP</dt><dd>أودو من 16 إلى 20: موديولات مخصصة، وتطبيق، ونقل بيانات، وحسابات ورواتب</dd>
         <dt>الحلول</dt><dd>تحليل المتطلبات، والمواصفات الفنية، ومعمارية الحلول، والتشغيل</dd>
         <dt>الخوادم والبيانات</dt><dd>Python وFlask وواجهات REST وPostgreSQL وpgvector وSQL Server وخطوط ETL</dd>
@@ -307,7 +314,7 @@
     <div class="body">
       <ul class="repos">
         <li><div><h3>Enterprise RAG engine</h3><p>يجيب عن الأسئلة من مستندات الشركة وقاعدة بيانات المبيعات معاً، مستخدماً فقط ما يُسمح للسائل برؤيته. بحث متجهي ونصي في PostgreSQL، ومعيد ترتيب من نوع cross-encoder، ووكيل LangGraph يفحص أدلته ويتحقق من ادعاءاته قبل الإجابة. مع معيد الترتيب، المقطع الصحيح بين أول خمس نتائج لكل سؤال اختبار له إجابة. وفي التقييم الكامل، الالتزام بالمصادر (Ragas faithfulness) ‏0.96 بدون أي تسريب للصلاحيات، وبوابة تقييم تعمل في CI.</p></div><a class="go" href="https://github.com/Marwankhater/enterprise-rag-engine" rel="noopener">الكود</a></li>
-        <li><div><h3>OdooBot AI لأودو 16</h3><p>اكتب في محادثة أودو "اعمل عرض سعر لأحمد، 5 وحدات". يجد العميل والمنتج الحقيقيين، ويعرض الإجمالي بالضريبة، ولا يحفظ إلا بعد تأكيدك. اختبارات آلية تعمل في CI.</p></div><a class="go" href="https://github.com/Marwankhater/AI_bot_for_odoo16" rel="noopener">الكود</a></li>
+        <li><div><h3>OdooBot AI لأودو 16</h3><p>اكتب في محادثة أودو “اعمل عرض سعر لأحمد، 5 وحدات”. يجد العميل والمنتج الحقيقيين، ويعرض الإجمالي بالضريبة، ولا يحفظ إلا بعد تأكيدك. اختبارات آلية تعمل في CI.</p></div><a class="go" href="https://github.com/Marwankhater/AI_bot_for_odoo16" rel="noopener">الكود</a></li>
         <li><div><h3>مساعد حجز المطاعم</h3><p>يحجز طاولة ويتحقق من المواعيد المتاحة، بالعربية والإنجليزية. Rasa 3 وPython وSQLite.</p></div><a class="go" href="https://github.com/Marwankhater/restaurant_Chatbot_assistant" rel="noopener">الكود</a></li>
         <li><div><h3>كشف التزييف العميق (Deepfake)</h3><p>كشف الوجوه بـ MTCNN وشبكة CNN مضبوطة (EfficientNet-B0). مساحة تحت المنحنى (AUC) لكل فيديو 0.967 على فيديوهات DFDC لم يرها النموذج، مع اختبارات وCI. مشروع التخرج، بتقدير امتياز.</p></div><a class="go" href="https://github.com/Marwankhater/DEEP-FAKE-DETECTION" rel="noopener">الكود</a></li>
       </ul>
@@ -324,6 +331,17 @@
       </ul>
     </div>
   </div></section>
+  <section class="sec" id="faq" aria-labelledby="h-faq"><div class="wrap">
+    <h2 id="h-faq">أسئلة بتتسأل كتير</h2>
+    <div class="body faq">
+        <div><h3>مهندس حلول الذكاء الاصطناعي بيعمل إيه؟</h3><p>بيحوّل اللي الشركة محتاجاه لنظام شغال فعلاً، من أول اجتماع لحد التشغيل. بقعد مع فريق العميل وأجمع المتطلبات، وأكتب مواصفات يقدروا يراجعوها، وبعدين أبني وأسلّم أنظمة أودو ERP ووكلاء ذكاء اصطناعي شغالين معاها.</p></div>
+        <div><h3>تقدر تعمل وكيل واتساب بالذكاء الاصطناعي مربوط بأودو؟</h3><p>أيوه، بعمل وكلاء واتساب بيقروا من أودو ويكتبوا فيه، وشغالين في الإنتاج. واحد منهم بيرد على المديرين بالأرقام من الـ ERP ويبعت ملخص الصبح وتنبيهات، والباقيين بياخدوا الطلبات والحجوزات ويسجلوها في نظام العميل، ومفيش تغيير بيتحفظ غير بعد ما العميل يأكد. جرّبهم في <a href="#demos">العروض</a>.</p></div>
+        <div><h3>بتعمل وكلاء صوت بيتكلموا مصري؟</h3><p>أيوه، عملت وكيل صوتي بيرد على مكالمات العملاء ويتكلم معاهم بالمصري، ووصل للإنتاج عند عميل. تقدر تتابع مكالمة تجريبية في <a href="demos/voice-agent/">عرض الوكيل الصوتي</a>.</p></div>
+        <div><h3>بتشتغل على أنهي إصدارات من أودو؟</h3><p>من أودو 16 لحد 20. ده بيشمل موديولات مخصوصة، والتنفيذ، ونقل البيانات، والمحاسبة بضريبة القيمة المضافة المصرية (نموذج 10) وضريبة الخصم (نموذج 41)، والموارد البشرية والحضور والمرتبات.</p></div>
+        <div><h3>متاح للشغل عن بُعد؟</h3><p>أيوه، متاح للشغل عن بُعد ومستعد أسافر لأي مكان. باخد مشاريع فريلانس أونلاين، واشتغلت عن بُعد مع شركات في أمريكا والكويت.</p></div>
+        <div><h3>أتواصل معاك إزاي؟</h3><p>ابعت إيميل على <a href="mailto:marwanashraf410@gmail.com"><bdi dir="ltr">marwanashraf410@gmail.com</bdi></a> أو كلمني واتساب على <bdi dir="ltr">+20 120 285 3088</bdi>. أنا في القاهرة، مصر، و<a href="../assets/Marwan_Khater_CV.pdf" target="_blank" rel="noopener">السيرة الذاتية</a> موجودة PDF في الصفحة دي.</p></div>
+    </div>
+  </div></section>
 </main>
 
 <footer class="contact" id="contact" aria-labelledby="h-contact"><div class="wrap">
@@ -337,6 +355,7 @@
       <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/marwan-khater-811660219/" rel="noopener">Marwan Khater</a></li>
       <li><span>GitHub</span><a href="https://github.com/Marwankhater" rel="noopener">Marwankhater</a></li>
       <li><span>السيرة الذاتية</span><a href="../assets/Marwan_Khater_CV.pdf" target="_blank" rel="noopener">عرض السيرة الذاتية (PDF، بالإنجليزية)</a></li>
+      <li><span>سيرة AI/ML</span><a href="../assets/Marwan_Khater_CV_AI_ML.pdf" target="_blank" rel="noopener">عرض سيرة AI/ML (PDF، بالإنجليزية)</a></li>
     </ul>
   </div>
   <div class="fine"><span>مروان خاطر، القاهرة، مصر</span><span>آخر تحديث ديسمبر 2026</span></div>

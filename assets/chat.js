@@ -4,6 +4,8 @@
    message and a tapped one always get the same answer. Every bubble carries an English line. */
 (function () {
   const DIGITS = '٠١٢٣٤٥٦٧٨٩';
+  // The Arabic copies of the demos (under /ar/) show panel text in Arabic and hide the English line.
+  const AR = document.documentElement.lang === 'ar';
   const WORDS = {
     'واحد': 1, 'واحده': 1, 'اتنين': 2, 'اثنين': 2, 'تنين': 2, 'تلاته': 3, 'ثلاثه': 3, 'تلات': 3,
     'اربعه': 4, 'اربع': 4, 'خمسه': 5, 'خمس': 5, 'سته': 6, 'ست': 6, 'سبعه': 7, 'سبع': 7,
@@ -26,10 +28,10 @@
   }
   const NUM = '(\\d+|' + Object.keys(WORDS).join('|') + ')';
   const has = (t, re) => re.test(t);
-  const egp = n => 'EGP ' + n.toLocaleString('en-US');
-  const time = () => new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+  const egp = n => AR ? n.toLocaleString('en-US') + ' ج.م' : 'EGP ' + n.toLocaleString('en-US');
+  const time = () => new Date().toLocaleTimeString(AR ? 'ar-EG-u-nu-latn' : 'en-US', { hour: 'numeric', minute: '2-digit' });
 
-  window.DemoText = { norm, num, NUM, has, egp, time };
+  window.DemoText = { norm, num, NUM, has, egp, time, AR };
 
   function el(tag, cls, text) {
     const e = document.createElement(tag);
@@ -56,7 +58,7 @@
     function typing(ms) {
       return new Promise(res => {
         const t = el('div', 'typing'); t.append(el('span'), el('span'), el('span'));
-        t.setAttribute('aria-label', 'typing');
+        t.setAttribute('aria-label', AR ? 'بيكتب' : 'typing');
         chat.appendChild(t); scroll();
         setTimeout(() => { t.remove(); res(); }, ms);
       });
@@ -66,7 +68,7 @@
       (cfg.chips() || []).forEach(c => {
         const b = el('button', '', c.ar);
         b.type = 'button';
-        if (c.en) b.title = c.en;
+        if (c.en && !AR) b.title = c.en;
         b.addEventListener('click', () => send(c.ar, c.en));
         chipsBox.appendChild(b);
       });
