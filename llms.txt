@@ -28,7 +28,7 @@ Each demo is rebuilt from a system that reached production, and runs with sample
 ## Open source
 
 - [Enterprise RAG engine](https://github.com/Marwankhater/enterprise-rag-engine): answers from company documents and a sales database, only from what the person asking may see; Ragas faithfulness 0.96 with no access leaks.
-- [OdooBot AI for Odoo 16](https://github.com/Marwankhater/AI_bot_for_odoo16): turns chat requests into Odoo quotations and orders, saved only after the user confirms.
+- [OdooBot AI for Odoo 16](https://github.com/Marwankhater/AI_bot_for_odoo16): turns chat requests into Odoo quotations, saved only after the user confirms.
 - [Deepfake detection](https://github.com/Marwankhater/DEEP-FAKE-DETECTION): MTCNN face detection and a fine-tuned CNN, per-video AUC 0.967 on held-out DFDC videos.
 
 ## Profile
