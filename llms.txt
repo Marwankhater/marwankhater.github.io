@@ -21,9 +21,13 @@ Each demo is rebuilt from a system that reached production, and runs with sample
 - [WhatsApp booking agent](https://marwankhater.github.io/demos/booking-agent/): customers pick a free slot on WhatsApp and the booking is created in the ERP after they confirm.
 - [Voice AI agent for customer calls](https://marwankhater.github.io/demos/voice-agent/): a sample call where the agent answers general questions by voice in Egyptian Arabic.
 
-## Case study
+## Case studies
 
 - [One HR, attendance and payroll system for a supermarket chain](https://marwankhater.github.io/case-studies/supermarket-erp/): live for nine branches and a head office on Odoo 19 ([in Arabic](https://marwankhater.github.io/ar/case-studies/supermarket-erp/)).
+- [A WhatsApp agent that answers management from the ERP](https://marwankhater.github.io/case-studies/management-agent/): managers ask on WhatsApp and get figures read live from Odoo 16; reached production ([in Arabic](https://marwankhater.github.io/ar/case-studies/management-agent/)).
+- [A WhatsApp ordering agent for a restaurant](https://marwankhater.github.io/case-studies/restaurant-agent/): confirmed WhatsApp orders reach the kitchen screen with no retyping; reached production ([in Arabic](https://marwankhater.github.io/ar/case-studies/restaurant-agent/)).
+- [A WhatsApp booking agent connected to the ERP](https://marwankhater.github.io/case-studies/booking-agent/): customers pick a free slot on WhatsApp and the booking is created in the ERP; reached production ([in Arabic](https://marwankhater.github.io/ar/case-studies/booking-agent/)).
+- [A voice agent for customer calls in Egyptian Arabic](https://marwankhater.github.io/case-studies/voice-agent/): general questions on customer calls answered by voice; reached production ([in Arabic](https://marwankhater.github.io/ar/case-studies/voice-agent/)).
 
 ## Open source
 
