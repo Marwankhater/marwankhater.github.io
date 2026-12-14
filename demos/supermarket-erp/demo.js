@@ -26,7 +26,7 @@ tabs.forEach((t, i) => {
 const start = tabs.find(t => t.getAttribute('aria-controls') === 'v-' + location.hash.slice(1));
 if (start) show(start);
 
-/* 1. Morning brief (sample figures) */
+/* 1. Daily brief (sample figures) */
 const BR = [
   ['Head office', 58, 2, 3, 97, 96], ['Branch 1', 86, 5, 6, 95, 94], ['Branch 2', 71, 9, 8, 89, 93],
   ['Branch 3', 52, 13, 7, 80, 95], ['Branch 4', 64, 4, 5, 94, 92], ['Branch 5', 47, 5, 4, 90, 91], ['Branch 6', 34, 3, 4, 92, 90],
