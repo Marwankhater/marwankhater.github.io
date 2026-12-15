@@ -22,7 +22,7 @@
 <meta name="twitter:title" content="مروان خاطر (Marwan Khater)، مهندس حلول ذكاء اصطناعي في القاهرة">
 <meta name="twitter:description" content="مروان خاطر، مهندس حلول ذكاء اصطناعي في القاهرة، مصر. يبني وكلاء ذكاء اصطناعي على واتساب والهاتف، وأنظمة أودو ERP وصلت إلى الإنتاج.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310161F'/%3E%3Ctext x='16' y='21.5' font-family='Arial,sans-serif' font-size='13' font-weight='700' fill='%23C9A55F' text-anchor='middle'%3EMK%3C/text%3E%3C/svg%3E">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","@id":"https://marwankhater.github.io/ar/#page","url":"https://marwankhater.github.io/ar/","name":"مروان خاطر (Marwan Khater)، مهندس حلول ذكاء اصطناعي في القاهرة","inLanguage":"ar","mainEntity":{"@type":"Person","@id":"https://marwankhater.github.io/#me","name":"Marwan Khater","alternateName":["مروان خاطر","Marwan Ashraf Khater","مروان أشرف خاطر"],"url":"https://marwankhater.github.io/","image":"https://marwankhater.github.io/assets/img/marwan-440.webp","jobTitle":"AI Solutions Engineer","worksFor":{"@type":"Organization","name":"AR-Corporates"},"address":{"@type":"PostalAddress","addressLocality":"Cairo","addressCountry":"EG"},"email":"mailto:marwanashraf410@gmail.com","alumniOf":{"@type":"CollegeOrUniversity","name":"Egyptian Russian University"},"knowsAbout":["AI agents","Large language models","Requirements analysis","Solution architecture","Odoo","ERP implementation","WhatsApp Business API","Voice AI","Python","PostgreSQL"],"sameAs":["https://www.linkedin.com/in/marwan-khater-811660219/","https://github.com/Marwankhater"],"givenName":"Marwan","familyName":"Khater","description":"AI Solutions Engineer in Cairo, Egypt. Builds AI agents for WhatsApp and phone, and Odoo ERP systems that reached production.","nationality":{"@type":"Country","name":"Egypt"},"knowsLanguage":["ar","en"],"hasOccupation":{"@type":"Occupation","name":"AI Solutions Engineer","occupationLocation":{"@type":"City","name":"Cairo"}}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","@id":"https://marwankhater.github.io/ar/#page","url":"https://marwankhater.github.io/ar/","name":"مروان خاطر (Marwan Khater)، مهندس حلول ذكاء اصطناعي في القاهرة","inLanguage":"ar","mainEntity":{"@type":"Person","@id":"https://marwankhater.github.io/#me","name":"Marwan Khater","alternateName":["مروان خاطر","Marwan Ashraf Khater","مروان أشرف خاطر"],"url":"https://marwankhater.github.io/","image":"https://marwankhater.github.io/assets/img/marwan-440.webp","jobTitle":"AI Solutions Engineer","worksFor":{"@type":"Organization","name":"AR-Corporates"},"address":{"@type":"PostalAddress","addressLocality":"Cairo","addressCountry":"EG"},"email":"mailto:marwanashraf410@gmail.com","alumniOf":{"@type":"CollegeOrUniversity","name":"Egyptian Russian University"},"knowsAbout":["AI agents","Large language models","Requirements analysis","Solution architecture","Odoo","ERP implementation","WhatsApp Business API","Voice AI","Retrieval-augmented generation","Odoo development","Full-stack development","Python","PostgreSQL"],"sameAs":["https://www.linkedin.com/in/marwan-khater-811660219/","https://github.com/Marwankhater"],"givenName":"Marwan","familyName":"Khater","description":"AI Solutions Engineer in Cairo, Egypt. Builds AI agents for WhatsApp and phone, and Odoo ERP systems that reached production.","nationality":{"@type":"Country","name":"Egypt"},"knowsLanguage":["ar","en"],"hasOccupation":{"@type":"Occupation","name":"AI Solutions Engineer","occupationLocation":{"@type":"City","name":"Cairo"}}}}</script>
 <style>
   /* A recruiter-first page: name, title, summary and contact on the first screen, then proof, work with real screenshots,
      experience with dates, skills, open source, education. Deep blue-slate with one gold accent. System fonts. */
@@ -67,7 +67,8 @@
   .nw { white-space: nowrap; }
   @media (max-width: 480px) { .nw { white-space: normal; } }
   .where { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
-  .summary { margin: 20px 0 0; font-size: 18px; line-height: 1.6; color: var(--body); max-width: 38em; }
+  .pitch { margin: 20px 0 0; font-size: clamp(22px, 2.6vw, 28px); line-height: 1.3; font-weight: 600; color: var(--ink); max-width: 24em; text-wrap: balance; }
+  .summary { margin: 12px 0 0; font-size: 18px; line-height: 1.6; color: var(--body); max-width: 38em; }
   .links { margin-top: 26px; }
   .actions { display: flex; flex-wrap: wrap; gap: 10px; }
   .elsewhere { display: flex; flex-wrap: wrap; gap: 0 22px; margin: 8px 0 0; font-size: 16px; }
@@ -178,10 +179,10 @@
     .intro .face { grid-row: 1 / span 4; width: 88px; height: 110px; border-radius: 12px; }
     .intro h1, .intro .ar-name, .intro .role, .intro .where { grid-column: 2; }
     .intro h1 { font-size: 32px; }
-    .intro .summary, .intro .links { grid-column: 1 / -1; }
+    .intro .pitch, .intro .summary, .intro .links { grid-column: 1 / -1; }
     .links { margin-top: 18px; }
-    .summary { font-size: 17px; }
-    .actions .btn { flex: 1 1 100%; }
+    .summary { font-size: 17px; order: 1; }
+    .actions .btn { flex: 1 1 auto; }
     .role { font-size: 18px; }
     .role .sep { display: none; }
     .role .nw { display: block; margin-top: 2px; }
@@ -235,9 +236,10 @@
     <div>
       <h1 id="h-name">مروان خاطر</h1>
       <p class="en-name" lang="en" dir="ltr">Marwan Khater</p>
-      <p class="role">مهندس حلول ذكاء اصطناعي <span class="sep">· </span><span class="nw">وكلاء ذكاء اصطناعي وأنظمة أودو ERP</span></p>
+      <p class="role">مهندس حلول ذكاء اصطناعي <span class="sep">· </span><span class="nw">LLM، وأودو، وFull-stack</span></p>
       <p class="where">القاهرة، مصر. مستعد للانتقال إلى أي مكان أو العمل عن بُعد.</p>
-      <p class="summary">أحوّل ما تحتاجه الشركة إلى مواصفات فنية واضحة، ثم أبنيه مع فريق العميل حتى يعمل فعلياً في الإنتاج. أغلب عملي وكلاء ذكاء اصطناعي يردّون على العملاء والمديرين على واتساب وفي المكالمات الهاتفية من بيانات الـ ERP الحية، وأنظمة أودو ERP التي يقرؤون منها.</p>
+      <p class="pitch">وكلاء ذكاء اصطناعي يردّون على إدارتك وعملائك على واتساب وفي المكالمات، من بياناتك أنت</p>
+      <p class="summary">أبني الوكلاء وأنظمة أودو ERP التي تقف وراءهم، من أول اجتماع حتى التشغيل. وكل نظام بنيته لعميل وصل إلى الإنتاج.</p>
     </div>
     <div class="links">
         <div class="actions">
@@ -268,10 +270,10 @@
     <div class="body about">
       <p>أجلس مع من يديرون العمل وأكتب ما يحتاجونه في مواصفات يمكنهم مراجعتها، ثم أبنيه وأتابعه حتى التشغيل.</p>
       <ul class="points">
-        <li><b>تحليل المتطلبات وتصميم الحلول</b><span>مقابلات، ورسم للعمليات، ومواصفات فنية، ومعمارية متفق عليها قبل البناء.</span></li>
-        <li><b>تطبيق أنظمة أودو ERP</b><span>موديولات مخصصة، ونقل البيانات، وتكاملات، وحسابات ورواتب، ثم التشغيل.</span></li>
-        <li><b>وكلاء ذكاء اصطناعي يعملون مع الـ ERP</b><span>وكلاء واتساب وهاتف يردّون من البيانات الحية ويكتبون في النظام، مع تحقق قبل كل إجراء.</span></li>
-        <li><b>تطوير الويب والموبايل</b><span>خوادم Python، وواجهات REST، وتطبيقات ويب بـ Next.js، وتطبيقات أندرويد وآيفون.</span></li>
+        <li><b>هندسة الذكاء الاصطناعي والـ LLM</b><span>وكلاء واتساب وهاتف يردّون من البيانات الحية، مع تحقق قبل كل إجراء، وأنظمة RAG بتقييم آلي في CI. شاهد <a href="demos/management-agent/">وكيل الإدارة</a> و<a href="#code">محرك RAG</a>.</span></li>
+        <li><b>هندسة حلول الذكاء الاصطناعي</b><span>مقابلات، ورسم للعمليات، ومواصفات فنية، ومعمارية متفق عليها قبل البناء. شاهد <a href="case-studies/supermarket-erp/">دراسة حالة السوبر ماركت</a>.</span></li>
+        <li><b>تطوير أودو واستشاراته</b><span>موديولات مخصصة، ونقل البيانات، وتكاملات، وحسابات ورواتب على أودو 16 إلى 20، ثم التشغيل. شاهد <a href="demos/supermarket-erp/">عرض الـ ERP</a>.</span></li>
+        <li><b>تطوير Full-stack والموبايل</b><span>خوادم Python، وواجهات REST، وتطبيقات ويب بـ Next.js، وتطبيقات أندرويد وآيفون. شاهد <a href="#web-apps">المواقع والتطبيقات</a>.</span></li>
       </ul>
       <p class="tools"><b>الأدوات:</b> <bdi dir="ltr">Python, FastAPI, PostgreSQL, pgvector, LangGraph, Ragas, Odoo 16–20, OWL, SQL Server, Docker, GitHub Actions, Nginx, Next.js, React, PyTorch, OpenCV</bdi>.</p>
     </div>
@@ -281,12 +283,12 @@
     <h2 id="h-work">أعمال مختارة</h2>
     <div class="body">
       <p class="lede">أنظمة وصلت إلى الإنتاج. أسماء العملاء وبياناتهم تبقى سرية.</p>
-      <article class="case"><div class="top"><h3>أودو 19 ERP لسلسلة سوبر ماركت</h3><span class="meta">تجزئة، AR-Corporates</span></div><p>الموارد البشرية والحضور والرواتب والتوظيف وتحليلات المبيعات لكل الفروع، من المتطلبات حتى التشغيل. وحوله: وكلاء لأجهزة البصمة، وخط بيانات لمبيعات نقاط البيع من SQL Server إلى PostgreSQL يطابق أرقام كل يوم، وجامع ليلي لأسعار المنافسين.</p><ul class="nums"><li>يعمل في الإنتاج</li></ul><p class="stack"><a href="demos/supermarket-erp/">افتح العرض</a> · <a href="case-studies/supermarket-erp/">دراسة الحالة</a></p><p class="stack ltr">Odoo 19, Python, PostgreSQL, SQL Server, Docker, GitHub Actions</p></article>
+      <article class="case"><div class="top"><h3>أودو 19 ERP لسلسلة سوبر ماركت</h3><span class="meta">تجزئة، AR-Corporates</span></div><p>كل بصمة تتحول إلى قسيمة راتب وفق القانون المصري، ومعها التوظيف وتحليلات المبيعات على النظام نفسه. تُطابَق مبيعات نقاط البيع لكل الفروع يومياً، وتُجمع أسعار المنافسين كل ليلة.</p><ul class="nums"><li>يعمل في الإنتاج</li><li><b>9</b> فروع وإدارة</li><li><b>137</b> موظفاً</li></ul><p class="stack"><a href="demos/supermarket-erp/">افتح العرض</a> · <a href="case-studies/supermarket-erp/">دراسة الحالة</a></p><p class="stack ltr">Odoo 19, Python, PostgreSQL, SQL Server, Docker, GitHub Actions</p></article>
       <article class="case"><div class="top"><h3>أودو 19 ERP لمصنع وموزّع</h3><span class="meta">تصنيع، AR-Corporates</span></div><p>الإنتاج وسلسلة الإمداد، ومراقبة الجودة لكل دفعة، والموارد البشرية والرواتب. وفي المرحلة الأولى تتبّع النظام سيارات التوزيع والمندوبين مباشرةً بالـ GPS.</p><p class="stack ltr">Odoo 19, Python, PostgreSQL</p></article>
-      <article class="case"><div class="top"><h3>وكيل واتساب للإدارة</h3><span class="meta">EISAC Automation</span></div><p>يسأل المديرون عن أرقامهم فيصلهم الرد من الـ ERP، مع ملخص صباحي وتنبيه عندما يبدو رقم غير طبيعي. وأيضاً مساعد ذكاء اصطناعي داخل أودو 16 يحوّل الطلبات بالعربية والإنجليزية إلى إجراءات في الـ ERP يتم التحقق منها.</p><p class="stack"><a href="demos/management-agent/">افتح العرض</a></p><p class="stack ltr">LLMs, WhatsApp, Odoo 16</p></article>
-      <article class="case"><div class="top"><h3>وكلاء الطلبات والحجوزات والمكالمات</h3><span class="meta">مشاريع عملاء</span></div><p>وكلاء واتساب يستقبلون الطلبات والحجوزات ويسجّلونها في نظام العميل، ووكيل صوتي يتحدث مع العملاء. كلها وصلت إلى الإنتاج، ومنها وكيل يستقبل طلبات عملاء مطعم.</p><p class="stack"><a href="demos/restaurant-agent/">افتح العرض</a></p><p class="stack ltr">LLMs, voice AI, WhatsApp, ERP integration</p></article>
+      <article class="case"><div class="top"><h3>وكيل واتساب للإدارة</h3><span class="meta">EISAC Automation</span></div><p>تصل المديرين أرقامهم على واتساب دون فتح الـ ERP، مع ملخص صباحي وتنبيه عندما يبدو رقم غير طبيعي. وأيضاً مساعد ذكاء اصطناعي داخل أودو 16 يحوّل الطلبات بالعربية والإنجليزية إلى إجراءات في الـ ERP يتم التحقق منها.</p><p class="stack"><a href="demos/management-agent/">افتح العرض</a> · <a href="case-studies/management-agent/">دراسة الحالة</a></p><p class="stack ltr">LLMs, WhatsApp, Odoo 16</p></article>
+      <article class="case"><div class="top"><h3>وكلاء الطلبات والحجوزات والمكالمات</h3><span class="meta">مشاريع عملاء</span></div><p>وكلاء واتساب يستقبلون الطلبات والحجوزات ويسجّلونها في نظام العميل، ووكيل صوتي يتحدث مع العملاء. كلها وصلت إلى الإنتاج، ومنها وكيل يستقبل طلبات عملاء مطعم.</p><p class="stack"><a href="demos/restaurant-agent/">افتح العرض</a> · <a href="case-studies/restaurant-agent/">دراسة حالة الطلبات</a> · <a href="case-studies/booking-agent/">دراسة حالة الحجوزات</a> · <a href="case-studies/voice-agent/">دراسة حالة المكالمات</a></p><p class="stack ltr">LLMs, voice AI, WhatsApp, ERP integration</p></article>
       <article class="case"><div class="top"><h3>أنظمة ERP للشركات الأصغر</h3><span class="meta">مشاريع عملاء</span></div><p>سينما ومكتبة ومتاجر تجزئة، كل منها يدير عمله اليومي على نظام بُني له: المبيعات والمخزون والحجوزات والحسابات، من أول اجتماع متطلبات حتى التشغيل.</p><p class="stack ltr">Odoo, Python, PostgreSQL</p></article>
-      <article class="case"><div class="top"><h3>المحاسبة الضريبية المصرية والمواقع والتطبيقات</h3><span class="meta">متنوع</span></div><p>حسابات أودو على التوطين المصري مع ضريبة القيمة المضافة (نموذج 10) والخصم والإضافة (نموذج 41). مواقع شركات بالعربية والإنجليزية بـ Next.js. وتطبيقات أندرويد وآيفون، منها سوق للخدمات وتطبيق لحجز الرحلات.</p><p class="stack ltr">Odoo 20 Accounting, Next.js, React, TypeScript</p></article>
+      <article class="case" id="web-apps"><div class="top"><h3>المحاسبة الضريبية المصرية والمواقع والتطبيقات</h3><span class="meta">متنوع</span></div><p>حسابات أودو على التوطين المصري مع ضريبة القيمة المضافة (نموذج 10) والخصم والإضافة (نموذج 41). مواقع شركات بالعربية والإنجليزية بـ Next.js. وتطبيقات أندرويد وآيفون، منها سوق للخدمات وتطبيق لحجز الرحلات.</p><p class="stack ltr">Odoo 20 Accounting, Next.js, React, TypeScript</p></article>
     </div>
   </div></section>
 
@@ -294,11 +296,11 @@
     <h2 id="h-exp">الخبرة</h2>
     <div class="body">
       <ul class="jobs">
-        <li class="job"><h3>مهندس حلول ذكاء اصطناعي أول (Senior AI Solutions Engineer)</h3><span class="when">2026 حتى الآن</span><span class="at">AR-Corporates، القاهرة</span><ul><li>أشرف على كل مشروع عميل من تحديد النطاق حتى التسليم، وأقود التنفيذ. وكلها وصلت للإنتاج.</li></ul></li>
-        <li class="job"><h3>مهندس ذكاء اصطناعي ومطوّر أودو</h3><span class="when">2026</span><span class="at">EISAC Automation، شريك معتمد من Siemens، القاهرة</span><ul><li>تطوير أنظمة أودو ERP، ووكيل واتساب يرد على أسئلة الإدارة من بيانات الـ ERP.</li></ul></li>
-        <li class="job"><h3>مدرّس ذكاء اصطناعي وبرمجة</h3><span class="when">2026</span><span class="at">iSchool، دوام جزئي</span><ul><li>درّست البرمجة والذكاء الاصطناعي من خلال مشاريع عملية.</li></ul></li>
-        <li class="job"><h3>مهندس تقييم أكواد الذكاء الاصطناعي</h3><span class="when">2024 إلى 2025</span><span class="at">Outlier، عن بُعد</span><ul><li>راجعت وأصلحت أكواداً كتبتها نماذج لغوية لتدريب النماذج.</li></ul></li>
-        <li class="job"><h3>مهندس جودة بيانات تعلّم الآلة</h3><span class="when">2024 إلى 2025</span><span class="at">On Call، عن بُعد</span><ul><li>بنيت مسارات للتحقق من البيانات وجهّزت بيانات التدريب.</li></ul></li>
+        <li class="job"><h3>مهندس حلول ذكاء اصطناعي أول (Senior AI Solutions Engineer)</h3><span class="when">أغسطس 2026 حتى الآن</span><span class="at">AR-Corporates، القاهرة</span><ul><li>شغّلت الموارد البشرية والحضور والرواتب لسلسلة سوبر ماركت من 9 فروع و137 موظفاً. وأشرف على كل مشروع عميل من تحديد النطاق حتى التسليم، وكلها وصلت إلى الإنتاج.</li></ul></li>
+        <li class="job"><h3>مهندس ذكاء اصطناعي ومطوّر أودو</h3><span class="when">مارس إلى أغسطس 2026</span><span class="at">EISAC Automation، شريك معتمد من Siemens، القاهرة</span><ul><li>صارت الإدارة تتلقى الإجابات والملخصات والتنبيهات من الـ ERP على واتساب، وصارت الطلبات المكتوبة بالعربية أو الإنجليزية إجراءات في أودو يتم التحقق منها.</li></ul></li>
+        <li class="job"><h3>مدرّس ذكاء اصطناعي وبرمجة</h3><span class="when">أبريل إلى أغسطس 2026</span><span class="at">iSchool، دوام جزئي</span><ul><li>تعلّم الطلاب البرمجة والذكاء الاصطناعي ببناء مشاريع عملية.</li></ul></li>
+        <li class="job"><h3>مهندس تقييم أكواد الذكاء الاصطناعي</h3><span class="when">نوفمبر 2024 إلى ديسمبر 2025</span><span class="at">Outlier، عن بُعد (أمريكا)</span><ul><li>استُخدمت الحلول التي كتبتها لتصحيح أكواد النماذج اللغوية في تدريب النماذج.</li></ul></li>
+        <li class="job"><h3>مهندس جودة بيانات تعلّم الآلة</h3><span class="when">يونيو 2024 إلى يناير 2025</span><span class="at">On Call، عن بُعد (الكويت)</span><ul><li>سلّمت بيانات جاهزة لتدريب النماذج بعد تنظيفها والتحقق من اتساقها.</li></ul></li>
       </ul>
       <p class="more">التفاصيل كاملة في <a href="../assets/Marwan_Khater_CV.pdf" target="_blank" rel="noopener">السيرة الذاتية</a>.</p>
     </div>
@@ -308,10 +310,10 @@
     <h2 id="h-code">مشاريع مفتوحة المصدر</h2>
     <div class="body">
       <ul class="repos">
-        <li><div><h3>Enterprise RAG engine</h3><p>يجيب عن الأسئلة من مستندات الشركة وقاعدة بيانات المبيعات معاً، مستخدماً فقط ما يُسمح للسائل برؤيته. بحث متجهي ونصي في PostgreSQL، ومعيد ترتيب من نوع cross-encoder، ووكيل LangGraph يفحص أدلته ويتحقق من ادعاءاته قبل الإجابة. مع معيد الترتيب، المقطع الصحيح بين أول خمس نتائج لكل سؤال اختبار له إجابة. وفي التقييم الكامل، الالتزام بالمصادر (Ragas faithfulness) ‏0.96 بدون أي تسريب للصلاحيات، وبوابة تقييم تعمل في CI.</p></div><a class="go" href="https://github.com/Marwankhater/enterprise-rag-engine" rel="noopener">الكود</a></li>
-        <li><div><h3>OdooBot AI لأودو 16</h3><p>اكتب في محادثة أودو “اعمل عرض سعر لأحمد، 5 وحدات”. يجد العميل والمنتج الحقيقيين، ويعرض الإجمالي بالضريبة، ولا يحفظ إلا بعد تأكيدك. اختبارات آلية تعمل في CI.</p></div><a class="go" href="https://github.com/Marwankhater/AI_bot_for_odoo16" rel="noopener">الكود</a></li>
+        <li><div><h3>Enterprise RAG engine</h3><p>يجيب عن الأسئلة من مستندات الشركة وقاعدة بيانات المبيعات معاً، مستخدماً فقط ما يُسمح للسائل برؤيته. بحث متجهي ونصي في PostgreSQL، ومعيد ترتيب من نوع cross-encoder، ووكيل LangGraph يفحص أدلته ويتحقق من ادعاءاته قبل الإجابة. مع معيد الترتيب، المقطع الصحيح بين أول خمس نتائج لكل سؤال اختبار له إجابة. وفي التقييم الكامل، الالتزام بالمصادر (Ragas faithfulness) ‏0.96 بدون أي تسريب للصلاحيات، وبوابة تقييم تعمل في <a href="https://github.com/Marwankhater/enterprise-rag-engine/actions" rel="noopener">CI</a>.</p></div><a class="go" href="https://github.com/Marwankhater/enterprise-rag-engine" rel="noopener">الكود</a></li>
+        <li><div><h3>OdooBot AI لأودو 16</h3><p>اكتب في محادثة أودو “اعمل عرض سعر لأحمد، 5 وحدات”. يجد العميل والمنتج الحقيقيين، ويعرض الإجمالي بالضريبة، ولا يحفظ إلا بعد تأكيدك. اختبارات آلية تعمل في <a href="https://github.com/Marwankhater/AI_bot_for_odoo16/actions" rel="noopener">CI</a>.</p></div><a class="go" href="https://github.com/Marwankhater/AI_bot_for_odoo16" rel="noopener">الكود</a></li>
         <li><div><h3>مساعد حجز المطاعم</h3><p>يحجز طاولة ويتحقق من المواعيد المتاحة، بالعربية والإنجليزية. Rasa 3 وPython وSQLite.</p></div><a class="go" href="https://github.com/Marwankhater/restaurant_Chatbot_assistant" rel="noopener">الكود</a></li>
-        <li><div><h3>كشف التزييف العميق (Deepfake)</h3><p>كشف الوجوه بـ MTCNN وشبكة CNN مضبوطة (EfficientNet-B0). مساحة تحت المنحنى (AUC) لكل فيديو 0.967 على فيديوهات DFDC لم يرها النموذج، مع اختبارات وCI. مشروع التخرج، بتقدير امتياز.</p></div><a class="go" href="https://github.com/Marwankhater/DEEP-FAKE-DETECTION" rel="noopener">الكود</a></li>
+        <li><div><h3>كشف التزييف العميق (Deepfake)</h3><p>كشف الوجوه بـ MTCNN وشبكة CNN مضبوطة (EfficientNet-B0). مساحة تحت المنحنى (AUC) لكل فيديو 0.967 على فيديوهات DFDC لم يرها النموذج، مع اختبارات و<a href="https://github.com/Marwankhater/DEEP-FAKE-DETECTION/actions" rel="noopener">CI</a>. مشروع التخرج، بتقدير امتياز.</p></div><a class="go" href="https://github.com/Marwankhater/DEEP-FAKE-DETECTION" rel="noopener">الكود</a></li>
       </ul>
     </div>
   </div></section>

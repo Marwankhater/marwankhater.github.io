@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Case study: a WhatsApp agent that answers management from the ERP | Marwan Khater</title>
+<meta name="description" content="Managers ask on WhatsApp and get branch figures read live from the ERP, with a morning summary and alerts. The problem, what was built and the result.">
+<link rel="canonical" href="https://marwankhater.github.io/case-studies/management-agent/">
+<link rel="alternate" hreflang="en" href="https://marwankhater.github.io/case-studies/management-agent/">
+<link rel="alternate" hreflang="ar" href="https://marwankhater.github.io/ar/case-studies/management-agent/">
+<link rel="alternate" hreflang="x-default" href="https://marwankhater.github.io/case-studies/management-agent/">
+<meta name="theme-color" content="#10161F">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Case study: a WhatsApp agent that answers management from the ERP">
+<meta property="og:description" content="Managers ask on WhatsApp and get branch figures read live from the ERP, with a morning summary and alerts. The problem, what was built and the result.">
+<meta property="og:image" content="https://marwankhater.github.io/assets/og/mgmt.jpg">
+<meta property="og:url" content="https://marwankhater.github.io/case-studies/management-agent/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310161F'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='16' font-weight='700' fill='%23C9A55F' text-anchor='middle'%3EMK%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://marwankhater.github.io/case-studies/management-agent/#page","url":"https://marwankhater.github.io/case-studies/management-agent/","name":"Case study: a WhatsApp agent that answers management from the ERP | Marwan Khater","inLanguage":"en","mainEntity":{"@id":"https://marwankhater.github.io/case-studies/management-agent/#work"},"breadcrumb":{"@id":"https://marwankhater.github.io/case-studies/management-agent/#crumbs"}},{"@type":"Article","@id":"https://marwankhater.github.io/case-studies/management-agent/#work","headline":"Case study: a WhatsApp agent that answers management from the ERP","description":"Managers ask on WhatsApp and get branch figures read live from the ERP, with a morning summary and alerts. The problem, what was built and the result.","author":{"@id":"https://marwankhater.github.io/#me"},"inLanguage":"en","datePublished":"2026-12-14","isAccessibleForFree":true,"workTranslation":{"@id":"https://marwankhater.github.io/ar/case-studies/management-agent/#work"}},{"@type":"BreadcrumbList","@id":"https://marwankhater.github.io/case-studies/management-agent/#crumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Marwan Khater","item":"https://marwankhater.github.io/"},{"@type":"ListItem","position":2,"name":"WhatsApp agent for management: case study","item":"https://marwankhater.github.io/case-studies/management-agent/"}]}]}</script>
+<style>
+  .kick { margin: 0 0 8px; color: var(--gold); font-weight: 650; font-size: 14px; letter-spacing: .02em; }
+  .demo-head h1 { max-width: 22ch; }
+  .demo-head .lede { font-size: 18px; color: var(--page-ink); max-width: 60ch; }
+  .facts { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 1080px; }
+  .facts li { border: 1px solid var(--page-rule); border-radius: 14px; padding: 16px; }
+  .facts b { display: block; font-size: 30px; line-height: 1.15; color: var(--gold); font-variant-numeric: tabular-nums; }
+  .facts span { font-size: 14.5px; }
+  .flow-h { margin: 36px 0 12px; font-size: 15px; color: var(--page-muted); font-weight: 600; }
+  .flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; max-width: 1080px; }
+  .flow li { position: relative; border: 1px solid var(--page-rule); border-radius: 12px; padding: 12px; color: var(--page-ink); font-weight: 600; font-size: 14.5px; line-height: 1.35; }
+  .flow li + li::before { content: ""; position: absolute; inset-inline-start: -10px; top: 50%; width: 10px; height: 1px; background: var(--gold); }
+  .flow .n { display: block; color: var(--gold); font-size: 12.5px; margin-bottom: 4px; }
+  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 28px 0 0; max-width: 1080px; }
+  .col { border: 1px solid var(--page-rule); border-radius: 14px; padding: 18px; }
+  .col h2 { margin: 0 0 10px; font-size: 17px; color: var(--page-ink); }
+  .col ul { margin: 0; padding-inline-start: 18px; display: grid; gap: 8px; font-size: 15px; }
+  .col li::marker { color: var(--gold); }
+  .end { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; margin: 32px 0 56px; max-width: 1080px; }
+  .cta { display: inline-flex; align-items: center; min-height: 48px; padding: 10px 22px; border-radius: 10px; background: var(--gold); color: var(--bg); font-weight: 650; text-decoration: none; }
+  .cta:hover { filter: brightness(1.08); }
+  .end p { margin: 0; font-size: 14.5px; color: var(--page-muted); }
+  .end p b { color: var(--page-ink); font-weight: 600; }
+  @media (max-width: 900px) { .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); } .flow li:nth-child(4)::before { display: none; } .cols { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 560px) { .facts { grid-template-columns: minmax(0, 1fr); gap: 8px; } .facts li { padding: 12px; } .facts b { font-size: 24px; } .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } .flow li:nth-child(odd)::before { display: none; } .flow li:nth-child(4)::before { display: block; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../../">Marwan Khater</a>
+  <nav class="nav" aria-label="On this page"><a href="../../#demos">Demos</a><a href="../../#work">Work</a><a href="../../#contact">Contact</a><a href="../../ar/case-studies/management-agent/" lang="ar" hreflang="ar">العربية</a></nav>
+</div></header>
+<main class="wrap">
+<div class="demo-head">
+  <a class="back" href="../../#work">← All work</a>
+  <p class="kick">Case study · Management · Odoo 16</p>
+  <h1>An agent on WhatsApp that answers managers from the ERP</h1>
+  <p class="lede">Reached production at a client. A manager asks about a branch in a chat and gets the figure from the ERP, without opening the system.</p>
+</div>
+<ul class="facts"><li><b>Production</b><span>reached at a client</span></li><li><b>From the ERP</b><span>every figure is read live, never made up by the model</span></li><li><b>After a yes</b><span>any change to data is shown first, then saved as a draft</span></li></ul>
+<p class="flow-h">From question to answer</p>
+<ol class="flow"><li><span class="n">1</span>Question</li><li><span class="n">2</span>Registered number</li><li><span class="n">3</span>Pick the lookup</li><li><span class="n">4</span>Read the ERP</li><li><span class="n">5</span>Word the answer</li><li><span class="n">6</span>Reply</li></ol>
+<div class="cols"><div class="col"><h2>The problem</h2><ul><li>Branch figures sit inside the ERP, so seeing one meant opening the system</li><li>Sales, margin, attendance, stock and returns are each a separate question</li><li>A figure that looks off has to reach management early</li></ul></div><div class="col"><h2>What I built</h2><ul><li>A WhatsApp agent on Odoo 16: the model picks the lookup, the figures come from the ERP</li><li>A morning summary on a schedule, and an alert as soon as a figure looks off</li><li>Only registered numbers get an answer, and a purchase order stays a draft until approved</li></ul></div><div class="col"><h2>The result</h2><ul><li>The agent reached production at a client</li><li>Managers ask in a chat and get the figure there</li><li>Nothing changes in the ERP without a person’s yes</li></ul></div></div>
+<div class="end">
+  <a class="cta" href="../../demos/management-agent/">Try the interactive demo</a>
+  <p><b>Stack:</b> A language model, WhatsApp through a webhook, Odoo 16</p>
+</div>
+</main>
+<footer class="site"><div class="wrap">
+  <span>Marwan Khater, Cairo, Egypt</span>
+  <span class="links"><a href="mailto:marwanashraf410@gmail.com">Email</a><a href="https://wa.me/201202853088">WhatsApp</a><a href="https://www.linkedin.com/in/marwan-khater-811660219/">LinkedIn</a><a href="https://github.com/Marwankhater">GitHub</a></span>
+</div></footer>
+</body>
+</html>
