@@ -32,7 +32,7 @@ const BR = [
   ['Branch 3', 52, 13, 7, 80, 95], ['Branch 4', 64, 4, 5, 94, 92], ['Branch 5', 47, 5, 4, 90, 91], ['Branch 6', 34, 3, 4, 92, 90],
 ]; // name, present, absent, late, attendance %, same day last week %
 $('branches').innerHTML = BR.slice().sort((a, b) => a[4] - b[4]).map(([n, p, a, l, pct, last]) =>
-  `<tr class="${last - pct >= 15 ? 'weak' : ''}"><td>${BN(n)}</td><td>${pct}%</td><td class="hide-s"><div class="bar" aria-hidden="true"><i style="width:${pct}%"></i></div></td><td>${a}</td><td>${l}</td></tr>`).join('');
+  `<tr class="${last - pct >= 15 ? 'weak' : ''}"><td>${BN(n)}</td><td><div class="o-rate"><div class="bar" aria-hidden="true"><i class="${pct >= 90 ? 'ok' : pct >= 75 ? 'warn' : 'bad'}" style="width:${pct}%"></i></div><b>${pct}%</b></div></td><td class="o-wide">${p}</td><td>${a}</td><td>${l}</td><td class="o-wide last">${last}%</td></tr>`).join('');
 const LOOK = [
   ['high', 'Branch 3: attendance fell 15 points', '80% yesterday against 95% on the same day last week.',
    'A branch is flagged when its attendance falls <code>15</code> points or more against the same weekday a week earlier. Comparing Wednesday with Wednesday avoids false alarms from the weekly pattern.'],
@@ -72,7 +72,7 @@ $('look').addEventListener('click', e => {
 /* 2. Attendance (sample) */
 const ON = T('Online', 'متصل');
 const DEVICES = [[BN('Branch 1') + ' · A', ON, 'ok'], [BN('Branch 2') + ' · A', ON, 'ok'], [BN('Branch 3') + ' · A', ON, 'ok'], [BN('Branch 5') + ' · B', T('Silent 31 h', 'صامت منذ 31 ساعة'), 'bad']];
-$('devices').innerHTML = DEVICES.map(([n, s, c]) => `<div><b>${n}</b><span class="pill ${c}">${s}</span></div>`).join('');
+$('devices').innerHTML = DEVICES.map(([n, s, c]) => `<tr><td>${n}</td><td><span class="pill ${c}">${s}</span></td></tr>`).join('');
 const PEOPLE = [
   { id: 'E-1021', name: 'Employee 1021', punches: ['07:52', '16:04'] },
   { id: 'E-1187', name: 'Employee 1187', punches: ['10:55', '16:10'] },
@@ -101,7 +101,7 @@ let synced = false;
 function renderDays() {
   $('days').innerHTML = PEOPLE.map(p => {
     const [label, c] = judge(p, synced);
-    return `<tr><td><button class="row-btn" type="button" data-id="${p.id}">${PN(p.name)}</button></td><td>${synced ? p.punches[0] || T('None', 'لا يوجد') : '·'}</td><td>${synced ? p.punches[1] || T('None', 'لا يوجد') : '·'}</td><td><span class="pill ${c}">${label}</span></td></tr>`;
+    return `<tr><td class="o-sel odoo-hide"></td><td><button class="row-btn" type="button" data-id="${p.id}">${PN(p.name)}</button></td><td>${synced ? p.punches[0] || T('None', 'لا يوجد') : '·'}</td><td>${synced ? p.punches[1] || T('None', 'لا يوجد') : '·'}</td><td><span class="pill ${c}">${label}</span></td></tr>`;
   }).join('');
 }
 renderDays();
@@ -167,8 +167,8 @@ function payslip() {
     [T('Lateness penalty', 'جزاء التأخير'), -penalty, T(`${penaltyDays} day(s) at ${egp(dayWage)} a day; capped at 5 days for one violation in a month (Labour Law 14/2025, Art. 143)`, `${penaltyDays} يوم بأجر ${egp(dayWage)} لليوم؛ بحد أقصى 5 أيام للمخالفة الواحدة في الشهر (قانون العمل 14 لسنة 2025، المادة 143)`)],
     [T('Advance recovered', 'استرداد السلفة'), -recovered, carried ? T(`${egp(advance)} due by the salary advance schedule; only what is left of this month's pay is taken`, `${egp(advance)} مستحقة حسب جدول السلفة؛ ويُخصم فقط ما تبقى من أجر هذا الشهر`) : T('Salary advance schedule', 'جدول السلفة')],
   ];
-  $('slip').innerHTML = rows.map(([n, v, ref]) => `<tr><td>${n}</td><td>${egp(v)}</td><td class="ref">${ref}</td></tr>`).join('') +
-    `<tr class="sum"><td>${T('Net pay', 'صافي الأجر')}</td><td>${egp(net)}</td><td class="ref"></td></tr>`;
+  $('slip').innerHTML = rows.map(([n, v, ref]) => `<tr><td>${n}</td><td class="num">${egp(v)}</td><td class="ref">${ref}</td></tr>`).join('') +
+    `<tr class="sum"><td>${T('Net pay', 'صافي الأجر')}</td><td class="num">${egp(net)}</td><td class="ref"></td></tr>`;
   const carry = $('carry');
   const short = due < 0 ? T(`The legal deductions are more than this month's pay, because insurance is due on at least the EGP ${egp(INS.min)} minimum insurance wage. `, `الاستقطاعات القانونية أكبر من أجر هذا الشهر، لأن التأمينات مستحقة على الأقل على الحد الأدنى لأجر الاشتراك ${egp(INS.min)} جنيه. `) : '';
   const rest = !carried ? '' : recovered
