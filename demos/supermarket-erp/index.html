@@ -72,6 +72,35 @@
     .tabs button[aria-selected="true"] { background: var(--gold); border-color: var(--gold); color: var(--bg); }
   }
   .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  /* The brief as it looks in the system: one violet headline card, light cards, striped notes. */
+  .o-brief .kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0 0 20px; }
+  .o-brief .kpi { background: #fff; border-radius: 16px; padding: 14px 16px; box-shadow: 0 1px 2px rgba(38,33,44,.05), 0 12px 30px -18px rgba(38,33,44,.28); }
+  .o-brief .kpi span { font-size: 14px; } .o-brief .kpi b { font-size: 30px; line-height: 1.3; margin: 0; } .o-brief .kpi small { color: var(--muted); display: block; line-height: 1.45; }
+  .o-brief .kpi.lead { border: 0; color: #fff; background: radial-gradient(circle at 0% 120%, rgba(244,137,53,.4), transparent 50%), linear-gradient(135deg, #5A4F7E, #71639E); }
+  .o-brief .kpi.lead span, .o-brief .kpi.lead small { color: #fff; }
+  .o-brief u { text-decoration: none; font-weight: 700; background: rgba(0,0,0,.2); border-radius: 99px; padding: 1px 8px; }
+  .o-card { border: 1px solid var(--rule); border-radius: 18px; padding: 14px 6px 6px; margin: 0 0 20px; box-shadow: 0 12px 30px -22px rgba(38,33,44,.3); }
+  .o-card h3 { margin: 0 12px 4px; } .o-brief h3 { font-size: 17px; font-weight: 700; } .o-brief > h3 { margin: 0; } .o-brief .sub { margin: 2px 0 0; color: var(--muted); }
+  .o-rate { display: flex; align-items: center; gap: 10px; } .o-rate .bar { flex: 1; min-width: 90px; background: #E9ECEF; } .o-rate b { min-width: 3em; font-weight: 700; }
+  .bar i.ok { background: #2B8C53; } .bar i.warn { background: #C97F14; } .bar i.bad { background: #C94A3E; }
+  .odoo tr.weak td:first-child { box-shadow: none; border-inline-start: 4px solid #C94A3E; } .odoo tr.weak .last { color: var(--bad); font-weight: 700; }
+  .odoo .look li { background: #fff; border-radius: 16px; box-shadow: none; border-inline-start: 4px solid #C97F14; } .odoo .look li.high { box-shadow: none; border-inline-start-color: #C94A3E; }
+  .odoo .explain { margin: 0; border-radius: 0; background: var(--hl); border-top: 1px solid var(--rule); }
+  .odoo .feed { margin: 0; padding: 0 16px; } .odoo .feed:not(:empty) { padding: 12px 16px; border-top: 1px solid var(--rule); } .odoo .feed li { border-radius: 4px; }
+  /* Form fields: a label beside a line, as Odoo draws them */
+  .odoo form.calc { margin: 18px 0 22px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 32px; }
+  .odoo form.calc > label:not(.opt) { grid-template-columns: minmax(0, 1fr) 120px; align-items: center; gap: 12px; font-weight: 500; }
+  .odoo form.calc input[type="number"] { width: 100%; border: 0; border-bottom: 1px solid #9AA1AB; border-radius: 0; padding: 8px 4px; min-height: 44px; background: none; text-align: end; }
+  .odoo form.calc input[type="number"]:hover, .odoo form.calc input[type="number"]:focus { border-bottom-color: var(--o); }
+  .odoo form.calc input { accent-color: #71639E; } .odoo form.calc .opt { min-height: 32px; }
+  .odoo form.calc fieldset { border: 0; padding: 0; } .odoo form.calc legend { padding: 0; }
+  .o-tab { display: inline-block; position: relative; z-index: 1; margin-bottom: -1px; padding: 9px 16px; font-size: 14px; font-weight: 500; border: 1px solid var(--rule); border-bottom-color: #fff; border-radius: 4px 4px 0 0; }
+  .o-lines { border-top: 1px solid var(--rule); }
+  .odoo .note.warn { background: var(--warn-t); color: var(--warn); border-radius: 4px; border: 0; margin-top: 10px; }
+  .grid2 > .odoo + .odoo { margin-top: 0; }
+  /* On a phone the legal reference goes under its line instead of off the edge. */
+  @container (max-width: 480px) { .slip tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; border-bottom: 1px solid var(--rule); } .slip th:nth-child(3), .slip td.ref:empty { display: none; } .odoo .slip td { border: 0; white-space: normal; } .slip td.ref { grid-column: 1 / -1; padding-top: 0; } .slip tr.sum { border-top: 2px solid var(--ink); } }
+  @container (max-width: 620px) { .o-brief .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .odoo form.calc { grid-template-columns: minmax(0, 1fr); } .o-rate .bar, .o-wide { display: none; } }
 </style>
 </head>
 <body>
@@ -96,70 +125,62 @@
 
 <!-- 1. Daily brief -->
 <section class="view" id="v-brief" role="tabpanel" aria-labelledby="tab-brief">
-  <div class="grid2">
-    <div class="panel">
-      <h2>Yesterday, all branches</h2>
-      <p class="sub">Sent to the general manager and the executives every day at noon. Branch managers cannot see it.</p>
-      <div class="kpis">
-        <div class="kpi hl"><span>Attendance</span><b>91%</b><small class="down">−3 pts vs last Wednesday</small></div>
-        <div class="kpi"><span>Present</span><b>412</b></div>
-        <div class="kpi"><span>Absent</span><b>41</b></div>
-        <div class="kpi"><span>Late</span><b>37</b></div>
-      </div>
-      <div class="tbl" tabindex="0" role="region" aria-label="Branches, scrolls sideways"><table>
-        <thead><tr><th>Branch</th><th>Attendance</th><th class="hide-s"><span class="vh">Attendance bar</span></th><th>Absent</th><th>Late</th></tr></thead>
-        <tbody id="branches"></tbody>
-      </table></div>
-      <p class="note">Attendance = present ÷ (present + absent). A branch that fell 15 points or more against the same day last week gets a red line. The head office counts as a branch.</p>
-    </div>
-    <div class="panel">
-      <h2>Worth a look</h2>
-      <p class="sub">Most serious first. Tap one to see the rule behind it.</p>
-      <ul class="look" id="look"></ul>
-    </div>
-  </div>
+<div class="odoo">
+<div class="o-nav" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M1 1h4v4H1zM6 1h4v4H6zM11 1h4v4h-4zM1 6h4v4H1zM6 6h4v4H6zM11 6h4v4h-4zM1 11h4v4H1zM6 11h4v4H6zM11 11h4v4h-4z"/></svg><b>Dashboard</b><span class=on>Morning Brief</span><span>Attendance Report</span><span>Monthly Report</span><em>M</em></div>
+<div class="o-cp"><div class="o-title"><div><span class="o-crumb">Morning Brief</span><h2>12/16/2026</h2></div></div><span class="o-pager" dir="ltr" aria-hidden="true">1 / 30</span></div>
+<div class="o-sheet o-brief">
+<p class="day">12/16/2026</p>
+<p class="headline">91% attendance. Branch 3 fell 15 points.</p>
+<div class="kpis"><div class="kpi lead"><span>Attendance</span><b>91%</b><small><u>↓ 3</u> points against the same day last week (94%)</small></div><div class="kpi"><span>Present</span><b>412</b><small>7 branches</small></div><div class="kpi"><span>Absent</span><b>41</b><small>7 on leave</small></div><div class="kpi"><span>Late</span><b>37</b><small>612 minutes in all</small></div></div>
+<div class="o-card"><h3>Branches</h3><div class="tbl" tabindex="0" role="region" aria-label="Branches, scrolls sideways"><table>
+<thead><tr><th>Branch</th><th>Attendance</th><th class=o-wide>Present</th><th>Absent</th><th>Late</th><th class=o-wide>Same day last week</th></tr></thead>
+<tbody id="branches"></tbody>
+</table></div>
+</div>
+<h3>Worth a look</h3>
+<p class="sub">Most serious first. Tap one to see the rule behind it.</p>
+<ul class="look" id="look"></ul>
+</div>
+<p class="note">Sent every day at noon to the general manager and the executives. Branch managers cannot see it. Attendance = present ÷ (present + absent). A branch that fell 15 points or more against the same day last week gets a red stripe. Sample data.</p>
+</div>
 </section>
 
 <!-- 2. Attendance -->
 <section class="view" id="v-att" role="tabpanel" aria-labelledby="tab-att" hidden>
-  <div class="grid2">
-    <div class="panel">
-      <h2>Judged attendance day</h2>
-      <p class="sub">Shift 8:00 to 16:00 for everyone below. Sample lateness policy: 10 minutes' grace.</p>
-      <div class="tbl" tabindex="0" role="region" aria-label="Attendance, scrolls sideways"><table>
-        <thead><tr><th>Employee</th><th>In</th><th>Out</th><th>Result</th></tr></thead>
-        <tbody id="days"></tbody>
-      </table></div>
-      <div class="explain" id="dayWhy" hidden aria-live="polite"></div>
-      <p class="note">The day is judged from punches, the shift and approved leave. Tap a name to see how.</p>
-    </div>
-    <div class="panel">
-      <h2>Fingerprint devices</h2>
-      <p class="sub">A small agent on each branch PC reads its devices and sends the punches to Odoo.</p>
-      <div class="dev" id="devices"></div>
-      <div style="margin-top:14px"><button class="btn primary" id="sync" type="button">Sync devices now</button></div>
-      <ul class="feed" id="feed" aria-live="polite"></ul>
-    </div>
-  </div>
+<div class="grid2">
+<div class="odoo">
+<div class="o-nav" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M1 1h4v4H1zM6 1h4v4H6zM11 1h4v4h-4zM1 6h4v4H1zM6 6h4v4H6zM11 6h4v4h-4zM1 11h4v4H1zM6 11h4v4H6zM11 11h4v4h-4z"/></svg><b>Attendance</b><span class=on>Daily Check In / Out</span><span>Month Map</span><span>Overtime</span><em>M</em></div>
+<div class="o-cp"><div class="o-title"><div><h2>Daily Check In / Out</h2></div></div><span class="o-search" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg><i>Today</i></span><span class="o-pager" dir="ltr" aria-hidden="true">1-7 / 7</span></div>
+<div class="tbl" tabindex="0" role="region" aria-label="Attendance, scrolls sideways"><table>
+<thead><tr><th class="o-sel odoo-hide"></th><th>Employee</th><th>In</th><th>Out</th><th>State</th></tr></thead>
+<tbody id="days"></tbody>
+</table></div>
+<div class="explain" id="dayWhy" hidden aria-live="polite"></div>
+<p class="note">Shift 8:00 to 16:00, with 10 minutes’ grace in this sample policy. The day is judged from punches, the shift and approved leave. Tap a name to see how.</p>
+</div>
+<div class="odoo">
+<div class="o-nav" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M1 1h4v4H1zM6 1h4v4H6zM11 1h4v4h-4zM1 6h4v4H1zM6 6h4v4H6zM11 6h4v4h-4zM1 11h4v4H1zM6 11h4v4H6zM11 11h4v4h-4z"/></svg><b>Attendance</b><em>M</em></div>
+<div class="o-cp"><div class="o-title"><button class="o-btn" id="sync" type="button">Sync devices now</button><div><h2>Attendance Devices</h2></div></div><span class="o-pager" dir="ltr" aria-hidden="true">1-4 / 4</span></div>
+<div class="tbl" tabindex="0" role="region" aria-label="Devices, scrolls sideways"><table>
+<thead><tr><th>Device</th><th>Connection</th></tr></thead>
+<tbody id="devices"></tbody>
+</table></div>
+<ul class="feed" id="feed" aria-live="polite"></ul>
+<p class="note">A small agent on each branch PC reads its devices and sends the punches to Odoo.</p>
+</div>
+</div>
 </section>
 
 <!-- 3. Payroll -->
 <section class="view" id="v-pay" role="tabpanel" aria-labelledby="tab-pay" hidden>
-  <div class="grid2">
-    <div class="panel">
-      <h2>Payslip</h2>
-      <p class="sub">Every line carries the legal reference it is computed from, as on the real payslip.</p>
-      <div class="tbl" tabindex="0" role="region" aria-label="Payslip, scrolls sideways"><table class="slip">
-        <thead><tr><th>Line</th><th>EGP</th><th>Based on</th></tr></thead>
-        <tbody id="slip"></tbody>
-      </table></div>
-      <p class="note warn" id="carry" role="status" hidden></p>
-      <p class="note" id="employer"></p>
-    </div>
-    <div class="panel">
-      <h2>Change the inputs</h2>
-      <p class="sub">Monthly figures in EGP. Sample employee.</p>
-      <form class="calc" id="calc">
+<div class="odoo">
+<div class="o-nav" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M1 1h4v4H1zM6 1h4v4H6zM11 1h4v4h-4zM1 6h4v4H1zM6 6h4v4H6zM11 6h4v4h-4zM1 11h4v4H1zM6 11h4v4H6zM11 11h4v4h-4z"/></svg><b>Payroll</b><span class=on>Payslips</span><span>Deductions and Advances</span><span>Monthly Report</span><em>M</em></div>
+<div class="o-cp"><div class="o-title"><div><span class="o-crumb">Payslips</span><h2>Employee 1342</h2></div></div><span class="o-pager" dir="ltr" aria-hidden="true">1 / 7</span></div>
+<div class="o-status" aria-hidden="true"><span>Draft</span><span class=on>Computed</span><span>Confirmed</span></div>
+<div class="o-sheet">
+<p class="day">Employee 1342</p>
+<p class="headline">Change the inputs</p>
+<form class="calc" id="calc">
         <label>Gross monthly pay<input type="number" id="gross" min="0" step="100" value="14500" inputmode="numeric"></label>
         <label>Salary advance to recover this month<input type="number" id="advance" min="0" step="50" value="1000" inputmode="numeric"></label>
         <label>Lateness penalty, in days' wage<input type="number" id="penalty" min="0" step="0.5" value="1" inputmode="decimal"></label>
@@ -170,8 +191,17 @@
           <label class="opt"><input type="radio" name="bearer" value="company"> The company (grossed up)</label>
         </fieldset>
       </form>
-    </div>
-  </div>
+<span class="o-tab">Salary computation</span>
+<div class="o-lines"><div class="tbl" tabindex="0" role="region" aria-label="Payslip, scrolls sideways"><table class="slip">
+<thead><tr><th>Line</th><th class="num">EGP</th><th>Reference</th></tr></thead>
+<tbody id="slip"></tbody>
+</table></div>
+</div>
+<p class="note warn" id="carry" role="status" hidden></p>
+<p class="note" id="employer"></p>
+</div>
+<p class="note">Every line carries the legal reference it is computed from, as on the real payslip. Sample employee, monthly figures in EGP.</p>
+</div>
 </section>
 
 <!-- 4. How it's built -->

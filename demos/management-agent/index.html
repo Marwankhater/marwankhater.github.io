@@ -40,10 +40,11 @@
     <form class="input"><input id="msg" aria-label="Type a message" placeholder="اكتب رسالة…" autocomplete="off"><button aria-label="Send">➤</button></form>
   </div></div>
   <div>
-    <div class="panel">
-      <h2>ERP · figures (sample)</h2>
-      <p class="sub">What the agent reads when it answers. Sample data.</p>
-      <div class="kpis">
+    <div class="odoo">
+      <div class="o-nav" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M1 1h4v4H1zM6 1h4v4H6zM11 1h4v4h-4zM1 6h4v4H1zM6 6h4v4H6zM11 6h4v4h-4zM1 11h4v4H1zM6 11h4v4H6zM11 11h4v4h-4z"/></svg><b>Sales</b><span class=on>Branches</span><span>Orders</span><span>Reporting</span><em>M</em></div>
+<div class="o-cp"><div class="o-title"><div><span class="o-crumb">Branches</span><h2>Branch sales</h2></div></div><span class="o-search" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg><i>Today</i></span><span class="o-pager" dir="ltr" aria-hidden="true">1-6 / 6</span></div>
+
+      <div class="kpis o-banner">
         <div class="kpi" id="k-sales"><span>Sales yesterday</span><b>EGP 1.24M</b><small class="up">+6% vs weekly avg</small></div>
         <div class="kpi" id="k-att"><span>Attendance today</span><b>96%</b><small class="down">7 absent</small></div>
         <div class="kpi" id="k-target"><span>Branches above target</span><b>3 of 6</b><small class="up">yesterday</small></div>
@@ -59,9 +60,10 @@
           <tr id="b6"><td>Branch 6</td><td>EGP 91,200</td><td class="down">−3%</td><td><span class="pill ok">On track</span></td></tr>
         </tbody>
       </table></div>
+      <p class="note">Sample data, as the agent reads it in Odoo 16.</p>
     </div>
-    <div class="panel">
-      <h2>Alerts sent today</h2>
+    <div class="odoo">
+      <div class="o-chat"><h2>Alerts sent today</h2><span aria-hidden="true">Send message</span><span aria-hidden="true">Log note</span><span aria-hidden="true">Activities</span></div>
       <ul class="events" id="alerts"><li><span class="when">8:00 AM</span><b>Morning summary</b> sent to management</li></ul>
     </div>
   </div>
