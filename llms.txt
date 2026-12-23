@@ -47,6 +47,8 @@ Each demo runs with sample data. All but MK CRM, my own product, are rebuilt fro
 - [OdooBot AI for Odoo 16](https://github.com/Marwankhater/AI_bot_for_odoo16): turns chat requests into Odoo quotations, saved only after the user confirms.
 - [Deepfake detection](https://github.com/Marwankhater/DEEP-FAKE-DETECTION): MTCNN face detection and a fine-tuned CNN, per-video AUC 0.967 on held-out DFDC videos.
 
+- [What my evaluation gate actually checks](https://marwankhater.github.io/writing/evaluation-gate/): the four thresholds, the hard fail on an access leak, what the gate caught in practice, and what it does not cover ([in Arabic](https://marwankhater.github.io/ar/writing/evaluation-gate/)).
+
 ## Profile
 
 - [Portfolio, English](https://marwankhater.github.io/)
