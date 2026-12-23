@@ -132,7 +132,7 @@
   .job:last-child { border-bottom: 1px solid var(--rule); }
   .job .when { font-size: 14px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
   .job .at { grid-column: 1 / -1; font-size: 14px; color: var(--muted); }
-  .job ul { grid-column: 1 / -1; margin: 8px 0 0; padding-inline-start: 18px; }
+  .job ul { grid-column: 1 / -1; margin: 8px 0 0; padding-inline-start: 18px;  list-style: disc; }
   .job li { margin: 3px 0; }
 
   /* skills */
@@ -165,6 +165,16 @@
   .reach li:hover { border-color: color-mix(in srgb, var(--gold) 55%, transparent); }
   .contact .fine { grid-column: 1 / -1; margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--rule); font-size: 14px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 
+  /* header menu on small screens */
+  .menu { display: none; position: relative; }
+  .menu summary { list-style: none; display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 14px; border: 1px solid #5E6876; border-radius: 8px; color: var(--ink); font-weight: 600; font-size: 15px; cursor: pointer; }
+  .menu summary::-webkit-details-marker { display: none; }
+  .menu summary::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
+  .menu[open] summary { border-color: var(--gold); }
+  .menu .panel { position: absolute; inset-inline-end: 0; top: calc(100% + 8px); min-width: 210px; display: grid; gap: 2px; padding: 6px; background: var(--raise); border: 1px solid var(--rule); border-radius: 12px; box-shadow: 0 14px 34px rgba(0,0,0,.45); z-index: 30; }
+  .menu .panel a { display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 8px; color: var(--body); text-decoration: none; font-size: 16px; }
+  .menu .panel a:hover, .menu .panel a:focus-visible { background: var(--bg); color: var(--ink); }
+
   @media (max-width: 860px) {
     .sec > .wrap, .contact .wrap { grid-template-columns: 150px minmax(0, 1fr); gap: 28px; }
     .intro { grid-template-columns: 160px minmax(0, 1fr); gap: 0 28px; padding-block: 48px 36px; }
@@ -176,7 +186,8 @@
   @media (max-width: 640px) {
     body { font-size: 16px; }
     .bar nav { gap: 16px; }
-    .bar nav a.hide-s { display: none; }
+    .bar nav { display: none; }
+    .menu { display: block; }
     .intro { grid-template-columns: 88px minmax(0, 1fr); gap: 0 16px; padding-block: 28px 32px; }
     .intro > div:not(.links) { display: contents; }
     .intro .face { grid-row: 1 / span 4; width: 88px; height: 110px; border-radius: 12px; }
@@ -184,7 +195,7 @@
     .intro h1 { font-size: 32px; }
     .intro .pitch, .intro .summary, .intro .nums, .intro .links { grid-column: 1 / -1; }
     .links { margin-top: 18px; }
-    .summary { font-size: 17px; order: 1; }
+    .summary { font-size: 17px; }
     .actions .btn { flex: 1 1 auto; }
     .role { font-size: 18px; }
     .role .sep { display: none; }
@@ -231,6 +242,10 @@
 <header class="bar"><div class="wrap">
   <a class="me" href="./">مروان خاطر</a>
   <nav aria-label="الأقسام"><a href="#demos">العروض</a><a href="#work" class="hide-xs">الأعمال</a><a href="#experience" class="hide-s">الخبرة</a><a href="#contact" class="hide-s">تواصل</a><a href="../" lang="en" hreflang="en">English</a><a class="cv" href="../assets/Marwan_Khater_CV.pdf" target="_blank" rel="noopener">CV</a></nav>
+  <details class="menu">
+    <summary>القائمة</summary>
+    <div class="panel" onclick="if(event.target.closest('a'))this.closest('details').removeAttribute('open')"><a href="#code">أنظمة الذكاء الاصطناعي</a><a href="#demos">العروض</a><a href="#work">الأعمال</a><a href="#experience">الخبرة</a><a href="#contact">تواصل</a><a href="../" lang="en" hreflang="en">English</a><a href="../assets/Marwan_Khater_CV.pdf" target="_blank" rel="noopener">السيرة الذاتية (PDF)</a></div>
+  </details>
 </div></header>
 
 <main id="main">
@@ -240,32 +255,45 @@
       <h1 id="h-name">مروان خاطر</h1>
       <p class="en-name" lang="en" dir="ltr">Marwan Khater</p>
       <p class="role">مهندس حلول ذكاء اصطناعي <span class="sep">· </span><span class="nw">وكلاء LLM وأنظمة أودو ERP</span></p>
-      <p class="where">القاهرة، مصر. مستعد للانتقال إلى أي مكان أو العمل عن بُعد.</p>
+      <p class="where">القاهرة، مصر.</p>
       <p class="pitch">وكلاء ذكاء اصطناعي يردّون على إدارتك وعملائك على واتساب وفي المكالمات، من بياناتك أنت</p>
       <p class="summary">أبني الوكلاء وأنظمة أودو ERP التي تقف وراءهم، من أول اجتماع حتى التشغيل. وكل نظام بنيته لعميل وصل إلى الإنتاج.</p>
       <ul class="nums"><li><b>4</b> شركات تعمل بنظام الموارد البشرية والرواتب الذي بنيته</li><li><b>186</b> موظفاً و<b>9</b> فروع في إحداها</li><li>تجهيز الحضور والرواتب: من <b>أكثر من 10 أيام</b> إلى <b>أقل من دقيقة</b></li></ul>
     </div>
     <div class="links">
         <div class="actions">
-          <a class="btn main" href="#demos">جرّب العروض الحيّة</a>
+          <a class="btn main" href="../assets/Marwan_Khater_CV.pdf" target="_blank" rel="noopener">السيرة الذاتية</a>
+          <a class="btn" href="#demos">جرّب العروض</a>
           <a class="btn" href="mailto:marwanashraf410@gmail.com">راسلني بالبريد</a>
         </div>
-        <p class="elsewhere"><a href="https://www.linkedin.com/in/marwan-khater-811660219/" rel="noopener">LinkedIn</a><a href="https://github.com/Marwankhater" rel="noopener">GitHub</a><a href="https://wa.me/201202853088?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%85%D8%B1%D9%88%D8%A7%D9%86%D8%8C%20%D8%B4%D8%A7%D9%87%D8%AF%D8%AA%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%D9%88%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%AA%D8%AD%D8%AF%D8%AB%20%D9%85%D8%B9%D9%83." rel="noopener">واتساب</a><a href="../assets/Marwan_Khater_CV.pdf" target="_blank" rel="noopener">السيرة الذاتية</a></p>
+        <p class="elsewhere"><a href="https://www.linkedin.com/in/marwan-khater-811660219/" rel="noopener">LinkedIn</a><a href="https://github.com/Marwankhater" rel="noopener">GitHub</a><a href="https://wa.me/201202853088?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%85%D8%B1%D9%88%D8%A7%D9%86%D8%8C%20%D8%B4%D8%A7%D9%87%D8%AF%D8%AA%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%D9%88%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%AA%D8%AD%D8%AF%D8%AB%20%D9%85%D8%B9%D9%83." rel="noopener">واتساب</a></p>
       </div>
   </section>
 
-  <section class="sec" id="demos" aria-labelledby="h-demos"><div class="wrap">
-    <h2 id="h-demos">العروض الحيّة</h2>
+  <section class="sec" id="code" aria-labelledby="h-code"><div class="wrap">
+    <h2 id="h-code">أنظمة ذكاء اصطناعي بنيتها</h2>
     <div class="body">
-      <p class="lede">مبنية من أنظمة وصلت إلى الإنتاج، ومعها منتجي MK CRM، وكلها ببيانات تجريبية. كل عرض يشرح كيف يعمل النظام الحقيقي.</p>
+      <ul class="repos">
+        <li><div><h3>Enterprise RAG engine</h3><p>يجيب عن الأسئلة من مستندات الشركة وقاعدة بيانات المبيعات معاً، مستخدماً فقط ما يُسمح للسائل برؤيته. الالتزام بالمصادر (Ragas faithfulness) ‏0.96 بدون أي تسريب للصلاحيات، والمقطع الصحيح يظهر في الخمسة الأولى لكل سؤال قابل للإجابة، وبوابة تقييم من 62 حالة تعمل في <a href="https://github.com/Marwankhater/enterprise-rag-engine/actions" rel="noopener">CI</a>.</p></div><a class="go" href="https://github.com/Marwankhater/enterprise-rag-engine" rel="noopener">الكود</a></li>
+        <li><div><h3>OdooBot AI لأودو 16</h3><p>اكتب في محادثة أودو “اعمل عرض سعر لأحمد، 5 وحدات”. يجد العميل والمنتج الحقيقيين، ويعرض الإجمالي بالضريبة، ولا يحفظ إلا بعد تأكيدك. اختبارات آلية تعمل في <a href="https://github.com/Marwankhater/AI_bot_for_odoo16/actions" rel="noopener">CI</a>.</p></div><a class="go" href="https://github.com/Marwankhater/AI_bot_for_odoo16" rel="noopener">الكود</a></li>
+        <li><div><h3>مساعد حجز المطاعم</h3><p>يحجز الطاولات ويستعلم عنها ويلغيها، بالعربية واللهجة المصرية والإنجليزية. Rasa 3 وPython وSQLite.</p></div><a class="go" href="https://github.com/Marwankhater/restaurant_Chatbot_assistant" rel="noopener">الكود</a></li>
+        <li><div><h3>كشف التزييف العميق (Deepfake)</h3><p>كشف الوجوه بـ MTCNN وشبكة CNN مضبوطة (EfficientNet-B0). مساحة تحت المنحنى (AUC) لكل فيديو 0.967 على فيديوهات DFDC لم يرها النموذج، مع اختبارات و<a href="https://github.com/Marwankhater/DEEP-FAKE-DETECTION/actions" rel="noopener">CI</a>. مشروع التخرج، بتقدير امتياز.</p></div><a class="go" href="https://github.com/Marwankhater/DEEP-FAKE-DETECTION" rel="noopener">الكود</a></li>
+      </ul>
+    </div>
+  </div></section>
+
+  <section class="sec" id="demos" aria-labelledby="h-demos"><div class="wrap">
+    <h2 id="h-demos">عروض تفاعلية</h2>
+    <div class="body">
+      <p class="lede">مبنية من أنظمة وصلت إلى الإنتاج، ومعها منتجي MK CRM، وكلها محاكاة ببيانات تجريبية، وليست النموذج الذي يعمل عند العميل. كل عرض يشرح كيف يعمل النظام الحقيقي.</p>
       <div class="cards">
-        <a class="card wide" href="demos/supermarket-erp/"><div class="shot"><img src="../assets/img/erp.webp" width="880" height="500" loading="lazy" decoding="async" alt="شاشة المهام في النظام: حضور اليوم، والكروت التي تنتظر المدير، وزكي المساعد الذي يشرح كل رقم"></div><div class="txt"><h3>ERP لسلسلة سوبر ماركت</h3><p>المهام مع مساعد داخل النظام، ولوحة المبيعات، والحضور بالبصمة، والرواتب وفق القانون المصري.</p><i>افتح العرض</i></div></a>
-<a class="card" href="demos/mk-crm/"><div class="shot"><img src="../assets/img/crm-card-ar.webp" width="880" height="500" loading="lazy" decoding="async" alt="محادثة واتساب في MK CRM، وبجانبها ميزانية العميل في انتظار الاعتماد"></div><div class="txt"><h3>MK CRM</h3><p>ردّ على عميل، واعتمد المعلومة التي ظهرت في المحادثة، وانقل الصفقة.</p><i>افتح العرض</i></div></a>
-<a class="card" href="demos/manufacturer-erp/"><div class="shot"><img src="../assets/img/mfg-ar.webp" width="880" height="500" loading="lazy" decoding="async" alt="دفعات من مصانع خارجية، محجوزة حتى تفرج عنها الجودة"></div><div class="txt"><h3>ERP لمصنع وموزّع</h3><p>احجز الدفعة حتى تجتاز الجودة، ثم بِعها.</p><i>افتح العرض</i></div></a>
-        <a class="card" href="demos/management-agent/"><div class="shot"><img src="../assets/img/mgmt.webp" width="880" height="500" loading="lazy" decoding="async" alt="محادثة واتساب مع وكيل الإدارة بجانب أرقام الـ ERP الحية لكل فرع"></div><div class="txt"><h3>وكيل واتساب للإدارة</h3><p>اسأل عن أي فرع ويصلك الرقم من الـ ERP.</p><i>افتح العرض</i></div></a>
-<a class="card" href="demos/restaurant-agent/"><div class="shot"><img src="../assets/img/restaurant.webp" width="880" height="500" loading="lazy" decoding="async" alt="عميل يطلب بالعربية على واتساب فيظهر الطلب على شاشة المطبخ"></div><div class="txt"><h3>وكيل طلبات المطعم</h3><p>اطلب بالعربي وشاهد الطلب يصل إلى شاشة المطبخ.</p><i>افتح العرض</i></div></a>
-<a class="card" href="demos/booking-agent/"><div class="shot"><img src="../assets/img/booking.webp" width="880" height="500" loading="lazy" decoding="async" alt="حجز على واتساب يظهر في جدول الـ ERP"></div><div class="txt"><h3>وكيل الحجوزات</h3><p>اختر موعداً متاحاً ويظهر الحجز في الـ ERP.</p><i>افتح العرض</i></div></a>
-<a class="card" href="demos/voice-agent/"><div class="shot"><img src="../assets/img/voice.webp" width="880" height="500" loading="lazy" decoding="async" alt="وكيل صوتي في مكالمة تجريبية مع عميل"></div><div class="txt"><h3>وكيل المكالمات الصوتية</h3><p>تابع مكالمة تجريبية مع الوكيل الصوتي.</p><i>افتح العرض</i></div></a>
+        <a class="card wide" href="demos/supermarket-erp/"><div class="shot"><img src="../assets/img/erp.webp" width="880" height="500" loading="lazy" decoding="async" alt="شاشة المهام في النظام: حضور اليوم، والكروت التي تنتظر المدير، وزكي المساعد الذي يشرح كل رقم"></div><div class="txt"><h3>ERP لسلسلة سوبر ماركت</h3><p>المهام مع مساعد داخل النظام، ولوحة المبيعات، والحضور بالبصمة، والرواتب وفق القانون المصري.</p><i>افتح العرض · محاكاة</i></div></a>
+<a class="card" href="demos/mk-crm/"><div class="shot"><img src="../assets/img/crm-card-ar.webp" width="880" height="500" loading="lazy" decoding="async" alt="محادثة واتساب في MK CRM، وبجانبها ميزانية العميل في انتظار الاعتماد"></div><div class="txt"><h3>MK CRM</h3><p>ردّ على عميل، واعتمد المعلومة التي ظهرت في المحادثة، وانقل الصفقة.</p><i>افتح العرض · محاكاة</i></div></a>
+<a class="card" href="demos/manufacturer-erp/"><div class="shot"><img src="../assets/img/mfg-ar.webp" width="880" height="500" loading="lazy" decoding="async" alt="دفعات من مصانع خارجية، محجوزة حتى تفرج عنها الجودة"></div><div class="txt"><h3>ERP لمصنع وموزّع</h3><p>احجز الدفعة حتى تجتاز الجودة، ثم بِعها.</p><i>افتح العرض · محاكاة</i></div></a>
+        <a class="card" href="demos/management-agent/"><div class="shot"><img src="../assets/img/mgmt.webp" width="880" height="500" loading="lazy" decoding="async" alt="محادثة واتساب مع وكيل الإدارة بجانب أرقام الـ ERP الحية لكل فرع"></div><div class="txt"><h3>وكيل واتساب للإدارة</h3><p>اسأل عن أي فرع ويصلك الرقم من الـ ERP.</p><i>افتح العرض · محاكاة</i></div></a>
+<a class="card" href="demos/restaurant-agent/"><div class="shot"><img src="../assets/img/restaurant.webp" width="880" height="500" loading="lazy" decoding="async" alt="عميل يطلب بالعربية على واتساب فيظهر الطلب على شاشة المطبخ"></div><div class="txt"><h3>وكيل طلبات المطعم</h3><p>اطلب بالعربي وشاهد الطلب يصل إلى شاشة المطبخ.</p><i>افتح العرض · محاكاة</i></div></a>
+<a class="card" href="demos/booking-agent/"><div class="shot"><img src="../assets/img/booking.webp" width="880" height="500" loading="lazy" decoding="async" alt="حجز على واتساب يظهر في جدول الـ ERP"></div><div class="txt"><h3>وكيل الحجوزات</h3><p>اختر موعداً متاحاً ويظهر الحجز في الـ ERP.</p><i>افتح العرض · محاكاة</i></div></a>
+<a class="card" href="demos/voice-agent/"><div class="shot"><img src="../assets/img/voice.webp" width="880" height="500" loading="lazy" decoding="async" alt="وكيل صوتي في مكالمة تجريبية مع عميل"></div><div class="txt"><h3>وكيل المكالمات الصوتية</h3><p>تابع مكالمة تجريبية مع الوكيل الصوتي.</p><i>افتح العرض · محاكاة</i></div></a>
       </div>
       <p class="note">صفحات العروض بالعربية، ولكل عرض نسخة إنجليزية.</p>
     </div>
@@ -311,17 +339,6 @@
     </div>
   </div></section>
 
-  <section class="sec" id="code" aria-labelledby="h-code"><div class="wrap">
-    <h2 id="h-code">مشاريع مفتوحة المصدر</h2>
-    <div class="body">
-      <ul class="repos">
-        <li><div><h3>Enterprise RAG engine</h3><p>يجيب عن الأسئلة من مستندات الشركة وقاعدة بيانات المبيعات معاً، مستخدماً فقط ما يُسمح للسائل برؤيته. الالتزام بالمصادر (Ragas faithfulness) ‏0.96 بدون أي تسريب للصلاحيات، وبوابة تقييم تعمل في <a href="https://github.com/Marwankhater/enterprise-rag-engine/actions" rel="noopener">CI</a>.</p></div><a class="go" href="https://github.com/Marwankhater/enterprise-rag-engine" rel="noopener">الكود</a></li>
-        <li><div><h3>OdooBot AI لأودو 16</h3><p>اكتب في محادثة أودو “اعمل عرض سعر لأحمد، 5 وحدات”. يجد العميل والمنتج الحقيقيين، ويعرض الإجمالي بالضريبة، ولا يحفظ إلا بعد تأكيدك. اختبارات آلية تعمل في <a href="https://github.com/Marwankhater/AI_bot_for_odoo16/actions" rel="noopener">CI</a>.</p></div><a class="go" href="https://github.com/Marwankhater/AI_bot_for_odoo16" rel="noopener">الكود</a></li>
-        <li><div><h3>مساعد حجز المطاعم</h3><p>يحجز الطاولات ويستعلم عنها ويلغيها، بالعربية واللهجة المصرية والإنجليزية. Rasa 3 وPython وSQLite.</p></div><a class="go" href="https://github.com/Marwankhater/restaurant_Chatbot_assistant" rel="noopener">الكود</a></li>
-        <li><div><h3>كشف التزييف العميق (Deepfake)</h3><p>كشف الوجوه بـ MTCNN وشبكة CNN مضبوطة (EfficientNet-B0). مساحة تحت المنحنى (AUC) لكل فيديو 0.967 على فيديوهات DFDC لم يرها النموذج، مع اختبارات و<a href="https://github.com/Marwankhater/DEEP-FAKE-DETECTION/actions" rel="noopener">CI</a>. مشروع التخرج، بتقدير امتياز.</p></div><a class="go" href="https://github.com/Marwankhater/DEEP-FAKE-DETECTION" rel="noopener">الكود</a></li>
-      </ul>
-    </div>
-  </div></section>
 
   <section class="sec" id="education" aria-labelledby="h-edu"><div class="wrap">
     <h2 id="h-edu">التعليم</h2>
@@ -353,8 +370,8 @@
     <p class="lead-in">متاح لوظائف ومشاريع في وكلاء الذكاء الاصطناعي وأنظمة أودو ERP. مستعد للانتقال إلى أي مكان أو العمل عن بُعد.</p>
     <ul class="reach">
       <li><span>البريد الإلكتروني</span><a href="mailto:marwanashraf410@gmail.com"><bdi dir="ltr">marwanashraf410@gmail.com</bdi></a></li>
-      <li><span>واتساب</span><a href="https://wa.me/201202853088?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%85%D8%B1%D9%88%D8%A7%D9%86%D8%8C%20%D8%B4%D8%A7%D9%87%D8%AF%D8%AA%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%D9%88%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%AA%D8%AD%D8%AF%D8%AB%20%D9%85%D8%B9%D9%83." rel="noopener"><bdi dir="ltr">+20 120 285 3088</bdi></a></li>
-      <li><span>مكالمات</span><a href="tel:+201028799804"><bdi dir="ltr">+20 102 879 9804</bdi></a></li>
+      <li><span>واتساب · أسرع رد</span><a href="https://wa.me/201202853088?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%85%D8%B1%D9%88%D8%A7%D9%86%D8%8C%20%D8%B4%D8%A7%D9%87%D8%AF%D8%AA%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%D9%88%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%AA%D8%AD%D8%AF%D8%AB%20%D9%85%D8%B9%D9%83." rel="noopener"><bdi dir="ltr">+20 120 285 3088</bdi></a></li>
+      <li><span>مكالمة هاتفية</span><a href="tel:+201028799804"><bdi dir="ltr">+20 102 879 9804</bdi></a></li>
       <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/marwan-khater-811660219/" rel="noopener">Marwan Khater</a></li>
       <li><span>GitHub</span><a href="https://github.com/Marwankhater" rel="noopener">Marwankhater</a></li>
       <li><span>السيرة الذاتية</span><a href="../assets/Marwan_Khater_CV.pdf" target="_blank" rel="noopener">عرض السيرة الذاتية (PDF، بالإنجليزية)</a></li>

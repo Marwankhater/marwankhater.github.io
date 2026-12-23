@@ -103,7 +103,7 @@ footer.site .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-cont
 footer.site .links { display: flex; flex-wrap: wrap; gap: 0 18px; }
 footer.site .links a { display: inline-flex; align-items: center; min-height: 44px; }
 @media (max-width: 900px) { .stage { grid-template-columns: 1fr; } }
-@media (max-width: 640px) { .nav { gap: 14px; font-size: 14.5px; } .screen { height: 560px; } .hide-s { display: none; } th, td { padding-left: 6px; padding-right: 6px; } th { white-space: normal; } td .pill { white-space: normal; } table { font-size: 14px; } }
+@media (max-width: 640px) { .brand { font-size: 16px; white-space: nowrap; } .nav { gap: 14px; font-size: 14.5px; } .screen { height: 560px; } .hide-s { display: none; } th, td { padding-left: 6px; padding-right: 6px; } th { white-space: normal; } td .pill { white-space: normal; } table { font-size: 14px; } }
 @media (max-width: 380px) { .nav { gap: 10px; } .nav a[href$="#work"] { display: none; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; scroll-behavior: auto !important; } }
 
