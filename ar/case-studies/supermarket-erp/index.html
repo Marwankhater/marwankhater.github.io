@@ -44,7 +44,7 @@
   .end p { margin: 0; font-size: 14.5px; color: var(--page-muted); }
   .end p b { color: var(--page-ink); font-weight: 600; }
   @media (max-width: 900px) { .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); } .flow li:nth-child(4)::before { display: none; } .cols { grid-template-columns: minmax(0, 1fr); } }
-  @media (max-width: 560px) { .facts { gap: 8px; } .facts li { padding: 12px; } .facts b { font-size: 24px; } .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } .flow li:nth-child(odd)::before { display: none; } .flow li:nth-child(4)::before { display: block; } }
+  @media (max-width: 560px) { .facts { gap: 8px; grid-template-columns: minmax(0, 1fr); } .facts li { padding: 12px; } .facts b { font-size: 24px; } .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } .flow li:nth-child(odd)::before { display: none; } .flow li:nth-child(4)::before { display: block; } }
 </style>
 </head>
 <body>
@@ -57,9 +57,9 @@
   <a class="back" href="../../#work">→ كل الأعمال</a>
   <p class="kick">دراسة حالة · تجزئة · أودو 19</p>
   <h1>نظام واحد للموارد البشرية والحضور والرواتب لسلسلة سوبر ماركت</h1>
-  <p class="lede">يعمل في الإنتاج لتسعة فروع وإدارة. كل بصمة تتحول إلى قسيمة راتب وفق القانون المصري، ولا يرى كل مدير فرع إلا فرعه.</p>
+  <p class="lede">يعمل في الإنتاج لتسعة فروع وإدارة. كل بصمة تتحول إلى قسيمة راتب وفق القانون المصري، وبيانات كل فرع منفصلة عن غيره.</p>
 </div>
-<ul class="facts"><li><b><bdi dir="ltr">9 + 1</bdi></b><span>فروع وإدارة على نظام واحد</span></li><li><b><bdi dir="ltr">Live</bdi></b><span>في الإنتاج على أودو 19</span></li><li><b><bdi dir="ltr">0</bdi></b><span>بيانات فرع ظاهرة لفرع آخر</span></li></ul>
+<ul class="facts"><li><b>أكثر من 10 أيام</b><span>من تجميع الحضور والخصومات والسلف، صارت أقل من دقيقة</span></li><li><b>44 ثانية</b><span>لاعتماد الشهر بدلاً من 15 دقيقة (<a href="../payroll-approval-speed/">كيف</a>)</span></li><li><b>186 موظفاً</b><span>في تسعة فروع وإدارة</span></li></ul>
 <p class="flow-h">من البصمة إلى قسيمة الراتب</p>
 <ol class="flow"><li><span class="n">1</span>البصمة</li><li><span class="n">2</span>الربط بالموظف</li><li><span class="n">3</span>تقسيم الورديات</li><li><span class="n">4</span>حكم اليوم</li><li><span class="n">5</span>قفل الشهر</li><li><span class="n">6</span>القسيمة</li></ol>
 <div class="real full"><figure><a href="../../../assets/img/erp-tasks.webp" target="_blank" rel="noopener"><img src="../../../assets/img/erp-tasks.webp" width="1290" height="740" decoding="async" alt="شاشة مهامي: مدير الموارد البشرية يبدأ يومه من هنا: من حضر، وما الذي ينتظر قراره. وعند الوقوف على أي كارت يشرح زكي من أين جاء الرقم."></a><figcaption><b>شاشة مهامي.</b> مدير الموارد البشرية يبدأ يومه من هنا: من حضر، وما الذي ينتظر قراره. وعند الوقوف على أي كارت يشرح زكي من أين جاء الرقم.</figcaption></figure><figure><a href="../../../assets/img/erp-sales.webp" target="_blank" rel="noopener"><img src="../../../assets/img/erp-sales.webp" width="1554" height="762" decoding="async" alt="لوحة المالك: ضغطة على «ليه؟» تفكّ رقم المبيعات خطوة خطوة، من سعر القائمة حتى الصافي."></a><figcaption><b>لوحة المالك.</b> ضغطة على «ليه؟» تفكّ رقم المبيعات خطوة خطوة، من سعر القائمة حتى الصافي.</figcaption></figure></div>
