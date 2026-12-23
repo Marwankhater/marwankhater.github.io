@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دراسة حالة: إجابات من مستندات الشركة، وبس من اللي المتسائل مسموح له يقراه | مروان خاطر</title>
+<meta name="description" content="محرك RAG مفتوح المصدر: الصلاحيات داخل استعلام البحث نفسه، وكل إجابة لها مصادرها ويتم التحقق منها، وبوابة تقييم من 62 حالة في الـ CI.">
+<link rel="canonical" href="https://marwankhater.github.io/ar/case-studies/rag-engine/">
+<link rel="alternate" hreflang="ar" href="https://marwankhater.github.io/ar/case-studies/rag-engine/">
+<link rel="alternate" hreflang="en" href="https://marwankhater.github.io/case-studies/rag-engine/">
+<link rel="alternate" hreflang="x-default" href="https://marwankhater.github.io/case-studies/rag-engine/">
+<meta name="theme-color" content="#10161F">
+<meta property="og:type" content="article">
+<meta property="og:title" content="دراسة حالة: إجابات من مستندات الشركة، وبس من اللي المتسائل مسموح له يقراه">
+<meta property="og:description" content="محرك RAG مفتوح المصدر: الصلاحيات داخل استعلام البحث نفسه، وكل إجابة لها مصادرها ويتم التحقق منها، وبوابة تقييم من 62 حالة في الـ CI.">
+<meta property="og:image" content="https://marwankhater.github.io/assets/og/home.jpg">
+<meta property="og:url" content="https://marwankhater.github.io/ar/case-studies/rag-engine/">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310161F'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='16' font-weight='700' fill='%23C9A55F' text-anchor='middle'%3EMK%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://marwankhater.github.io/ar/case-studies/rag-engine/#page","url":"https://marwankhater.github.io/ar/case-studies/rag-engine/","name":"دراسة حالة: إجابات من مستندات الشركة، وبس من اللي المتسائل مسموح له يقراه | مروان خاطر","inLanguage":"ar","mainEntity":{"@id":"https://marwankhater.github.io/ar/case-studies/rag-engine/#work"},"breadcrumb":{"@id":"https://marwankhater.github.io/ar/case-studies/rag-engine/#crumbs"}},{"@type":"Article","@id":"https://marwankhater.github.io/ar/case-studies/rag-engine/#work","headline":"إجابات من مستندات الشركة، وبس من اللي المتسائل مسموح له يقراه","description":"محرك RAG مفتوح المصدر: الصلاحيات داخل استعلام البحث نفسه، وكل إجابة لها مصادرها ويتم التحقق منها، وبوابة تقييم من 62 حالة في الـ CI.","author":{"@id":"https://marwankhater.github.io/#me"},"inLanguage":"ar","datePublished":"2026-12-23","isAccessibleForFree":true,"translationOfWork":{"@id":"https://marwankhater.github.io/case-studies/rag-engine/#work"}},{"@type":"BreadcrumbList","@id":"https://marwankhater.github.io/ar/case-studies/rag-engine/#crumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"مروان خاطر","item":"https://marwankhater.github.io/ar/"},{"@type":"ListItem","position":2,"name":"محرك RAG: دراسة حالة","item":"https://marwankhater.github.io/ar/case-studies/rag-engine/"}]}]}</script>
+<style>
+  .kick { margin: 0 0 8px; color: var(--gold); font-weight: 650; font-size: 14px; letter-spacing: .02em; }
+  .demo-head h1 { max-width: 26ch; }
+  .demo-head .lede { font-size: 18px; color: var(--page-ink); max-width: 62ch; }
+  .facts { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 1080px; }
+  .facts li { border: 1px solid var(--page-rule); border-radius: 14px; padding: 16px; }
+  .facts b { display: block; font-size: 24px; line-height: 1.25; color: var(--gold); font-variant-numeric: tabular-nums; }
+  .facts span { font-size: 14.5px; }
+  .flow-h { margin: 36px 0 12px; font-size: 15px; color: var(--page-muted); font-weight: 600; }
+  .flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; max-width: 1080px; }
+  .flow li { position: relative; border: 1px solid var(--page-rule); border-radius: 12px; padding: 12px; color: var(--page-ink); font-weight: 600; font-size: 14.5px; line-height: 1.35; }
+  .flow li + li::before { content: ""; position: absolute; inset-inline-start: -10px; top: 50%; width: 10px; height: 1px; background: var(--gold); }
+  .flow .n { display: block; color: var(--gold); font-size: 12.5px; margin-bottom: 4px; }
+  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 28px 0 0; max-width: 1080px; }
+  .cols.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .col { border: 1px solid var(--page-rule); border-radius: 14px; padding: 18px; }
+  .col h2 { margin: 0 0 10px; font-size: 17px; color: var(--page-ink); }
+  .col h3 { margin: 0 0 8px; font-size: 16px; color: var(--page-ink); }
+  .col p { margin: 0; font-size: 15px; line-height: 1.7; }
+  .col ul { margin: 0; padding-inline-start: 18px; display: grid; gap: 8px; font-size: 15px; line-height: 1.7; }
+  .col li::marker { color: var(--gold); }
+  .sect { max-width: 1080px; margin: 44px 0 0; }
+  .sect h2 { font-size: 22px; margin: 0 0 6px; }
+  .sect .sub { margin: 0 0 16px; color: var(--page-muted); font-size: 15px; }
+  .results { width: 100%; border-collapse: collapse; font-size: 15px; max-width: 1080px; }
+  .results th, .results td { text-align: start; padding: 10px 12px; border-bottom: 1px solid var(--page-rule); }
+  .results th { color: var(--page-muted); font-weight: 600; font-size: 14px; }
+  .results td b { color: var(--gold); font-variant-numeric: tabular-nums; }
+  .results td.num { font-variant-numeric: tabular-nums; }
+  .note { max-width: 1080px; margin: 16px 0 0; font-size: 14.5px; color: var(--page-muted); line-height: 1.7; }
+  .end { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; margin: 36px 0 56px; max-width: 1080px; }
+  .cta { display: inline-flex; align-items: center; min-height: 48px; padding: 10px 22px; border-radius: 10px; background: var(--gold); color: var(--bg); font-weight: 650; text-decoration: none; }
+  .cta:hover { filter: brightness(1.08); }
+  .end p { margin: 0; font-size: 14.5px; color: var(--page-muted); }
+  .end p b { color: var(--page-ink); font-weight: 600; }
+  @media (max-width: 900px) { .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); } .flow li:nth-child(4)::before { display: none; } .cols, .cols.two { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 560px) { .facts { grid-template-columns: minmax(0, 1fr); gap: 8px; } .facts li { padding: 12px; } .facts b { font-size: 20px; } .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } .flow li:nth-child(odd)::before { display: none; } .flow li:nth-child(4)::before { display: block; } .results { font-size: 13.5px; } .results th, .results td { padding: 8px 6px; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../../">مروان خاطر</a>
+  <nav class="nav" aria-label="الأقسام"><a href="../../#demos">العروض</a><a href="../../#work">الأعمال</a><a href="../../#experience">الخبرة</a><a href="../../#contact">تواصل</a><a href="../../../case-studies/rag-engine/" lang="en" hreflang="en">English</a><a href="../../../assets/Marwan_Khater_AI_Solutions_Engineer_CV.pdf" target="_blank" rel="noopener">CV</a></nav>
+</div></header>
+<main class="wrap">
+<div class="demo-head">
+  <a class="back" href="../../#code">→ كل الأعمال</a>
+  <p class="kick">دراسة حالة · استرجاع · وكلاء LLM</p>
+  <h1>إجابات من مستندات الشركة، وبس من اللي المتسائل مسموح له يقراه</h1>
+  <p class="lede">محرك مفتوح المصدر بيجاوب من المستندات ومن قاعدة بيانات SQL في نفس المحادثة. الصلاحيات جزء من استعلام البحث نفسه، وكل إجابة لها مصادرها ويتم التحقق منها، وبوابة تقييم من 62 حالة بتشتغل مع كل push.</p>
+</div>
+<ul class="facts">
+  <li><b>0</b><span>تسريب صلاحيات: ولا مستند مش مسموح للمتسائل يقراه ظهر في أول 30 نتيجة، في الـ 62 حالة كلها</span></li>
+  <li><b>0.964</b><span>faithfulness من Ragas على عينة الـ 24 حالة اللي بوابة الجودة بتقيّمها</span></li>
+  <li><b>1.000</b><span>hit@5 مع الـ reranker، و0.737 لـ hit@1 على 38 حالة استرجاع ليها إجابة</span></li>
+</ul>
+<p class="flow-h">من سؤال لإجابة يمكن التحقق منها</p>
+<ol class="flow">
+  <li><span class="n">1</span>السؤال</li>
+  <li><span class="n">2</span>إعادة الصياغة والتوجيه</li>
+  <li><span class="n">3</span>بحث هجين، والصلاحيات في WHERE</li>
+  <li><span class="n">4</span>إعادة الترتيب</li>
+  <li><span class="n">5</span>إجابة بمصادرها</li>
+  <li><span class="n">6</span>تحقق، أو رفض</li>
+</ol>
+<div class="cols">
+  <div class="col"><h2>المشكلة</h2><ul>
+    <li>إجابات الشركة متفرقة بين مستندات وقاعدة بيانات، والناس بتسأل سؤال واحد محتاج الاتنين</li>
+    <li>إجابة واثقة غلط أسوأ من مفيش إجابة، فلازم كل جملة تكون قابلة للتحقق من مصدرها</li>
+    <li>مش كل واحد مسموح له يقرا كل مستند، وفلترة الصلاحيات بعد الترتيب بتسرّب وبترجع نتائج أقل من المطلوب، وكمان الترتيب نفسه بيتشكّل بمستندات المتسائل مش شايفها</li>
+  </ul></div>
+  <div class="col"><h2>ما بنيته</h2><ul>
+    <li>إدخال مستندات واعي بالتنسيق لـ PDF وWord وMarkdown والنصوص، بتقسيم أب وابن: الأبناء حوالي 300 توكن هي اللي بتتدور، وقسم الأب حوالي 1500 توكن هو اللي النموذج بيقراه</li>
+    <li>بحث هجين في استعلام SQL واحد: pgvector HNSW مع البحث النصي في PostgreSQL، مدموجين بـ Reciprocal Rank Fusion، والاتنين مفلترين بالإدارة ومستوى التصريح في WHERE</li>
+    <li>وكيل LangGraph بيعيد صياغة الأسئلة التابعة، ويوجّه بين المستندات وSQL، ويقيّم الأدلة، ويعيد المحاولة باستعلام جديد، ويضع المصادر، ويتحقق من كلامه</li>
+    <li>Text-to-SQL للقراءة فقط ورا أربع طبقات مستقلة، وكاش دلالي مقسّم حسب الصلاحيات، وبث SSE، وسيرفر MCP بيقرا بمفتاح اللي بيسأل</li>
+  </ul></div>
+  <div class="col"><h2>النتيجة</h2><ul>
+    <li>hit@1 طلع من 0.684 للبحث الكثيف لوحده لـ 0.737 بالبحث الهجين مع الـ reranker، وhit@5 وصل 1.000</li>
+    <li>faithfulness 0.964، وcontext recall 0.878، وanswer relevancy 0.911 على العينة المقيّمة، وكل إجابة ليها مصدر</li>
+    <li>دقة الرفض 1.000: كل سؤال مش ليه إجابة وكل سؤال مقيّد بالصلاحيات اترفض، ولا مستند مقيّد ظهر في أول 30 نتيجة</li>
+  </ul></div>
+</div>
+
+<section class="sect">
+  <h2>قرارات فرقت فعلاً</h2>
+  <p class="sub">الأجزاء اللي خدت تفكير، مش كتابة كود.</p>
+  <div class="cols two">
+    <div class="col"><h3>الصلاحيات جوه البحث، مش بعده</h3><p>كل جزء صغير من المستند شايل الإدارة ومستوى التصريح بتاع مستنده، والاستعلامين (الكثيف والنصي) بيفلتروا عليهم في <code>WHERE</code>. الفلترة بعد الترتيب بترجع نتائج أقل من اللي اتطلب، وبتخلي الترتيب نفسه يتشكّل بمستندات المتسائل مش شايفها. وiterative scan في pgvector بتخلي مسح HNSW يكمل لحد ما يعدّي عدد كافٍ من الصفوف.</p></div>
+    <div class="col"><h3>الرفض مش بيقول إن فيه مستند موجود</h3><p>السؤال عن حاجة مش مسموح لك تقراها بيرجع نفس رد السؤال عن حاجة مش موجودة في المستندات أصلاً. غير كده، الرفض نفسه يبقى هو التسريب.</p></div>
+    <div class="col"><h3>التحقق مرحلتين، والمسودة المرفوضة بتتسحب</h3><p>أولاً كل رقم في الإجابة لازم يكون موجود في المصادر، وبعدها كل جملة بتتحقق بنموذج. الجملة اللي ملهاش مصدر بتعمل إعادة توليد واحدة والجمل بتتسمّى، والفشل التاني يبقى رفض. وبما إن الإجابة بتتبث وهي بتتكتب، المسودة اللي تفشل بتتسحب بـ reset event، والعميل بياخد الإجابة من الحدث الأخير، فالجملة اللي اتسحبت عمرها ما تكون هي اللي معاه.</p></div>
+    <div class="col"><h3>Text-to-SQL مش بيثق في النموذج</h3><p>sqlglot بيحلل الاستعلام، ومش بيعدي غير SELECT واحدة على جداول البيع المسموحة، مع LIMIT إجباري. وبيتشغل بدور يقدر يقرا الـ schema دي بس، في معاملة للقراءة فقط، وبمهلة للاستعلام. والاختبارات بتشغّل قائمة هجمات على المحلل، وبتتأكد إن الدور لوحده بيرفض الكتابة.</p></div>
+    <div class="col"><h3>الـ reranker كان هو الوقت</h3><p>بالقياس مش بالتخمين: على نواة CPU واحدة الـ cross-encoder خد 8.34 ثانية لـ 30 مرشح و3.35 ثانية لـ 12، بينما البحث الهجين نفسه خد من 30 لـ 55 مللي ثانية، وتضمين السؤال 110 مللي ثانية. تقليل القائمة المدموجة لـ 12 مرشح قبل الـ cross-encoder كان أكبر مكسب، وتخطي الـ grader لما الـ reranker يكون جاوب سؤاله شال رحلة نموذج كاملة.</p></div>
+    <div class="col"><h3>البوابة في الـ CI، وبتفشّل البيلد</h3><p>الـ 62 حالة بتشتغل مع كل push: مقاييس الاسترجاع، وبعدها الوكيل من أوله لآخره. والبيلد بيفشل لو faithfulness نزل تحت 0.85، أو context recall تحت 0.80، أو دقة الرفض تحت 0.85، أو لو أي مصدر جه من مستند مش مسموح للمتسائل يقراه.</p></div>
+  </div>
+</section>
+
+<section class="sect">
+  <h2>الأرقام بتقول إيه</h2>
+  <p class="sub">الاسترجاع على 38 حالة استرجاع ليها إجابة من الـ golden set. الـ hit معناه إن القسم اللي فيه المقطع المرجعي اتجاب.</p>
+  <table class="results">
+    <thead><tr><th>طريقة الاسترجاع</th><th>hit@1</th><th>hit@5</th><th>MRR@10</th></tr></thead>
+    <tbody>
+      <tr><td>كثيف فقط (pgvector)</td><td class="num">0.684</td><td class="num">0.974</td><td class="num">0.811</td></tr>
+      <tr><td>نصي فقط (full text)</td><td class="num">0.632</td><td class="num">0.974</td><td class="num">0.789</td></tr>
+      <tr><td>هجين (RRF)</td><td class="num">0.711</td><td class="num">0.974</td><td class="num">0.835</td></tr>
+      <tr><td>هجين مع cross-encoder reranker</td><td class="num"><b>0.737</b></td><td class="num"><b>1.000</b></td><td class="num"><b>0.850</b></td></tr>
+    </tbody>
+  </table>
+  <p class="note">من أوله لآخره، على عينة الـ 24 حالة اللي بوابة الجودة بتقيّمها: faithfulness 0.964، وcontext recall 0.878، وanswer relevancy 0.911، ودقة الرفض 1.000، ونسبة المصادر 1.000، وأسئلة البيانات اللي طلعت الرقم الصح 4 من 5، وصفر تسريب صلاحيات. الوقت قبل شغل السرعة كان p50 10.7 ثانية وp95 29.1 ثانية على حدود النماذج المجانية.</p>
+</section>
+
+<section class="sect">
+  <h2>اللي مش بيعمله</h2>
+  <div class="cols">
+    <div class="col"><ul>
+      <li>ملفات PDF الممسوحة بترجع برسالة واضحة، مفيش خطوة OCR</li>
+      <li>عينة المستندات تسع مستندات، فمقاييس الاسترجاع أعلى مما تكون على مستندات شركة كبيرة</li>
+    </ul></div>
+    <div class="col"><ul>
+      <li>الـ reranker المدرّب مش مكسب واضح عن الموديل الأساسي على 38 حالة، فالأساسي هو الافتراضي</li>
+      <li>بدأ من مشروع مفتوح بترخيص MIT لـ FastAPI وpgvector، واتبنى من جديد للنظام الموصوف هنا</li>
+    </ul></div>
+    <div class="col"><ul>
+      <li>الأرقام بتتحرك بين التشغيلات لأن النماذج بترد بشكل مختلف؛ faithfulness كانت 0.964 و0.933 و0.944 و0.964 في آخر أربع تشغيلات صحيحة</li>
+    </ul></div>
+  </div>
+</section>
+
+<div class="end">
+  <a class="cta" href="https://github.com/Marwankhater/enterprise-rag-engine">اقرا الكود</a>
+  <p><b>التقنيات:</b> Python وFastAPI وPostgreSQL بـ pgvector وLangGraph وRedis وCelery وRagas وOpenTelemetry. التضمين والـ reranker بيشتغلوا محلياً، ونموذج المحادثة أي endpoint متوافق مع OpenAI.</p>
+</div>
+</main>
+<footer class="site"><div class="wrap">
+  <span>مروان خاطر، القاهرة، مصر</span>
+  <span class="links"><a href="mailto:marwanashraf410@gmail.com">البريد</a><a href="https://wa.me/201202853088">واتساب</a><a href="https://www.linkedin.com/in/marwan-khater-811660219/">LinkedIn</a><a href="https://github.com/Marwankhater">GitHub</a></span>
+</div></footer>
+</body>
+</html>
