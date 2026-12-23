@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>An Odoo chat bot that writes only after a yes | Marwan Khater</title>
+<meta name="description" content="An Odoo 16 module that turns a sentence in Discuss into a record, shows exactly what it will save, and writes only after the user confirms.">
+<link rel="canonical" href="https://marwankhater.github.io/case-studies/odoo-bot/">
+<link rel="alternate" hreflang="en" href="https://marwankhater.github.io/case-studies/odoo-bot/">
+<link rel="alternate" hreflang="ar" href="https://marwankhater.github.io/ar/case-studies/odoo-bot/">
+<link rel="alternate" hreflang="x-default" href="https://marwankhater.github.io/case-studies/odoo-bot/">
+<meta name="theme-color" content="#10161F">
+<meta property="og:type" content="article">
+<meta property="og:title" content="An Odoo chat bot that writes only after a yes">
+<meta property="og:description" content="An Odoo 16 module that turns a sentence in Discuss into a record, shows exactly what it will save, and writes only after the user confirms.">
+<meta property="og:image" content="https://marwankhater.github.io/assets/og/home.jpg">
+<meta property="og:url" content="https://marwankhater.github.io/case-studies/odoo-bot/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310161F'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='16' font-weight='700' fill='%23C9A55F' text-anchor='middle'%3EMK%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://marwankhater.github.io/case-studies/odoo-bot/#page","url":"https://marwankhater.github.io/case-studies/odoo-bot/","name":"An Odoo chat bot that writes only after a yes | Marwan Khater","inLanguage":"en","mainEntity":{"@id":"https://marwankhater.github.io/case-studies/odoo-bot/#work"},"breadcrumb":{"@id":"https://marwankhater.github.io/case-studies/odoo-bot/#crumbs"}},{"@type":"Article","@id":"https://marwankhater.github.io/case-studies/odoo-bot/#work","headline":"An Odoo chat bot that writes only after a yes","description":"An Odoo 16 module that turns a sentence in Discuss into a record, shows exactly what it will save, and writes only after the user confirms.","author":{"@id":"https://marwankhater.github.io/#me"},"inLanguage":"en","datePublished":"2026-12-14","isAccessibleForFree":true,"workTranslation":{"@id":"https://marwankhater.github.io/ar/case-studies/odoo-bot/#work"}},{"@type":"BreadcrumbList","@id":"https://marwankhater.github.io/case-studies/odoo-bot/#crumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Marwan Khater","item":"https://marwankhater.github.io/"},{"@type":"ListItem","position":2,"name":"OdooBot AI: case study","item":"https://marwankhater.github.io/case-studies/odoo-bot/"}]}]}</script>
+<style>
+  .kick { margin: 0 0 8px; color: var(--gold); font-weight: 650; font-size: 14px; letter-spacing: .02em; }
+  .demo-head h1 { max-width: 22ch; }
+  .demo-head .lede { font-size: 18px; color: var(--page-ink); max-width: 60ch; }
+  .facts { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 1080px; }
+  .facts li { border: 1px solid var(--page-rule); border-radius: 14px; padding: 16px; }
+  .facts b { display: block; font-size: 30px; line-height: 1.15; color: var(--gold); font-variant-numeric: tabular-nums; }
+  .facts span { font-size: 14.5px; }
+  .flow-h { margin: 36px 0 12px; font-size: 15px; color: var(--page-muted); font-weight: 600; }
+  .flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; max-width: 1080px; }
+  .flow li { position: relative; border: 1px solid var(--page-rule); border-radius: 12px; padding: 12px; color: var(--page-ink); font-weight: 600; font-size: 14.5px; line-height: 1.35; }
+  .flow li + li::before { content: ""; position: absolute; inset-inline-start: -10px; top: 50%; width: 10px; height: 1px; background: var(--gold); }
+  .flow .n { display: block; color: var(--gold); font-size: 12.5px; margin-bottom: 4px; }
+  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 28px 0 0; max-width: 1080px; }
+  .col { border: 1px solid var(--page-rule); border-radius: 14px; padding: 18px; }
+  .col h2 { margin: 0 0 10px; font-size: 17px; color: var(--page-ink); }
+  .col ul { margin: 0; padding-inline-start: 18px; display: grid; gap: 8px; font-size: 15px; }
+  .col li::marker { color: var(--gold); }
+  .end { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; margin: 32px 0 56px; max-width: 1080px; }
+  .cta { display: inline-flex; align-items: center; min-height: 48px; padding: 10px 22px; border-radius: 10px; background: var(--gold); color: var(--bg); font-weight: 650; text-decoration: none; }
+  .cta:hover { filter: brightness(1.08); }
+  .end p { margin: 0; font-size: 14.5px; color: var(--page-muted); }
+  .end p b { color: var(--page-ink); font-weight: 600; }
+  @media (max-width: 900px) { .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); } .flow li:nth-child(4)::before { display: none; } .cols { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 560px) { .facts { grid-template-columns: minmax(0, 1fr); gap: 8px; } .facts li { padding: 12px; } .facts b { font-size: 24px; } .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } .flow li:nth-child(odd)::before { display: none; } .flow li:nth-child(4)::before { display: block; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../../">Marwan Khater</a>
+  <nav class="nav" aria-label="Sections"><a href="../../#demos">Demos</a><a href="../../#work">Work</a><a href="../../#experience">Experience</a><a href="../../#contact">Contact</a><a href="../../ar/case-studies/odoo-bot/" lang="ar" hreflang="ar">العربية</a><a href="../../assets/Marwan_Khater_AI_Solutions_Engineer_CV.pdf" target="_blank" rel="noopener">CV</a></nav>
+</div></header>
+<main class="wrap">
+<div class="demo-head">
+  <a class="back" href="../../#work">← All work</a>
+  <p class="kick">Case study · Odoo · Conversational</p>
+  <h1>A chat bot that writes in Odoo only after you confirm it</h1>
+  <p class="lede">Odoo 16 ships a bot that answers with scripted text. This module replaces it with a model that reads the conversation, shows the record and the total it found, and saves after a yes.</p>
+</div>
+<ul class="facts"><li><b>0</b><span>records written before a yes</span></li><li><b>14</b><span>messages of context</span></li><li><b>44</b><span>Odoo tests, 19 on security</span></li></ul>
+<p class="flow-h">From a sentence to a saved record</p>
+<ol class="flow"><li><span class="n">1</span>Message</li><li><span class="n">2</span>Model picks an action</li><li><span class="n">3</span>Records matched</li><li><span class="n">4</span>Summary with ids</li><li><span class="n">5</span>Yes</li><li><span class="n">6</span>Saved as the user</li></ol>
+<div class="cols"><div class="col"><h2>The problem</h2><ul><li>The built-in OdooBot is a scripted FAQ: it cannot read a sentence or change a record</li><li>A model writing straight to the ORM would create half-empty records, as the user who asked</li></ul></div><div class="col"><h2>What I built</h2><ul><li><code>mail.bot</code> inherited, so the bot stays in Discuss, and the model answers in a fixed JSON action format; a missing field is asked for, never guessed</li><li>Names are matched first (<code>difflib</code>, 0.62) and shown with their id, and two close matches lead to a question</li><li>Totals come from Odoo on an unsaved order, so pricelist and taxes are real; a yes saves the summary that was shown, in a savepoint, as the user</li></ul></div><div class="col"><h2>What the repo has, and has not</h2><ul><li>59 logic tests that need no Odoo, and 44 Odoo tests with the model replaced by a stub, both on every push; 19 of them are security</li><li>No accuracy figure for action selection: nothing in the repo measures whether the model picks the right action yet</li></ul></div></div>
+<div class="end">
+  <a class="cta" href="https://github.com/Marwankhater/AI_bot_for_odoo16">Read the code</a>
+  <p><b>Stack:</b> <bdi dir="ltr">Odoo 16, Python, Groq LLaMA 3.3 70B, PostgreSQL, pytest, GitHub Actions</bdi></p>
+</div>
+</main>
+<footer class="site"><div class="wrap">
+  <span>Marwan Khater, Cairo, Egypt</span>
+  <span class="links"><a href="mailto:marwanashraf410@gmail.com">Email</a><a href="https://wa.me/201202853088">WhatsApp</a><a href="https://www.linkedin.com/in/marwan-khater-811660219/">LinkedIn</a><a href="https://github.com/Marwankhater">GitHub</a></span>
+</div></footer>
+</body>
+</html>
