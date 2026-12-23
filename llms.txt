@@ -50,7 +50,7 @@ Each demo runs with sample data. All but MK CRM, my own product, are rebuilt fro
 
 - [Portfolio, English](https://marwankhater.github.io/)
 - [Portfolio, Arabic](https://marwankhater.github.io/ar/)
-- [CV (PDF)](https://marwankhater.github.io/assets/Marwan_Khater_CV.pdf)
+- [CV (PDF)](https://marwankhater.github.io/assets/Marwan_Khater_AI_Solutions_Engineer_CV.pdf)
 - [LinkedIn](https://www.linkedin.com/in/marwan-khater-811660219/)
 - [GitHub](https://github.com/Marwankhater)
 
