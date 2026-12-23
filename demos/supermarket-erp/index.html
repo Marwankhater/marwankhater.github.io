@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Supermarket chain ERP on Odoo 19 (demo) | Marwan Khater</title>
-<meta name="description" content="HR, attendance and payroll for a supermarket chain on Odoo 19: the general manager's daily brief, biometric attendance and an Egyptian payroll calculator. Interactive demo with sample data.">
+<meta name="description" content="HR, attendance and payroll for a supermarket chain on Odoo 19: manager tasks, a sales board, the daily brief, fingerprint attendance and an Egyptian payroll calculator. Interactive demo with sample data.">
 <link rel="canonical" href="https://marwankhater.github.io/demos/supermarket-erp/">
 <link rel="alternate" hreflang="en" href="https://marwankhater.github.io/demos/supermarket-erp/">
 <link rel="alternate" hreflang="ar" href="https://marwankhater.github.io/ar/demos/supermarket-erp/">
@@ -12,13 +12,14 @@
 <meta name="theme-color" content="#10161F">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Supermarket chain ERP on Odoo 19 (demo)">
-<meta property="og:description" content="The general manager's daily brief, biometric attendance and Egyptian payroll. Interactive demo with sample data.">
+<meta property="og:description" content="Manager tasks, a sales board, the daily brief, fingerprint attendance and Egyptian payroll. Interactive demo with sample data.">
 <meta property="og:image" content="https://marwankhater.github.io/assets/og/erp.jpg">
 <meta property="og:url" content="https://marwankhater.github.io/demos/supermarket-erp/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310161F'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='16' font-weight='700' fill='%23C9A55F' text-anchor='middle'%3EMK%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../../assets/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://marwankhater.github.io/demos/supermarket-erp/#page","url":"https://marwankhater.github.io/demos/supermarket-erp/","name":"Supermarket chain ERP on Odoo 19 (demo) | Marwan Khater","inLanguage":"en","about":{"@id":"https://marwankhater.github.io/demos/supermarket-erp/#work"},"breadcrumb":{"@id":"https://marwankhater.github.io/demos/supermarket-erp/#crumbs"}},{"@type":"CreativeWork","@id":"https://marwankhater.github.io/demos/supermarket-erp/#work","name":"Supermarket chain ERP on Odoo 19 (demo)","description":"This system gives a supermarket chain one place for HR, attendance and payroll across every branch, and it is live in production on Odoo 19.","abstract":"This system gives a supermarket chain one place for HR, attendance and payroll across every branch, and it is live in production on Odoo 19. It is built as custom Odoo 19 modules: the general manager’s daily brief with alerts from fixed, tested rules, attendance from fingerprint devices, and Egyptian payroll. Around it sit a POS sales pipeline from SQL Server to PostgreSQL that reconciles each day’s figures, and a nightly competitor price collector. No AI model touches employee data, by the owner’s decision. This page lets you try three parts of it with sample data.","author":{"@id":"https://marwankhater.github.io/#me"},"inLanguage":"en","isAccessibleForFree":true,"workTranslation":{"@id":"https://marwankhater.github.io/ar/demos/supermarket-erp/#work"}},{"@type":"BreadcrumbList","@id":"https://marwankhater.github.io/demos/supermarket-erp/#crumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Marwan Khater","item":"https://marwankhater.github.io/"},{"@type":"ListItem","position":2,"name":"Supermarket chain ERP on Odoo 19","item":"https://marwankhater.github.io/demos/supermarket-erp/"}]}]}</script>
+<link rel="stylesheet" href="system.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://marwankhater.github.io/demos/supermarket-erp/#page","url":"https://marwankhater.github.io/demos/supermarket-erp/","name":"Supermarket chain ERP on Odoo 19 (demo) | Marwan Khater","inLanguage":"en","about":{"@id":"https://marwankhater.github.io/demos/supermarket-erp/#work"},"breadcrumb":{"@id":"https://marwankhater.github.io/demos/supermarket-erp/#crumbs"}},{"@type":"CreativeWork","@id":"https://marwankhater.github.io/demos/supermarket-erp/#work","name":"Supermarket chain ERP on Odoo 19 (demo)","description":"This system gives a supermarket chain one place for HR, attendance and payroll across every branch, and it is live in production on Odoo 19.","abstract":"This system gives a supermarket chain one place for HR, attendance and payroll across every branch, and it is live in production on Odoo 19. It is built as custom Odoo 19 modules: the general manager’s daily brief with alerts from fixed, tested rules, attendance from fingerprint devices, and Egyptian payroll. Around it sit a POS sales pipeline from SQL Server to PostgreSQL that reconciles each day’s figures, and a nightly competitor price collector. No AI model touches employee data, by the owner’s decision. This page lets you try five parts of it with sample data.","author":{"@id":"https://marwankhater.github.io/#me"},"inLanguage":"en","isAccessibleForFree":true,"workTranslation":{"@id":"https://marwankhater.github.io/ar/demos/supermarket-erp/#work"}},{"@type":"BreadcrumbList","@id":"https://marwankhater.github.io/demos/supermarket-erp/#crumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Marwan Khater","item":"https://marwankhater.github.io/"},{"@type":"ListItem","position":2,"name":"Supermarket chain ERP on Odoo 19","item":"https://marwankhater.github.io/demos/supermarket-erp/"}]}]}</script>
 <style>
   .tabs { display: flex; gap: 4px; flex-wrap: wrap; margin: 22px 0 0; border-bottom: 1px solid var(--page-rule); }
   .tabs button { font: 600 15px var(--sans); color: var(--page-muted); background: none; border: 0; border-bottom: 2px solid transparent; padding: 12px 14px; min-height: 44px; cursor: pointer; }
@@ -112,19 +113,41 @@
 <div class="demo-head">
   <a class="back" href="../../#demos">← All demos</a>
   <h1>Supermarket chain ERP on Odoo 19</h1>
-  <p>HR, attendance and payroll for every branch of a supermarket chain, built as custom Odoo 19 modules and live in production. Three parts of it you can try: the general manager’s daily brief, biometric attendance, and the Egyptian payroll calculation.</p>
-  <p class="scripted"><span><b>Interactive demo with sample data.</b> The real system runs at a client, so its data stays private. There is no AI model in this one: the brief and its alerts come from fixed, tested rules, because the owner decided that no employee data leaves the server.</span></p>
+  <p>HR, attendance and payroll for every branch of a supermarket chain, built as custom Odoo 19 modules and live in production. Five parts of it you can try, as they look in the system: tasks with Zaki, its assistant, the sales board, the daily brief, fingerprint attendance and Egyptian payroll.</p>
+  <p class="scripted"><span><b>Interactive demo with sample data.</b> The real system runs at a client, so its data stays private. There is no AI model in this one: the tasks, the brief and what Zaki says come from fixed, tested rules, because the owner decided that no employee data leaves the server.</span></p>
 </div>
 
+<div class="real"><figure><a href="../../assets/img/erp-tasks.webp" target="_blank" rel="noopener"><img src="../../assets/img/erp-tasks.webp" width="1290" height="740" decoding="async" alt="The tasks screen: The HR manager starts the day here: who came in, and what is waiting for a decision. Rest on a card and Zaki says where its number comes from."></a><figcaption><b>The tasks screen.</b> The HR manager starts the day here: who came in, and what is waiting for a decision. Rest on a card and Zaki says where its number comes from.</figcaption></figure><figure><a href="../../assets/img/erp-sales.webp" target="_blank" rel="noopener"><img src="../../assets/img/erp-sales.webp" width="1554" height="762" decoding="async" alt="The owner’s board: One press on “Why?” takes the sales figure apart, step by step, from list price to net."></a><figcaption><b>The owner’s board.</b> One press on “Why?” takes the sales figure apart, step by step, from list price to net.</figcaption></figure></div>
+<p class="real-note">The system’s own screens, in Arabic as its users see them. Every name and figure in them is sample data. Press an image to enlarge it.</p>
 <div class="tabs" role="tablist" aria-label="Parts of the system">
-  <button role="tab" id="tab-brief" aria-controls="v-brief" aria-selected="true">Daily brief</button>
+  <button role="tab" id="tab-tasks" aria-controls="v-tasks" aria-selected="true">My tasks</button>
+  <button role="tab" id="tab-sales" aria-controls="v-sales" aria-selected="false" tabindex="-1">Smart sales</button>
+  <button role="tab" id="tab-brief" aria-controls="v-brief" aria-selected="false" tabindex="-1">Daily brief</button>
   <button role="tab" id="tab-att" aria-controls="v-att" aria-selected="false" tabindex="-1">Attendance</button>
   <button role="tab" id="tab-pay" aria-controls="v-pay" aria-selected="false" tabindex="-1">Payroll</button>
   <button role="tab" id="tab-how" aria-controls="v-how" aria-selected="false" tabindex="-1">How it’s built</button>
 </div>
 
+<section class="view" id="v-tasks" role="tabpanel" aria-labelledby="tab-tasks">
+<div class="odoo gh">
+<div class="o-nav" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M1 1h4v4H1zM6 1h4v4H6zM11 1h4v4h-4zM1 6h4v4H1zM6 6h4v4H6zM11 6h4v4h-4zM1 11h4v4H1zM6 11h4v4H6zM11 11h4v4h-4z"/></svg><b>My tasks</b><span class=on>Tasks</span><em>M</em></div>
+<div class="gh-main" id="tasks"></div>
+<div class="gh-zaki" id="zakiTasks"></div>
+<p class="note">Sample data. Zaki speaks from fixed written rules, not from an AI model, and every card opens the records it counts.</p>
+</div>
+</section>
+
+<section class="view" id="v-sales" role="tabpanel" aria-labelledby="tab-sales" hidden>
+<div class="odoo gh sales">
+<div class="o-nav" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M1 1h4v4H1zM6 1h4v4H6zM11 1h4v4h-4zM1 6h4v4H1zM6 6h4v4H6zM11 6h4v4h-4zM1 11h4v4H1zM6 11h4v4H6zM11 11h4v4h-4z"/></svg><b>Smart sales</b><span class=on>Owner</span><span>Sales</span><span>Stock</span><span>Competitor prices</span><em>M</em></div>
+<div class="gh-main" id="sales"></div>
+<div class="gh-zaki" id="zakiSales"></div>
+<p class="note">Sample figures made for this demo. In the real system sales come from the tills, and a day enters the reports only once its figures match the source.</p>
+</div>
+</section>
+
 <!-- 1. Daily brief -->
-<section class="view" id="v-brief" role="tabpanel" aria-labelledby="tab-brief">
+<section class="view" id="v-brief" role="tabpanel" aria-labelledby="tab-brief" hidden>
 <div class="odoo">
 <div class="o-nav" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M1 1h4v4H1zM6 1h4v4H6zM11 1h4v4h-4zM1 6h4v4H1zM6 6h4v4H6zM11 6h4v4h-4zM1 11h4v4H1zM6 11h4v4H6zM11 11h4v4h-4z"/></svg><b>Dashboard</b><span class=on>Morning Brief</span><span>Attendance Report</span><span>Monthly Report</span><em>M</em></div>
 <div class="o-cp"><div class="o-title"><div><span class="o-crumb">Morning Brief</span><h2>12/16/2026</h2></div></div><span class="o-pager" dir="ltr" aria-hidden="true">1 / 30</span></div>
@@ -206,20 +229,25 @@
 
 <!-- 4. How it's built -->
 <section class="view" id="v-how" role="tabpanel" aria-labelledby="tab-how" hidden>
+<div class="odoo">
+<div class="o-nav" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M1 1h4v4H1zM6 1h4v4H6zM11 1h4v4h-4zM1 6h4v4H1zM6 6h4v4H6zM11 6h4v4h-4zM1 11h4v4H1zM6 11h4v4H6zM11 11h4v4h-4z"/></svg><b>How it’s built</b><span class=on>Parts</span><em>M</em></div>
+<div class="sys-arch">
   <ul class="arch">
-    <li><b>Custom Odoo 19 modules</b>Employees and branches, attendance, leave, payroll, travel allowances, expense approval, recruitment, the brief, reports and dashboards. No Odoo core file and no third-party module is modified; everything extends through inheritance.</li>
-    <li><b>Automated tests on every change</b>Payroll figures, the attendance rules, the brief’s alerts and who can see what. A branch manager seeing another branch’s data is a failing test.</li>
-    <li><b>Fingerprint attendance agent</b>A small Python program on each branch PC, run as a scheduled task. It reads the devices and sends the punches to Odoo over HTTPS. Updates are signed.</li>
-    <li><b>POS sales pipeline</b>Sales come in from the point-of-sale database (SQL Server) to PostgreSQL every day, and each day’s totals are reconciled against the source before anyone reports on them.</li>
-    <li><b>Competitor price collector</b>Runs every night and stores competitors' shelf prices next to the chain’s own, for the commercial team.</li>
-    <li><b>Deployment</b>Docker, Nginx and fail2ban on the server, a staging copy for every release, and a CI gate that runs the tests before anything ships.</li>
-    <li><b>Payroll law in one place</b>Income tax brackets of Law 7/2024 with the withdrawal of lower bands above EGP 600,000, the EGP 20,000 personal exemption, and social insurance at 11% and 18.75% within the yearly wage bounds. The bounds and rates are HR settings, so next year’s change is data entry.</li>
-    <li><b>From requirements to go-live</b>Built with the client’s HR and finance teams: their rules written down as specs, their data migrated, and each module released only after they checked it.</li>
+    <li><span class="gh-ico" data-ic="box"></span><b>Custom Odoo 19 modules</b><span>Employees and branches, attendance, leave, payroll, travel allowances, expense approval, recruitment, the brief, reports and dashboards. No Odoo core file and no third-party module is modified; everything extends through inheritance.</span></li>
+    <li><span class="gh-ico" data-ic="check"></span><b>Automated tests on every change</b><span>Payroll figures, the attendance rules, the brief’s alerts and who can see what. A branch manager seeing another branch’s data is a failing test.</span></li>
+    <li><span class="gh-ico" data-ic="finger"></span><b>Fingerprint attendance agent</b><span>A small Python program on each branch PC, run as a scheduled task. It reads the devices and sends the punches to Odoo over HTTPS. Updates are signed.</span></li>
+    <li><span class="gh-ico" data-ic="data"></span><b>POS sales pipeline</b><span>Sales come in from the point-of-sale database (SQL Server) to PostgreSQL every day, and each day’s totals are reconciled against the source before anyone reports on them.</span></li>
+    <li><span class="gh-ico" data-ic="tag"></span><b>Competitor price collector</b><span>Runs every night and stores competitors' shelf prices next to the chain’s own, for the commercial team.</span></li>
+    <li><span class="gh-ico" data-ic="rocket"></span><b>Deployment</b><span>Docker, Nginx and fail2ban on the server, a staging copy for every release, and a CI gate that runs the tests before anything ships.</span></li>
+    <li><span class="gh-ico" data-ic="law"></span><b>Payroll law in one place</b><span>Income tax brackets of Law 7/2024 with the withdrawal of lower bands above EGP 600,000, the EGP 20,000 personal exemption, and social insurance at 11% and 18.75% within the yearly wage bounds. The bounds and rates are HR settings, so next year’s change is data entry.</span></li>
+    <li><span class="gh-ico" data-ic="team"></span><b>From requirements to go-live</b><span>Built with the client’s HR and finance teams: their rules written down as specs, their data migrated, and each module released only after they checked it.</span></li>
   </ul>
+</div>
+</div>
 </section>
 <section class="how" aria-labelledby="sum-h">
   <h2 id="sum-h">What problem does this solve?</h2>
-  <p class="ans">This system gives a supermarket chain one place for HR, attendance and payroll across every branch, and it is live in production on Odoo 19. It is built as custom Odoo 19 modules: the general manager’s daily brief with alerts from fixed, tested rules, attendance from fingerprint devices, and Egyptian payroll. Around it sit a POS sales pipeline from SQL Server to PostgreSQL that reconciles each day’s figures, and a nightly competitor price collector. No AI model touches employee data, by the owner’s decision. This page lets you try three parts of it with sample data.</p>
+  <p class="ans">This system gives a supermarket chain one place for HR, attendance and payroll across every branch, and it is live in production on Odoo 19. It is built as custom Odoo 19 modules: the general manager’s daily brief with alerts from fixed, tested rules, attendance from fingerprint devices, and Egyptian payroll. Around it sit a POS sales pipeline from SQL Server to PostgreSQL that reconciles each day’s figures, and a nightly competitor price collector. No AI model touches employee data, by the owner’s decision. This page lets you try five parts of it with sample data.</p>
   <p class="ans"><b>Stack:</b> Odoo 19, Python, PostgreSQL, SQL Server, Docker, GitHub Actions.</p>
   <p class="ans">Short version: <a href="../../case-studies/supermarket-erp/">the case study</a>.</p>
 </section>
@@ -229,5 +257,6 @@
   <span class="links"><a href="mailto:marwanashraf410@gmail.com">Email</a><a href="https://wa.me/201202853088">WhatsApp</a><a href="https://www.linkedin.com/in/marwan-khater-811660219/">LinkedIn</a><a href="https://github.com/Marwankhater">GitHub</a></span>
 </div></footer>
 <script src="demo.js"></script>
+<script src="system.js"></script>
 </body>
 </html>
