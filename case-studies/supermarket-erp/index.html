@@ -44,7 +44,7 @@
   .end p { margin: 0; font-size: 14.5px; color: var(--page-muted); }
   .end p b { color: var(--page-ink); font-weight: 600; }
   @media (max-width: 900px) { .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); } .flow li:nth-child(4)::before { display: none; } .cols { grid-template-columns: minmax(0, 1fr); } }
-  @media (max-width: 560px) { .facts { gap: 8px; } .facts li { padding: 12px; } .facts b { font-size: 24px; } .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } .flow li:nth-child(odd)::before { display: none; } .flow li:nth-child(4)::before { display: block; } }
+  @media (max-width: 560px) { .facts { gap: 8px; grid-template-columns: minmax(0, 1fr); } .facts li { padding: 12px; } .facts b { font-size: 24px; } .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } .flow li:nth-child(odd)::before { display: none; } .flow li:nth-child(4)::before { display: block; } }
 </style>
 </head>
 <body>
@@ -57,9 +57,9 @@
   <a class="back" href="../../#work">← All work</a>
   <p class="kick">Case study · Retail · Odoo 19</p>
   <h1>One system for HR, attendance and payroll across a supermarket chain</h1>
-  <p class="lede">Live in production for nine branches and a head office. Every fingerprint becomes a payslip under Egyptian law, and each branch manager sees only their own branch.</p>
+  <p class="lede">Live in production for nine branches and a head office. Every fingerprint becomes a payslip under Egyptian law, and data is kept separate for each branch.</p>
 </div>
-<ul class="facts"><li><b><bdi dir="ltr">9 + 1</bdi></b><span>branches and a head office on one system</span></li><li><b><bdi dir="ltr">Live</bdi></b><span>in production on Odoo 19</span></li><li><b><bdi dir="ltr">0</bdi></b><span>branch data visible to another branch</span></li></ul>
+<ul class="facts"><li><b>10+ days</b><span>of attendance, deductions and advances, now under a minute</span></li><li><b>44 seconds</b><span>to approve the month, down from 15 minutes (<a href="../payroll-approval-speed/">how</a>)</span></li><li><b>186 staff</b><span>in nine branches and a head office</span></li></ul>
 <p class="flow-h">From fingerprint to payslip</p>
 <ol class="flow"><li><span class="n">1</span>Punch</li><li><span class="n">2</span>Match</li><li><span class="n">3</span>Pair shifts</li><li><span class="n">4</span>Judge the day</li><li><span class="n">5</span>HR closes</li><li><span class="n">6</span>Payslip</li></ol>
 <div class="real full"><figure><a href="../../assets/img/erp-tasks.webp" target="_blank" rel="noopener"><img src="../../assets/img/erp-tasks.webp" width="1290" height="740" decoding="async" alt="The tasks screen: The HR manager starts the day here: who came in, and what is waiting for a decision. Rest on a card and Zaki says where its number comes from."></a><figcaption><b>The tasks screen.</b> The HR manager starts the day here: who came in, and what is waiting for a decision. Rest on a card and Zaki says where its number comes from.</figcaption></figure><figure><a href="../../assets/img/erp-sales.webp" target="_blank" rel="noopener"><img src="../../assets/img/erp-sales.webp" width="1554" height="762" decoding="async" alt="The owner’s board: One press on “Why?” takes the sales figure apart, step by step, from list price to net."></a><figcaption><b>The owner’s board.</b> One press on “Why?” takes the sales figure apart, step by step, from list price to net.</figcaption></figure></div>

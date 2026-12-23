@@ -91,7 +91,7 @@ function judge(p, synced) {
     return [T('Absent', 'غائب'), 'bad', T('Absent = scheduled for a shift, no approved leave, and the shift ended without a punch.', 'الغياب = موظف له وردية، بلا إجازة معتمدة، وانتهت الوردية دون أي بصمة.')];
   }
   const late = mins(got[0]) - mins('08:00');
-  if (got.length === 1) return [T('Forgot to punch out', 'نسي بصمة الانصراف'), 'warn', T(`Checked in at ${got[0]} with no check-out. It goes to the branch manager to confirm rather than being guessed.`, `بصم حضوراً الساعة ${got[0]} بلا انصراف. تذهب الحالة إلى مدير الفرع ليؤكدها بدلاً من تخمينها.`)];
+  if (got.length === 1) return [T('Forgot to punch out', 'نسي بصمة الانصراف'), 'warn', T(`Checked in at ${got[0]} with no check-out. It goes to HR to confirm rather than being guessed.`, `بصم حضوراً الساعة ${got[0]} بلا انصراف. تذهب الحالة إلى الموارد البشرية لتؤكدها بدلاً من تخمينها.`)];
   const over = mins(got[1]) - mins('16:00');
   if (late > 10) return [T(`Late ${late} min`, `متأخر ${late} دقيقة`), 'warn', T(`In at ${got[0]}: ${late} minutes after the 8:00 start, beyond the 10 minutes' grace. The lateness policy decides the deduction.`, `حضر الساعة ${got[0]}: بعد بداية الوردية 8:00 بـ ${late} دقيقة، أي بعد سماح الـ 10 دقائق. لائحة التأخير تحدد الخصم.`)];
   if (over >= 30) return [T(`Overtime ${Math.floor(over / 60)} h ${over % 60} min`, `وقت إضافي ${Math.floor(over / 60)} س ${over % 60} د`), 'ok', T(`Out at ${got[1]}, ${over} minutes after 16:00. Overtime counts from 30 minutes, in this sample policy.`, `انصرف الساعة ${got[1]}، بعد 16:00 بـ ${over} دقيقة. يُحسب الوقت الإضافي بدءاً من 30 دقيقة في هذه اللائحة التجريبية.`)];
