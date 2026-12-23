@@ -33,7 +33,7 @@
   .flow li { position: relative; border: 1px solid var(--page-rule); border-radius: 12px; padding: 12px; color: var(--page-ink); font-weight: 600; font-size: 14.5px; line-height: 1.35; }
   .flow li + li::before { content: ""; position: absolute; inset-inline-start: -10px; top: 50%; width: 10px; height: 1px; background: var(--gold); }
   .flow .n { display: block; color: var(--gold); font-size: 12.5px; margin-bottom: 4px; }
-  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 28px 0 0; max-width: 1080px; }
+  .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 28px 0 0; max-width: 1080px; }
   .col { border: 1px solid var(--page-rule); border-radius: 14px; padding: 18px; }
   .col h2 { margin: 0 0 10px; font-size: 17px; color: var(--page-ink); }
   .col ul { margin: 0; padding-inline-start: 18px; display: grid; gap: 8px; font-size: 15px; }
@@ -62,7 +62,7 @@
 <ul class="facts"><li><b>Production</b><span>reached at a client</span></li><li><b>From the ERP</b><span>every figure is read live, never made up by the model</span></li><li><b>After a yes</b><span>any change to data is shown first, then saved as a draft</span></li></ul>
 <p class="flow-h">From question to answer</p>
 <ol class="flow"><li><span class="n">1</span>Question</li><li><span class="n">2</span>Registered number</li><li><span class="n">3</span>Pick the lookup</li><li><span class="n">4</span>Read the ERP</li><li><span class="n">5</span>Word the answer</li><li><span class="n">6</span>Reply</li></ol>
-<div class="cols"><div class="col"><h2>The problem</h2><ul><li>Branch figures sit inside the ERP, so seeing one meant opening the system</li><li>Sales, margin, attendance, stock and returns are each a separate question</li><li>A figure that looks off has to reach management early</li></ul></div><div class="col"><h2>What I built</h2><ul><li>A WhatsApp agent on Odoo 16: the model picks the lookup, the figures come from the ERP</li><li>A morning summary on a schedule, and an alert as soon as a figure looks off</li><li>Only registered numbers get an answer, and a purchase order stays a draft until approved</li></ul></div><div class="col"><h2>The result</h2><ul><li>The agent reached production at a client</li><li>Managers ask in a chat and get the figure there</li><li>Nothing changes in the ERP without a person’s yes</li></ul></div></div>
+<div class="cols"><div class="col"><h2>The problem</h2><ul><li>Branch figures sit inside the ERP, so seeing one meant opening the system</li><li>Sales, margin, attendance, stock and returns are each a separate question</li><li>A figure that looks off has to reach management early</li></ul></div><div class="col"><h2>What I built</h2><ul><li>A WhatsApp agent on Odoo 16: the model picks the lookup, the figures come from the ERP</li><li>A morning summary on a schedule, and an alert as soon as a figure looks off</li><li>Only registered numbers get an answer, and a purchase order stays a draft until approved</li></ul></div></div>
 <div class="end">
   <a class="cta" href="../../demos/management-agent/">Try the interactive demo</a>
   <p><b>Stack:</b> A language model, WhatsApp through a webhook, Odoo 16</p>

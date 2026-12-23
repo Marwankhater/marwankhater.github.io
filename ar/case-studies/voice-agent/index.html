@@ -33,7 +33,7 @@
   .flow li { position: relative; border: 1px solid var(--page-rule); border-radius: 12px; padding: 12px; color: var(--page-ink); font-weight: 600; font-size: 14.5px; line-height: 1.35; }
   .flow li + li::before { content: ""; position: absolute; inset-inline-start: -10px; top: 50%; width: 10px; height: 1px; background: var(--gold); }
   .flow .n { display: block; color: var(--gold); font-size: 12.5px; margin-bottom: 4px; }
-  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 28px 0 0; max-width: 1080px; }
+  .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 28px 0 0; max-width: 1080px; }
   .col { border: 1px solid var(--page-rule); border-radius: 14px; padding: 18px; }
   .col h2 { margin: 0 0 10px; font-size: 17px; color: var(--page-ink); }
   .col ul { margin: 0; padding-inline-start: 18px; display: grid; gap: 8px; font-size: 15px; }
@@ -62,7 +62,7 @@
 <ul class="facts"><li><b>شغال</b><span>في مطعم</span></li><li><b>بالمصري</b><span>ياخد الوكيل الطلب بلهجة المتصل</span></li><li><b>يسأل أولاً</b><span>إذا نقصت معلومة يطلبها من المتصل</span></li></ul>
 <p class="flow-h">من الرنين إلى صفحة المطعم</p>
 <ol class="flow"><li><span class="n">1</span>المكالمة</li><li><span class="n">2</span>الكلام إلى نص</li><li><span class="n">3</span>فهم الطلب</li><li><span class="n">4</span>السؤال عن الناقص</li><li><span class="n">5</span>تأكيد الطلب</li><li><span class="n">6</span>إرساله للصفحة</li></ol>
-<div class="cols"><div class="col"><h2>المشكلة</h2><ul><li>لازم حد في المطعم يرد على التليفون ويكتب كل طلب</li><li>المتصلون يتكلمون باللهجة المصرية، فلازم الطلب يُاخد بها</li><li>طلب ناقص صنف أو عنوان لا يمكن تجهيزه</li></ul></div><div class="col"><h2>ما بنيته</h2><ul><li>وكيل صوتي يرد على المكالمة ويحوّل كلام المتصل إلى نص أثناء حديثه</li><li>نموذج لغوي يحدد الطلب ويسأل عن أي معلومة ناقصة</li><li>الطلب يُقرأ للتأكيد، ثم يُرسل إلى صفحة باك اند في المطعم</li></ul></div><div class="col"><h2>النتيجة</h2><ul><li>الوكيل شغال في مطعم ويستقبل الطلبات على التليفون</li><li>كل طلب مؤكد يوصل للصفحة التي يجهّز منها الموظفون</li><li>المتصل يطلب بلهجته، في مكالمة واحدة</li></ul></div></div>
+<div class="cols"><div class="col"><h2>المشكلة</h2><ul><li>لازم حد في المطعم يرد على التليفون ويكتب كل طلب</li><li>المتصلون يتكلمون باللهجة المصرية، فلازم الطلب يُاخد بها</li><li>طلب ناقص صنف أو عنوان لا يمكن تجهيزه</li></ul></div><div class="col"><h2>ما بنيته</h2><ul><li>وكيل صوتي يرد على المكالمة ويحوّل كلام المتصل إلى نص أثناء حديثه</li><li>نموذج لغوي يحدد الطلب ويسأل عن أي معلومة ناقصة</li><li>الطلب يُقرأ للتأكيد، ثم يُرسل إلى صفحة باك اند في المطعم</li></ul></div></div>
 <div class="end">
   <a class="cta" href="../../demos/voice-agent/">تابع المكالمة التجريبية</a>
   <p><b>التقنيات:</b> تحويل الكلام إلى نص، ونموذج لغوي، وتوليد الصوت باللهجة المصرية</p>

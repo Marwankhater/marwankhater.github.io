@@ -33,7 +33,7 @@
   .flow li { position: relative; border: 1px solid var(--page-rule); border-radius: 12px; padding: 12px; color: var(--page-ink); font-weight: 600; font-size: 14.5px; line-height: 1.35; }
   .flow li + li::before { content: ""; position: absolute; inset-inline-start: -10px; top: 50%; width: 10px; height: 1px; background: var(--gold); }
   .flow .n { display: block; color: var(--gold); font-size: 12.5px; margin-bottom: 4px; }
-  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 28px 0 0; max-width: 1080px; }
+  .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 28px 0 0; max-width: 1080px; }
   .col { border: 1px solid var(--page-rule); border-radius: 14px; padding: 18px; }
   .col h2 { margin: 0 0 10px; font-size: 17px; color: var(--page-ink); }
   .col ul { margin: 0; padding-inline-start: 18px; display: grid; gap: 8px; font-size: 15px; }
@@ -62,7 +62,7 @@
 <ul class="facts"><li><b>الإنتاج</b><span>وصل إليه الوكيل لدى عميل</span></li><li><b>من الـ ERP</b><span>كل رقم يُقرأ مباشرةً، ولا يخترعه النموذج</span></li><li><b>بعد الموافقة</b><span>أي تغيير في البيانات يُعرض أولاً ثم يُحفظ كمسودة</span></li></ul>
 <p class="flow-h">من السؤال إلى الإجابة</p>
 <ol class="flow"><li><span class="n">1</span>السؤال</li><li><span class="n">2</span>رقم مسجّل</li><li><span class="n">3</span>تحديد المطلوب</li><li><span class="n">4</span>القراءة من الـ ERP</li><li><span class="n">5</span>صياغة الإجابة</li><li><span class="n">6</span>الرد</li></ol>
-<div class="cols"><div class="col"><h2>المشكلة</h2><ul><li>أرقام الفروع داخل الـ ERP، فكانت معرفة أي رقم تتطلب فتح النظام</li><li>المبيعات وهامش الربح والحضور والمخزون والمرتجعات، لكل منها سؤال منفصل</li><li>الرقم غير الطبيعي يجب أن يصل إلى الإدارة مبكراً</li></ul></div><div class="col"><h2>ما بنيته</h2><ul><li>وكيل واتساب على أودو 16: النموذج يحدد ما يبحث عنه، والأرقام تأتي من الـ ERP</li><li>ملخص صباحي في موعد ثابت، وتنبيه فور ظهور رقم غير طبيعي</li><li>الرد للأرقام المسجلة فقط، وطلب الشراء يبقى مسودة حتى يُعتمد</li></ul></div><div class="col"><h2>النتيجة</h2><ul><li>وصل الوكيل إلى الإنتاج لدى عميل</li><li>يسأل المديرون في المحادثة ويصلهم الرقم فيها</li><li>لا يتغير شيء في الـ ERP دون موافقة إنسان</li></ul></div></div>
+<div class="cols"><div class="col"><h2>المشكلة</h2><ul><li>أرقام الفروع داخل الـ ERP، فكانت معرفة أي رقم تتطلب فتح النظام</li><li>المبيعات وهامش الربح والحضور والمخزون والمرتجعات، لكل منها سؤال منفصل</li><li>الرقم غير الطبيعي يجب أن يصل إلى الإدارة مبكراً</li></ul></div><div class="col"><h2>ما بنيته</h2><ul><li>وكيل واتساب على أودو 16: النموذج يحدد ما يبحث عنه، والأرقام تأتي من الـ ERP</li><li>ملخص صباحي في موعد ثابت، وتنبيه فور ظهور رقم غير طبيعي</li><li>الرد للأرقام المسجلة فقط، وطلب الشراء يبقى مسودة حتى يُعتمد</li></ul></div></div>
 <div class="end">
   <a class="cta" href="../../demos/management-agent/">جرّب العرض التفاعلي</a>
   <p><b>التقنيات:</b> نموذج لغوي، وواتساب عبر webhook، وأودو 16</p>

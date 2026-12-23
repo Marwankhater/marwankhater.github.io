@@ -33,7 +33,7 @@
   .flow li { position: relative; border: 1px solid var(--page-rule); border-radius: 12px; padding: 12px; color: var(--page-ink); font-weight: 600; font-size: 14.5px; line-height: 1.35; }
   .flow li + li::before { content: ""; position: absolute; inset-inline-start: -10px; top: 50%; width: 10px; height: 1px; background: var(--gold); }
   .flow .n { display: block; color: var(--gold); font-size: 12.5px; margin-bottom: 4px; }
-  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 28px 0 0; max-width: 1080px; }
+  .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 28px 0 0; max-width: 1080px; }
   .col { border: 1px solid var(--page-rule); border-radius: 14px; padding: 18px; }
   .col h2 { margin: 0 0 10px; font-size: 17px; color: var(--page-ink); }
   .col ul { margin: 0; padding-inline-start: 18px; display: grid; gap: 8px; font-size: 15px; }
@@ -62,7 +62,7 @@
 <ul class="facts"><li><b>الإنتاج</b><span>وصل إليه الوكيل لدى عميل</span></li><li><b>المتاح فقط</b><span>تُقرأ المواعيد من جدول الـ ERP في نفس اللحظة</span></li><li><b>بعد التأكيد</b><span>لا يُنشأ الحجز إلا عندما يؤكده العميل</span></li></ul>
 <p class="flow-h">من الرسالة إلى الحجز</p>
 <ol class="flow"><li><span class="n">1</span>الرسالة</li><li><span class="n">2</span>اليوم والساعة</li><li><span class="n">3</span>قراءة المتاح</li><li><span class="n">4</span>عرض موعد</li><li><span class="n">5</span>تأكيد العميل</li><li><span class="n">6</span>الحجز في الـ ERP</li></ol>
-<div class="cols"><div class="col"><h2>المشكلة</h2><ul><li>كان على شخص أن يراجع الجدول ويكتب كل حجز يدوياً</li><li>يذكر العملاء اليوم والساعة بكلامهم، وقد تنقص معلومة</li><li>لا يجوز عرض موعد محجوز</li></ul></div><div class="col"><h2>ما بنيته</h2><ul><li>وكيل واتساب يحدد اليوم والساعة، ويسأل إذا نقصت معلومة</li><li>ربط مباشر بجدول الـ ERP لقراءة المواعيد وإنشاء الحجوزات</li><li>تذكيرات تُرسل من سجل الحجز نفسه</li></ul></div><div class="col"><h2>النتيجة</h2><ul><li>وصل الوكيل إلى الإنتاج لدى عميل</li><li>تُسجَّل الحجوزات المؤكدة في الـ ERP دون كتابة يدوية</li><li>لا يُعرض على العميل موعد محجوز في الجدول</li></ul></div></div>
+<div class="cols"><div class="col"><h2>المشكلة</h2><ul><li>كان على شخص أن يراجع الجدول ويكتب كل حجز يدوياً</li><li>يذكر العملاء اليوم والساعة بكلامهم، وقد تنقص معلومة</li><li>لا يجوز عرض موعد محجوز</li></ul></div><div class="col"><h2>ما بنيته</h2><ul><li>وكيل واتساب يحدد اليوم والساعة، ويسأل إذا نقصت معلومة</li><li>ربط مباشر بجدول الـ ERP لقراءة المواعيد وإنشاء الحجوزات</li><li>تذكيرات تُرسل من سجل الحجز نفسه</li></ul></div></div>
 <div class="end">
   <a class="cta" href="../../demos/booking-agent/">جرّب العرض التفاعلي</a>
   <p><b>التقنيات:</b> نموذج لغوي، وواتساب عبر webhook، والـ ERP الخاص بالنشاط</p>

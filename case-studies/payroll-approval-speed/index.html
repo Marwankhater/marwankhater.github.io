@@ -68,7 +68,7 @@
   <a class="back" href="../../#work">← All work</a>
   <p class="kick">Case study · Performance · Odoo 19</p>
   <h1>A month of payroll, closed in under a minute instead of days</h1>
-  <p class="lede">One button approves every payslip in the month. The fix was one line inside a loop. Finding it, and proving that nobody’s pay changed, was the real work.</p>
+  <p class="lede">One button approves every payslip in the month. The cause was one line inside a loop, and proving no one’s pay changed took the longer half.</p>
 </div>
 <ul class="facts"><li><b>Days → under a minute</b><span>to close the month, 152 payslips</span></li><li><b>7.2 s → 0.27 s</b><span>for each payslip</span></li><li><b>Same net pay</b><span>to the piastre, before and after</span></li></ul>
 <div class="study"><h2>What was the problem?</h2><p>Closing the month took days, because the attendance calculation alone ran for several. The approval button that follows it took 894 seconds, far too long for one press.</p><h2>How did I find the cause?</h2><p>I timed one payslip in two ways on a copy of the live system. Inside the month’s loop it took 7.2 seconds. On its own it took 0.27. The rules were the same, so the time was coming from what the loop shared.</p><p>Odoo reads records in groups: read a field on one payslip and it fetches that field for every payslip in the loop. Approving a payslip also clears saved values. So each approval made the next one read and work out all 152 again, and the cost grew with the square of the month.</p><h2>What did I change?</h2><p>Each payslip now gets its own group, so an approval only refreshes itself.</p><pre dir="ltr"><code>for payslip in open_payslips:

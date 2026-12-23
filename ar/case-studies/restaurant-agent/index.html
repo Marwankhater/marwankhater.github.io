@@ -33,7 +33,7 @@
   .flow li { position: relative; border: 1px solid var(--page-rule); border-radius: 12px; padding: 12px; color: var(--page-ink); font-weight: 600; font-size: 14.5px; line-height: 1.35; }
   .flow li + li::before { content: ""; position: absolute; inset-inline-start: -10px; top: 50%; width: 10px; height: 1px; background: var(--gold); }
   .flow .n { display: block; color: var(--gold); font-size: 12.5px; margin-bottom: 4px; }
-  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 28px 0 0; max-width: 1080px; }
+  .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 28px 0 0; max-width: 1080px; }
   .col { border: 1px solid var(--page-rule); border-radius: 14px; padding: 18px; }
   .col h2 { margin: 0 0 10px; font-size: 17px; color: var(--page-ink); }
   .col ul { margin: 0; padding-inline-start: 18px; display: grid; gap: 8px; font-size: 15px; }
@@ -62,7 +62,7 @@
 <ul class="facts"><li><b>الإنتاج</b><span>وصل إليه الوكيل لدى مطعم</span></li><li><b>من المنيو</b><span>الأسعار والإجماليات يحسبها الكود، وليس النموذج</span></li><li><b>بعد التأكيد</b><span>لا يرى المطبخ إلا ما أكده العميل</span></li></ul>
 <p class="flow-h">من الرسالة إلى المطبخ</p>
 <ol class="flow"><li><span class="n">1</span>الرسالة</li><li><span class="n">2</span>قراءة الطلب</li><li><span class="n">3</span>السعر من المنيو</li><li><span class="n">4</span>الملخص</li><li><span class="n">5</span>تأكيد العميل</li><li><span class="n">6</span>شاشة المطبخ</li></ol>
-<div class="cols"><div class="col"><h2>المشكلة</h2><ul><li>كان على شخص أن يقرأ كل طلب على واتساب ويحسب إجماليه ويعيد كتابته</li><li>العملاء يكتبون كما يتكلمون، بالعربي العادي</li><li>لا يجوز أن يصل إلى المطبخ سعر خاطئ أو طلب غير مؤكد</li></ul></div><div class="col"><h2>ما بنيته</h2><ul><li>وكيل واتساب يقرأ كل رسالة مع المحادثة السابقة</li><li>يجيب عن المنيو والأسعار وحالة الطلب، ويستقبل الطلبات الجديدة</li><li>ربط بنظام الطلبات الخاص بالمطعم، فيُنشأ فيه الطلب المؤكد</li></ul></div><div class="col"><h2>النتيجة</h2><ul><li>وصل الوكيل إلى الإنتاج لدى مطعم</li><li>تصل الطلبات المؤكدة إلى شاشة المطبخ دون إعادة كتابة</li><li>كل إجمالي يأتي من بيانات المنيو</li></ul></div></div>
+<div class="cols"><div class="col"><h2>المشكلة</h2><ul><li>كان على شخص أن يقرأ كل طلب على واتساب ويحسب إجماليه ويعيد كتابته</li><li>العملاء يكتبون كما يتكلمون، بالعربي العادي</li><li>لا يجوز أن يصل إلى المطبخ سعر خاطئ أو طلب غير مؤكد</li></ul></div><div class="col"><h2>ما بنيته</h2><ul><li>وكيل واتساب يقرأ كل رسالة مع المحادثة السابقة</li><li>يجيب عن المنيو والأسعار وحالة الطلب، ويستقبل الطلبات الجديدة</li><li>ربط بنظام الطلبات الخاص بالمطعم، فيُنشأ فيه الطلب المؤكد</li></ul></div></div>
 <div class="end">
   <a class="cta" href="../../demos/restaurant-agent/">جرّب العرض التفاعلي</a>
   <p><b>التقنيات:</b> نموذج لغوي، وواتساب عبر webhook، ونظام الطلبات الخاص بالمطعم</p>

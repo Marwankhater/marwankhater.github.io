@@ -33,7 +33,7 @@
   .flow li { position: relative; border: 1px solid var(--page-rule); border-radius: 12px; padding: 12px; color: var(--page-ink); font-weight: 600; font-size: 14.5px; line-height: 1.35; }
   .flow li + li::before { content: ""; position: absolute; inset-inline-start: -10px; top: 50%; width: 10px; height: 1px; background: var(--gold); }
   .flow .n { display: block; color: var(--gold); font-size: 12.5px; margin-bottom: 4px; }
-  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 28px 0 0; max-width: 1080px; }
+  .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 28px 0 0; max-width: 1080px; }
   .col { border: 1px solid var(--page-rule); border-radius: 14px; padding: 18px; }
   .col h2 { margin: 0 0 10px; font-size: 17px; color: var(--page-ink); }
   .col ul { margin: 0; padding-inline-start: 18px; display: grid; gap: 8px; font-size: 15px; }
@@ -62,7 +62,7 @@
 <ul class="facts"><li><b>Live</b><span>at a restaurant</span></li><li><b>Egyptian Arabic</b><span>the order is taken in the caller's own dialect</span></li><li><b>Asks first</b><span>when something is missing, it asks the caller</span></li></ul>
 <p class="flow-h">From ring to the restaurant's page</p>
 <ol class="flow"><li><span class="n">1</span>Call</li><li><span class="n">2</span>Speech to text</li><li><span class="n">3</span>Work out the order</li><li><span class="n">4</span>Ask what is missing</li><li><span class="n">5</span>Confirm the order</li><li><span class="n">6</span>Send it to the page</li></ol>
-<div class="cols"><div class="col"><h2>The problem</h2><ul><li>Someone at the restaurant has to answer the phone and write each order down</li><li>Callers speak Egyptian Arabic, so the order has to be taken in it too</li><li>An order with a missing item or address cannot be prepared</li></ul></div><div class="col"><h2>What I built</h2><ul><li>A voice agent that answers the call and turns speech into text as the caller talks</li><li>A language model that works out the order and asks for anything missing</li><li>The order read back for the caller to confirm, then sent to the restaurant's back-end page</li></ul></div><div class="col"><h2>The result</h2><ul><li>The agent is live at a restaurant, taking orders on the phone</li><li>Each confirmed order reaches the page the staff prepare from</li><li>Callers order in their own dialect, in one call</li></ul></div></div>
+<div class="cols"><div class="col"><h2>The problem</h2><ul><li>Someone at the restaurant has to answer the phone and write each order down</li><li>Callers speak Egyptian Arabic, so the order has to be taken in it too</li><li>An order with a missing item or address cannot be prepared</li></ul></div><div class="col"><h2>What I built</h2><ul><li>A voice agent that answers the call and turns speech into text as the caller talks</li><li>A language model that works out the order and asks for anything missing</li><li>The order read back for the caller to confirm, then sent to the restaurant's back-end page</li></ul></div></div>
 <div class="end">
   <a class="cta" href="../../demos/voice-agent/">Follow the sample call</a>
   <p><b>Stack:</b> Speech-to-text, a language model, speech synthesis in Egyptian Arabic</p>
