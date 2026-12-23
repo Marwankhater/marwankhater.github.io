@@ -199,3 +199,6 @@ footer.site .links a { display: inline-flex; align-items: center; min-height: 44
 .real-note { margin: 10px 0 24px; font-size: 14px; color: var(--page-muted); }
 @media (max-width: 760px) { .real { grid-template-columns: minmax(0, 1fr); } }
 .real.full { grid-template-columns: minmax(0, 1fr); }
+.app-open { margin: 20px 0 8px; }
+.app-open a { color: var(--page-ink); font-weight: 600; text-underline-offset: 3px; display: inline-block; padding: 12px 0; }
+.app-frame { display: block; width: 100%; height: min(800px, 86vh); border: 1px solid var(--page-rule); border-radius: 14px; margin: 0 0 32px; }

@@ -13,9 +13,10 @@ Main skills:
 
 ## Demos
 
-Each demo is rebuilt from a system that reached production, and runs with sample data. Every demo also has an Arabic version at the same path under /ar/ (for example [the voice agent in Arabic](https://marwankhater.github.io/ar/demos/voice-agent/)).
+Each demo runs with sample data. All but MK CRM, my own product, are rebuilt from systems that reached production at clients. Every demo also has an Arabic version at the same path under /ar/ (for example [the voice agent in Arabic](https://marwankhater.github.io/ar/demos/voice-agent/)).
 
 - [Supermarket chain ERP on Odoo 19](https://marwankhater.github.io/demos/supermarket-erp/): the manager's tasks with a rule-based assistant, the sales board, the general manager's daily brief, fingerprint attendance and Egyptian payroll for a supermarket chain.
+- [MK CRM](https://marwankhater.github.io/demos/mk-crm/): the product's own screens in the browser: reply to a customer, accept the detail found in the chat, move a deal and ask about the figures.
 - [WhatsApp AI agent for management](https://marwankhater.github.io/demos/management-agent/): managers ask about a branch on WhatsApp and get the figure from the ERP, plus a morning summary and alerts.
 - [AI ordering agent for a restaurant](https://marwankhater.github.io/demos/restaurant-agent/): customers order on WhatsApp in plain Arabic and the confirmed order reaches the kitchen screen.
 - [WhatsApp booking agent](https://marwankhater.github.io/demos/booking-agent/): customers pick a free slot on WhatsApp and the booking is created in the ERP after they confirm.
