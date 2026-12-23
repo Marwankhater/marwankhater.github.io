@@ -47,7 +47,6 @@ Each demo is rebuilt from a system that reached production, and runs with sample
 - [Portfolio, English](https://marwankhater.github.io/)
 - [Portfolio, Arabic](https://marwankhater.github.io/ar/)
 - [CV (PDF)](https://marwankhater.github.io/assets/Marwan_Khater_CV.pdf)
-- [CV, AI/ML (PDF)](https://marwankhater.github.io/assets/Marwan_Khater_CV_AI_ML.pdf)
 - [LinkedIn](https://www.linkedin.com/in/marwan-khater-811660219/)
 - [GitHub](https://github.com/Marwankhater)
 
