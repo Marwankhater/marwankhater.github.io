@@ -1,0 +1,1 @@
+import{t as e}from"./BP2yb_LD.js";import{t}from"./BkhhzzMl.js";import{c as n,l as r}from"./BVzKsHKr.js";import{S as i}from"./BcG6_FMN.js";var a=i();function o(){let i=n(r);return a.jsx(e,{title:i.errors.not_found,actions:a.jsx(t,{label:i.tabs.today,href:`/`})})}export{o as default};
