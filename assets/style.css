@@ -191,3 +191,11 @@ footer.site .links a { display: inline-flex; align-items: center; min-height: 44
 .odoo .events li.flash { background: var(--hl); }
 @container (max-width: 620px) { .o-nav span:nth-of-type(n+2), .o-search { display: none; } }
 @container (max-width: 420px) { .o-banner { grid-template-columns: minmax(0, 1fr); } .o-nav span, .o-title:has(.o-btn) + .o-pager { display: none; } .odoo-hide { display: none; } .o-sheet { padding: 16px 14px; } .odoo th, .odoo td { padding-inline: 8px; } }
+
+/* Screens photographed from the live system */
+.real { margin: 24px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.real figure { margin: 0; } .real a { display: block; text-decoration: none; } .real img { width: 100%; height: auto; border: 1px solid var(--page-rule); border-radius: 10px; }
+.real figcaption { margin-top: 10px; font-size: 14.5px; line-height: 1.6; color: var(--page-body); } .real figcaption b { color: var(--page-ink); }
+.real-note { margin: 10px 0 24px; font-size: 14px; color: var(--page-muted); }
+@media (max-width: 760px) { .real { grid-template-columns: minmax(0, 1fr); } }
+.real.full { grid-template-columns: minmax(0, 1fr); }
