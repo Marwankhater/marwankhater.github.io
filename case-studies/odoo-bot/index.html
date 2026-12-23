@@ -45,6 +45,17 @@
   .end p b { color: var(--page-ink); font-weight: 600; }
   @media (max-width: 900px) { .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); } .flow li:nth-child(4)::before { display: none; } .cols { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 560px) { .facts { grid-template-columns: minmax(0, 1fr); gap: 8px; } .facts li { padding: 12px; } .facts b { font-size: 24px; } .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } .flow li:nth-child(odd)::before { display: none; } .flow li:nth-child(4)::before { display: block; } }
+  .diag { margin: 0 0 8px; max-width: 1080px; }
+  .diag .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .diag .node { border: 1px solid var(--page-rule); border-radius: 10px; padding: 9px 13px; font-size: 14.5px; font-weight: 600; line-height: 1.3; }
+  .diag .node.k { border-color: var(--gold); background: rgba(201,165,95,.12); }
+  .diag .arw { color: var(--gold); font-weight: 700; font-size: 15px; }
+  .diag-h { margin: 30px 0 12px; }
+  @media (max-width: 640px) {
+    .diag .row { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .diag .arw { font-size: 0; line-height: 1; }
+    .diag .arw::after { content: "\2193"; font-size: 15px; }
+  }
 </style>
 </head>
 <body>
@@ -62,9 +73,16 @@
 <ul class="facts"><li><b>0</b><span>records written before a yes</span></li><li><b>14</b><span>messages of context</span></li><li><b>44</b><span>Odoo tests, 19 on security</span></li></ul>
 <p class="flow-h">From a sentence to a saved record</p>
 <ol class="flow"><li><span class="n">1</span>Message</li><li><span class="n">2</span>Model picks an action</li><li><span class="n">3</span>Records matched</li><li><span class="n">4</span>Summary with ids</li><li><span class="n">5</span>Yes</li><li><span class="n">6</span>Saved as the user</li></ol>
-<div class="cols"><div class="col"><h2>The problem</h2><ul><li>The built-in OdooBot is a scripted FAQ: it cannot read a sentence or change a record</li><li>A model writing straight to the ORM would create half-empty records, as the user who asked</li></ul></div><div class="col"><h2>What I built</h2><ul><li><code>mail.bot</code> inherited, so the bot stays in Discuss, and the model answers in a fixed JSON action format; a missing field is asked for, never guessed</li><li>Names are matched first (<code>difflib</code>, 0.62) and shown with their id, and two close matches lead to a question</li><li>Totals come from Odoo on an unsaved order, so pricelist and taxes are real; a yes saves the summary that was shown, in a savepoint, as the user</li></ul></div><div class="col"><h2>What the repo has, and has not</h2><ul><li>59 logic tests that need no Odoo, and 44 Odoo tests with the model replaced by a stub, both on every push; 19 of them are security</li><li>No accuracy figure for action selection: nothing in the repo measures whether the model picks the right action yet</li></ul></div></div>
+<div class="cols"><div class="col"><h2>The problem</h2><ul><li>The built-in OdooBot is a scripted FAQ: it cannot read a sentence or change a record</li><li>A model writing straight to the ORM would create half-empty records, as the user who asked</li></ul></div><div class="col"><h2>What I built</h2><ul><li><code>mail.bot</code> inherited, so the bot stays in Discuss, and the model answers in a fixed JSON action format; a missing field is asked for, never guessed</li><li>Names are matched first (<code>difflib</code>, 0.62) and shown with their id, and two close matches lead to a question</li><li>Totals come from Odoo on an unsaved order, so pricelist and taxes are real; a yes saves the summary that was shown, in a savepoint, as the user</li></ul></div><div class="col"><h2>What the repo has, and has not</h2><ul><li>59 logic tests that need no Odoo, and 44 Odoo tests with the model replaced by a stub, both on every push (<a href="https://github.com/Marwankhater/AI_bot_for_odoo16/actions/runs/51391950206">latest run</a>); 19 of them are security</li><li>No accuracy figure for action selection: nothing in the repo measures whether the model picks the right action yet</li></ul></div></div>
+<h2 class="diag-h">How it fits together</h2>
+<figure class="diag">
+  <div class="row"><span class="node">Discuss message</span><span class="arw">→</span><span class="node">Model + last 14 messages</span><span class="arw">→</span><span class="node">JSON action</span><span class="arw">→</span><span class="node">Required fields checked</span></div>
+  <div class="row"><span class="node">Match by name (difflib, 0.62)</span><span class="arw">→</span><span class="node k">Summary with ids and Odoo totals</span><span class="arw">→</span><span class="node">User says yes</span></div>
+  <div class="row"><span class="node">Savepoint</span><span class="arw">→</span><span class="node">Saved as that user</span></div>
+</figure>
 <div class="end">
   <a class="cta" href="https://github.com/Marwankhater/AI_bot_for_odoo16">Read the code</a>
+  <p><a href="https://github.com/Marwankhater/AI_bot_for_odoo16/actions/runs/51391950206"><img src="https://github.com/Marwankhater/AI_bot_for_odoo16/actions/workflows/tests.yml/badge.svg" alt="tests" style="height:20px;vertical-align:middle"></a></p>
   <p><b>Stack:</b> <bdi dir="ltr">Odoo 16, Python, Groq LLaMA 3.3 70B, PostgreSQL, pytest, GitHub Actions</bdi></p>
 </div>
 </main>

@@ -63,7 +63,7 @@
   <p>And one hard fail: <b>any access-control leak</b>. A document the asker cannot read in the top 30 results, or cited in an answer, fails the run whatever the other numbers say.</p>
 
   <h2>What a failure looks like</h2>
-  <p>The last real failure on main was context recall at 0.798 against the 0.80 floor, with faithfulness 0.944, refusal accuracy 1.0 and zero leaks. The build stopped until retrieval was fixed.</p>
+  <p>The last real failure on main was context recall at 0.798 against the 0.80 floor, with faithfulness 0.944, refusal accuracy 1.0 and zero leaks (<a href="https://github.com/Marwankhater/enterprise-rag-engine/actions/runs/50763450849">run</a>). The build stopped until retrieval was fixed.</p>
 
   <h2>What it caught that I did not expect</h2>
   <p>The gate had two holes, and using it found both. A run where the provider hit its daily token limit returned NaN for faithfulness and context recall and answered 4 of 18 answerable questions, and it passed, because NaN compares false against every threshold. It now fails when a metric could not be scored, and the answer-rate floor exists for that run.</p>

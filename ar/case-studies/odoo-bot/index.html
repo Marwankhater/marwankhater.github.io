@@ -45,6 +45,17 @@
   .end p b { color: var(--page-ink); font-weight: 600; }
   @media (max-width: 900px) { .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); } .flow li:nth-child(4)::before { display: none; } .cols { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 560px) { .facts { grid-template-columns: minmax(0, 1fr); gap: 8px; } .facts li { padding: 12px; } .facts b { font-size: 24px; } .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } .flow li:nth-child(odd)::before { display: none; } .flow li:nth-child(4)::before { display: block; } }
+  .diag { margin: 0 0 8px; max-width: 1080px; }
+  .diag .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .diag .node { border: 1px solid var(--page-rule); border-radius: 10px; padding: 9px 13px; font-size: 14.5px; font-weight: 600; line-height: 1.3; }
+  .diag .node.k { border-color: var(--gold); background: rgba(201,165,95,.12); }
+  .diag .arw { color: var(--gold); font-weight: 700; font-size: 15px; }
+  .diag-h { margin: 30px 0 12px; }
+  @media (max-width: 640px) {
+    .diag .row { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .diag .arw { font-size: 0; line-height: 1; }
+    .diag .arw::after { content: "\2193"; font-size: 15px; }
+  }
 </style>
 </head>
 <body>
@@ -62,9 +73,16 @@
 <ul class="facts"><li><b>0</b><span>سجل اتكتب قبل التأكيد</span></li><li><b>14</b><span>رسالة سياق بيشوفها النموذج</span></li><li><b>44</b><span>اختبار في أودو مع كل push، 19 منهم أمان</span></li></ul>
 <p class="flow-h">من جملة إلى سجل محفوظ</p>
 <ol class="flow"><li><span class="n">1</span>الرسالة</li><li><span class="n">2</span>النموذج يختار العملية</li><li><span class="n">3</span>مطابقة السجلات</li><li><span class="n">4</span>ملخص بالأرقام</li><li><span class="n">5</span>نعم</li><li><span class="n">6</span>الحفظ بحساب المستخدم</li></ol>
-<div class="cols"><div class="col"><h2>المشكلة</h2><ul><li>بوت أودو الجاهز أسئلة وأجوبة مكتوبة: مابيقراش جملة ومابيغيّرش سجل</li><li>نموذج بيكتب على الـ ORM على طول هيعمل سجلات ناقصة</li><li>ومش مسموح يعمل أكتر من اللي المستخدم مسموح له بيه</li></ul></div><div class="col"><h2>ما بنيته</h2><ul><li><code>mail.bot</code> موروث، فالبوت فضل في Discuss، والنموذج بيرد بصيغة JSON ثابتة</li><li>الحقول الناقصة بتتسأل مش بتتخمّن، والعميل والمنتج والمؤلف والكتاب بيتطابقوا الأول (<code>difflib</code>، 0.62) وبيتعرضوا برقمهم، والاسم القريب من اتنين بيولّد سؤال</li><li>الإجماليات بتيجي من أودو على أوردر غير محفوظ، فالأسعار والضرايب حقيقية، ولو الإجمالي هيتغير وقت الحفظ مفيش حاجة بتتحفظ</li><li>«نعم» بتحفظ نفس الملخص اللي اتشاف، جوه savepoint، بحساب المستخدم وبصلاحياته، والـ <code>sudo()</code> الوحيد بيقرا المفتاح</li></ul></div><div class="col"><h2>الريبو فيه إيه ومفيه إيه</h2><ul><li>59 اختبار منطق مش محتاجين أودو، و44 اختبار جوه أودو بالنموذج مستبدل، والاتنين بيشتغلوا مع كل push</li><li>19 من اختبارات أودو أمان: عزل الشركات بأرقام مغلوطة، وصلاحيات كتابة منفصلة عن القراءة، ومفيش مسار superuser، ومفيش حاجة بتتكتب قبل «نعم»</li><li>مفيش رقم دقة لاختيار العملية: مفيش حاجة في الريبو بتقيس إذا كان النموذج بيختار العملية الصح</li></ul></div></div>
+<div class="cols"><div class="col"><h2>المشكلة</h2><ul><li>بوت أودو الجاهز أسئلة وأجوبة مكتوبة: مابيقراش جملة ومابيغيّرش سجل</li><li>نموذج بيكتب على الـ ORM على طول هيعمل سجلات ناقصة</li><li>ومش مسموح يعمل أكتر من اللي المستخدم مسموح له بيه</li></ul></div><div class="col"><h2>ما بنيته</h2><ul><li><code>mail.bot</code> موروث، فالبوت فضل في Discuss، والنموذج بيرد بصيغة JSON ثابتة</li><li>الحقول الناقصة بتتسأل مش بتتخمّن، والعميل والمنتج والمؤلف والكتاب بيتطابقوا الأول (<code>difflib</code>، 0.62) وبيتعرضوا برقمهم، والاسم القريب من اتنين بيولّد سؤال</li><li>الإجماليات بتيجي من أودو على أوردر غير محفوظ، فالأسعار والضرايب حقيقية، ولو الإجمالي هيتغير وقت الحفظ مفيش حاجة بتتحفظ</li><li>«نعم» بتحفظ نفس الملخص اللي اتشاف، جوه savepoint، بحساب المستخدم وبصلاحياته، والـ <code>sudo()</code> الوحيد بيقرا المفتاح</li></ul></div><div class="col"><h2>الريبو فيه إيه ومفيه إيه</h2><ul><li>59 اختبار منطق مش محتاجين أودو، و44 اختبار جوه أودو بالنموذج مستبدل، والاتنين بيشتغلوا مع كل push (<a href="https://github.com/Marwankhater/AI_bot_for_odoo16/actions/runs/51391950206">آخر تشغيل</a>)</li><li>19 من اختبارات أودو أمان: عزل الشركات بأرقام مغلوطة، وصلاحيات كتابة منفصلة عن القراءة، ومفيش مسار superuser، ومفيش حاجة بتتكتب قبل «نعم»</li><li>مفيش رقم دقة لاختيار العملية: مفيش حاجة في الريبو بتقيس إذا كان النموذج بيختار العملية الصح</li></ul></div></div>
+<h2 class="diag-h">كيف يتركّب مع بعضه</h2>
+<figure class="diag">
+  <div class="row"><span class="node">رسالة في Discuss</span><span class="arw">←</span><span class="node">النموذج + آخر 14 رسالة</span><span class="arw">←</span><span class="node">عملية بصيغة JSON</span><span class="arw">←</span><span class="node">فحص الحقول الإلزامية</span></div>
+  <div class="row"><span class="node">مطابقة بالاسم (difflib، 0.62)</span><span class="arw">←</span><span class="node k">ملخص بالأرقام وإجماليات أودو</span><span class="arw">←</span><span class="node">المستخدم يقول نعم</span></div>
+  <div class="row"><span class="node">savepoint</span><span class="arw">←</span><span class="node">الحفظ بحساب المستخدم</span></div>
+</figure>
 <div class="end">
   <a class="cta" href="https://github.com/Marwankhater/AI_bot_for_odoo16">اقرا الكود</a>
+  <p><a href="https://github.com/Marwankhater/AI_bot_for_odoo16/actions/runs/51391950206"><img src="https://github.com/Marwankhater/AI_bot_for_odoo16/actions/workflows/tests.yml/badge.svg" alt="tests" style="height:20px;vertical-align:middle"></a></p>
   <p><b>التقنيات:</b> <bdi dir="ltr">Odoo 16, Python, Groq LLaMA 3.3 70B, PostgreSQL, pytest, GitHub Actions</bdi></p>
 </div>
 </main>

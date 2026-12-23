@@ -45,6 +45,17 @@
   .end p b { color: var(--page-ink); font-weight: 600; }
   @media (max-width: 900px) { .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); } .flow li:nth-child(4)::before { display: none; } .cols { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 560px) { .facts { gap: 8px; } .facts li { padding: 12px; } .facts b { font-size: 24px; } .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } .flow li:nth-child(odd)::before { display: none; } .flow li:nth-child(4)::before { display: block; } }
+  .diag { margin: 0 0 8px; max-width: 1080px; }
+  .diag .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .diag .node { border: 1px solid var(--page-rule); border-radius: 10px; padding: 9px 13px; font-size: 14.5px; font-weight: 600; line-height: 1.3; }
+  .diag .node.k { border-color: var(--gold); background: rgba(201,165,95,.12); }
+  .diag .arw { color: var(--gold); font-weight: 700; font-size: 15px; }
+  .diag-h { margin: 30px 0 12px; }
+  @media (max-width: 640px) {
+    .diag .row { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .diag .arw { font-size: 0; line-height: 1; }
+    .diag .arw::after { content: "\2193"; font-size: 15px; }
+  }
 </style>
 </head>
 <body>
@@ -66,6 +77,12 @@
 <div class="real"><figure><a href="../../../assets/img/crm-pipeline-ar.webp" target="_blank" rel="noopener"><img src="../../../assets/img/crm-pipeline-ar.webp" width="1440" height="900" loading="lazy" decoding="async" alt="الصفقات. كل صفقة في مرحلتها، بقيمتها وصاحبها وموعد إغلاقها المتوقع."></a><figcaption><b>الصفقات.</b> كل صفقة في مرحلتها، بقيمتها وصاحبها وموعد إغلاقها المتوقع.</figcaption></figure><figure><a href="../../../assets/img/crm-reports-ar.webp" target="_blank" rel="noopener"><img src="../../../assets/img/crm-reports-ar.webp" width="1440" height="900" loading="lazy" decoding="async" alt="التقارير. المبيعات ووقت أول رد ونسبة الصفقات المكتسبة، وخانة تسأل فيها عن أرقامك."></a><figcaption><b>التقارير.</b> المبيعات ووقت أول رد ونسبة الصفقات المكتسبة، وخانة تسأل فيها عن أرقامك.</figcaption></figure></div>
 <p class="real-note">شاشات البرنامج نفسه، تعمل على بيانات تجريبية. اضغط على الصورة لتكبيرها.</p>
 <div class="cols"><div class="col"><h2>المشكلة</h2><ul><li>بيانات العملاء مدفونة في محادثات واتساب</li><li>الردود والوعود تُنسى</li><li>البائع لا يملأ برنامج العملاء بعد كل محادثة</li></ul></div><div class="col"><h2>ما بنيته</h2><ul><li>صندوق محادثات واحد، وعملاء وصفقات ومهام وتقارير</li><li>قراءة للمحادثات في الخلفية تقترح البيانات للاعتماد</li><li>تطبيق ويب يُثبَّت على أندرويد وآيفون</li></ul></div><div class="col"><h2>أهم القرارات</h2><ul><li>كل معلومة مقترحة تظهر معها رسالتها</li><li>شخص يعتمد كل معلومة ويرسل كل رسالة</li><li>لو نُسي شرط في الكود لا يرجع شيء، ولا تظهر أبداً بيانات شركة أخرى</li></ul></div></div>
+<h2 class="diag-h">كيف يتركّب مع بعضه</h2>
+<figure class="diag">
+  <div class="row"><span class="node">محادثة واتساب</span><span class="arw">←</span><span class="node">قراءة في الخلفية</span><span class="arw">←</span><span class="node">معلومة مقترحة + جملتها</span><span class="arw">←</span><span class="node k">البائع يعتمد</span></div>
+  <div class="row"><span class="node">الصفقة</span><span class="arw">←</span><span class="node">قائمة اليوم</span><span class="arw">←</span><span class="node">التقارير</span></div>
+  <div class="row"><span class="node k">عزل البيانات على مستوى الصف في كل استعلام</span></div>
+</figure>
 <div class="end">
   <a class="cta" href="../../demos/mk-crm/">جرّب العرض الحي</a>
   <p><b>التقنيات:</b> <bdi dir="ltr">Python, FastAPI, PostgreSQL, React, TypeScript, WhatsApp, Docker</bdi></p>

@@ -45,6 +45,17 @@
   .end p b { color: var(--page-ink); font-weight: 600; }
   @media (max-width: 900px) { .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); } .flow li:nth-child(4)::before { display: none; } .cols { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 560px) { .facts { grid-template-columns: minmax(0, 1fr); gap: 8px; } .facts li { padding: 12px; } .facts b { font-size: 24px; } .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } .flow li:nth-child(odd)::before { display: none; } .flow li:nth-child(4)::before { display: block; } }
+  .diag { margin: 0 0 8px; max-width: 1080px; }
+  .diag .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .diag .node { border: 1px solid var(--page-rule); border-radius: 10px; padding: 9px 13px; font-size: 14.5px; font-weight: 600; line-height: 1.3; }
+  .diag .node.k { border-color: var(--gold); background: rgba(201,165,95,.12); }
+  .diag .arw { color: var(--gold); font-weight: 700; font-size: 15px; }
+  .diag-h { margin: 30px 0 12px; }
+  @media (max-width: 640px) {
+    .diag .row { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .diag .arw { font-size: 0; line-height: 1; }
+    .diag .arw::after { content: "\2193"; font-size: 15px; }
+  }
 </style>
 </head>
 <body>
@@ -57,14 +68,21 @@
   <a class="back" href="../../#work">→ كل الأعمال</a>
   <p class="kick">دراسة حالة · رؤية حاسوبية · كشف التزييف</p>
   <h1>حكم واحد للفيديو، مش لكل فريم</h1>
-  <p class="lede">مشروع تخرجي، معاد بناؤه كحزمة فيها اختبارات. 16 فريم من كل مقطع، وأكبر وش في كل فريم، وحكم واحد للفيديو: AUC 0.967 على فيديوهات DFDC لم يرها النموذج.</p>
+  <p class="lede">16 فريم من كل مقطع، وأكبر وش في كل فريم، وحكم واحد للفيديو: AUC 0.967 على فيديوهات DFDC لم يرها النموذج. بدأ كمشروع تخرجي، واتبنى من جديد كحزمة فيها اختبارات.</p>
 </div>
 <ul class="facts"><li><b>0.967</b><span>AUC لكل فيديو على فيديوهات الاختبار</span></li><li><b>61</b><span>فيديو اتقيّم، من 976 وش مقصوص</span></li><li><b>8</b><span>فيديوهات حقيقية في التقسيم، ففيديو واحد غلط بيحرك الدقة المتوازنة حوالي 6 نقاط</span></li></ul>
 <p class="flow-h">من المقطع إلى الحكم</p>
 <ol class="flow"><li><span class="n">1</span>المقطع</li><li><span class="n">2</span>16 فريم</li><li><span class="n">3</span>أكبر وش</li><li><span class="n">4</span>قص 224</li><li><span class="n">5</span>EfficientNet-B0</li><li><span class="n">6</span>متوسط النتيجة</li></ol>
 <div class="cols"><div class="col"><h2>المشكلة</h2><ul><li>كل تزييف في DFDC معمول من مقطع حقيقي لنفس الشخص في نفس الأوضة، فالتقسيم العشوائي بيسرّب الشخص للتدريب</li><li>الفريم الواحد مشوش، والإنسان بيحكم على المقطع</li><li>التلاعب على الوش، مش على الفريم</li></ul></div><div class="col"><h2>ما بنيته</h2><ul><li>فريمات متباعدة بانتظام، وMTCNN بيلاقي أكبر وش، والقص بيحتفظ بـ25% زيادة حواليه</li><li>التقسيم بالمقطع الأصلي، فالمقطع وتزييفاته بيفضلوا على نفس الجهة</li><li>EfficientNet-B0: الرأس بيتدرب على خصائص ImageNet المجمدة، وبعدها block6a بيتفتح بعُشر معدل التعلم</li><li>أوزان للفئات لأن التزييف خمس أضعاف الحقيقي، والحد بيتحدد من التحقق ويتطبق زي ما هو</li></ul></div><div class="col"><h2>الأرقام دي إيه</h2><ul><li>لكل فريم AUC 0.939، ولكل فيديو 0.967، ودقة متوازنة 0.900، وF1 0.951</li><li>الحد اللي اتظبط على التحقق (0.28) طلع أسوأ على الاختبار من 0.5، وبيتعرض زي ما طلع</li><li>متوسط الفريمات في المقطع هو اللي بيرفع 0.939 لـ 0.967</li></ul></div></div>
+<h2 class="diag-h">كيف يتركّب مع بعضه</h2>
+<figure class="diag">
+  <div class="row"><span class="node">المقطع</span><span class="arw">←</span><span class="node">16 فريم</span><span class="arw">←</span><span class="node">أكبر وش بـ MTCNN</span><span class="arw">←</span><span class="node">قص 224</span></div>
+  <div class="row"><span class="node">EfficientNet-B0</span><span class="arw">←</span><span class="node">نتيجة لكل وش</span><span class="arw">←</span><span class="node k">المتوسط = حكم الفيديو</span></div>
+  <div class="row"><span class="node k">التقسيم بالمقطع الأصلي</span><span class="arw">←</span><span class="node">تدريب / تحقق / اختبار</span></div>
+</figure>
 <div class="end">
   <a class="cta" href="https://github.com/Marwankhater/DEEP-FAKE-DETECTION">اقرا الكود</a>
+  <p><a href="https://github.com/Marwankhater/DEEP-FAKE-DETECTION/actions/runs/51391947100"><img src="https://github.com/Marwankhater/DEEP-FAKE-DETECTION/actions/workflows/tests.yml/badge.svg" alt="tests" style="height:20px;vertical-align:middle"></a> <a href="https://github.com/Marwankhater/DEEP-FAKE-DETECTION/actions/runs/51391947100">آخر تشغيل للاختبارات</a></p>
   <p><b>التقنيات:</b> <bdi dir="ltr">TensorFlow, MTCNN, EfficientNet-B0, OpenCV, pytest, GitHub Actions</bdi></p>
 </div>
 </main>

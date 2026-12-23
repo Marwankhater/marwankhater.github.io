@@ -56,6 +56,17 @@
   .study th, .study td { padding: 10px 12px; border-bottom: 1px solid var(--page-rule); text-align: start; vertical-align: top; white-space: normal; }
   .study th { color: var(--page-muted); font-weight: 600; }
   .study td { color: var(--page-body); }
+  .diag { margin: 0 0 8px; max-width: 1080px; }
+  .diag .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .diag .node { border: 1px solid var(--page-rule); border-radius: 10px; padding: 9px 13px; font-size: 14.5px; font-weight: 600; line-height: 1.3; }
+  .diag .node.k { border-color: var(--gold); background: rgba(201,165,95,.12); }
+  .diag .arw { color: var(--gold); font-weight: 700; font-size: 15px; }
+  .diag-h { margin: 30px 0 12px; }
+  @media (max-width: 640px) {
+    .diag .row { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .diag .arw { font-size: 0; line-height: 1; }
+    .diag .arw::after { content: "\2193"; font-size: 15px; }
+  }
 </style>
 </head>
 <body>
@@ -74,6 +85,12 @@
 <p class="flow-h">From the till to the screen</p>
 <ol class="flow"><li><span class="n">1</span>Point of sale copy</li><li><span class="n">2</span>Check the totals</li><li><span class="n">3</span>Compare each day</li><li><span class="n">4</span>Save in PostgreSQL</li><li><span class="n">5</span>Prepare the pages</li><li><span class="n">6</span>Odoo screens</li></ol>
 <div class="study"><h2>Why a separate database?</h2><p>The reports never touch the system the cashiers are using. They are built from a restored copy of its SQL Server database, moved into PostgreSQL one branch and one day at a time.</p><h2>How is a figure trusted?</h2><ul><li><b>Before saving:</b> shifts must equal the till’s own totals, lines must equal their invoice, and payments must equal the net</li><li><b>While saving:</b> a day is replaced whole, and kept only if what was written equals what was read</li><li><b>On the next run:</b> only the days that changed are read again</li></ul><h2>What if an invoice does not add up?</h2><p>Stopping everything for one bad invoice would leave the owner with old figures. Ignoring it would show a wrong total. So only that branch’s day is held back, and the screen names it. If many invoices fail, the whole run stops until a person looks.</p><h2>How did it get fast?</h2><p>A month of discounts took 12 seconds because every sale was joined to the full history of its price. Looking up the price of that day through an index brought it to 1.9. The pages people open most are prepared after each update.</p><h2>How are competitor prices compared?</h2><ul><li>An exact match is linked automatically, and a person decides on the rest</li><li>Both prices are compared with VAT, because the till keeps its prices without it</li><li>A website is read only when its terms or its owner allow it</li></ul></div>
+<h2 class="diag-h">How it fits together</h2>
+<figure class="diag">
+  <div class="row"><span class="node">POS on SQL Server</span><span class="arw">→</span><span class="node">Restored copy</span><span class="arw">→</span><span class="node k">Check shifts, lines, payments</span><span class="arw">→</span><span class="node">PostgreSQL</span></div>
+  <div class="row"><span class="node">Branch day replaced whole</span><span class="arw">→</span><span class="node">Odoo OWL screens</span><span class="arw">→</span><span class="node">Owner reads it</span></div>
+  <div class="row"><span class="node">Competitor sites</span><span class="arw">→</span><span class="node">Exact match linked, the rest by hand</span><span class="arw">→</span><span class="node">Compared at VAT</span></div>
+</figure>
 <div class="end">
   <a class="cta" href="../../demos/supermarket-erp/">Try the interactive demo</a>
   <p><b>Stack:</b> <bdi dir="ltr">Python, SQL Server, PostgreSQL, Odoo 19, OWL</bdi>. Team project.</p>

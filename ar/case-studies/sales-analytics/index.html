@@ -56,6 +56,17 @@
   .study th, .study td { padding: 10px 12px; border-bottom: 1px solid var(--page-rule); text-align: start; vertical-align: top; white-space: normal; }
   .study th { color: var(--page-muted); font-weight: 600; }
   .study td { color: var(--page-body); }
+  .diag { margin: 0 0 8px; max-width: 1080px; }
+  .diag .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .diag .node { border: 1px solid var(--page-rule); border-radius: 10px; padding: 9px 13px; font-size: 14.5px; font-weight: 600; line-height: 1.3; }
+  .diag .node.k { border-color: var(--gold); background: rgba(201,165,95,.12); }
+  .diag .arw { color: var(--gold); font-weight: 700; font-size: 15px; }
+  .diag-h { margin: 30px 0 12px; }
+  @media (max-width: 640px) {
+    .diag .row { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .diag .arw { font-size: 0; line-height: 1; }
+    .diag .arw::after { content: "\2193"; font-size: 15px; }
+  }
 </style>
 </head>
 <body>
@@ -74,6 +85,12 @@
 <p class="flow-h">من الكاشير إلى الشاشة</p>
 <ol class="flow"><li><span class="n">1</span>نسخة من نقاط البيع</li><li><span class="n">2</span>مراجعة الإجماليات</li><li><span class="n">3</span>مقارنة كل يوم</li><li><span class="n">4</span>الحفظ في PostgreSQL</li><li><span class="n">5</span>تجهيز الصفحات</li><li><span class="n">6</span>شاشات أودو</li></ol>
 <div class="study"><h2>لماذا قاعدة بيانات منفصلة؟</h2><p>لا تلمس التقارير النظام الذي يعمل عليه الكاشير. فهي تُبنى من نسخة مستعادة من قاعدة SQL Server، تُنقل إلى PostgreSQL فرعاً فرعاً ويوماً يوماً.</p><h2>كيف نثق في الرقم؟</h2><ul><li><b>قبل الحفظ:</b> لا بد أن تساوي الورديات إجماليات الكاشير، والسطور فاتورتها، والمدفوعات الصافي</li><li><b>أثناء الحفظ:</b> يُستبدل اليوم كاملاً، ولا يُحفظ إلا إذا ساوى المكتوبُ المقروءَ</li><li><b>في التشغيل التالي:</b> تُقرأ الأيام التي تغيّرت فقط</li></ul><h2>ماذا لو لم تتطابق فاتورة؟</h2><p>إيقاف كل شيء بسبب فاتورة واحدة يترك المالك بأرقام قديمة، وتجاهلها يعرض إجمالياً خاطئاً. لذلك يُحجز يوم ذلك الفرع وحده، وتذكره الشاشة بالاسم. أما إذا كثرت الفواتير المخالفة، فيتوقف التشغيل كله حتى يراجعه شخص.</p><h2>كيف صار سريعاً؟</h2><p>كانت خصومات الشهر تستغرق 12 ثانية لأن كل عملية بيع تُربط بتاريخ سعرها كله. وحين صار البحث عن سعر ذلك اليوم عبر فهرس، انخفضت إلى 1.9 ثانية. وتُجهَّز الصفحات الأكثر استخداماً بعد كل تحديث.</p><h2>كيف تُقارَن أسعار المنافسين؟</h2><ul><li>التطابق التام يُربط تلقائياً، والباقي يقرره شخص</li><li>يُقارَن السعران شاملين الضريبة، لأن الكاشير يحفظ أسعاره بدونها</li><li>لا يُقرأ موقع إلا إذا سمحت شروطه أو صاحبه</li></ul><h2>ما الذي أخرج به؟</h2><p>على لوحة الأرقام أن تقول ما لا تعرفه. فذكر اليوم الناقص بالاسم يُبقي بقية الأرقام موثوقة.</p></div>
+<h2 class="diag-h">كيف يتركّب مع بعضه</h2>
+<figure class="diag">
+  <div class="row"><span class="node">نقاط البيع على SQL Server</span><span class="arw">←</span><span class="node">نسخة مستعادة</span><span class="arw">←</span><span class="node k">مراجعة الورديات والسطور والمدفوعات</span><span class="arw">←</span><span class="node">PostgreSQL</span></div>
+  <div class="row"><span class="node">استبدال يوم الفرع كاملاً</span><span class="arw">←</span><span class="node">شاشات OWL في أودو</span><span class="arw">←</span><span class="node">المالك يقرأ</span></div>
+  <div class="row"><span class="node">مواقع المنافسين</span><span class="arw">←</span><span class="node">التطابق التام يُربط، والباقي بيد</span><span class="arw">←</span><span class="node">مقارنة شاملة الضريبة</span></div>
+</figure>
 <div class="end">
   <a class="cta" href="../../demos/supermarket-erp/">جرّب العرض التفاعلي</a>
   <p><b>التقنيات:</b> <bdi dir="ltr">Python, SQL Server, PostgreSQL, Odoo 19, OWL</bdi>، مشروع فريق</p>
