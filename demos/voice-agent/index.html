@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Voice AI agent for customer calls (demo) | Marwan Khater</title>
-<meta name="description" content="A voice agent that answers customer calls and talks with callers in Egyptian Arabic. Demo with sample data.">
+<title>Voice AI agent that takes orders (demo) | Marwan Khater</title>
+<meta name="description" content="A voice agent that answers a restaurant's calls, takes the order in Egyptian Arabic, and sends it to the back-end page the staff work from. Demo with sample data.">
 <link rel="canonical" href="https://marwankhater.github.io/demos/voice-agent/">
 <link rel="alternate" hreflang="en" href="https://marwankhater.github.io/demos/voice-agent/">
 <link rel="alternate" hreflang="ar" href="https://marwankhater.github.io/ar/demos/voice-agent/">
 <link rel="alternate" hreflang="x-default" href="https://marwankhater.github.io/demos/voice-agent/">
 <meta name="theme-color" content="#10161F">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Voice AI agent for customer calls (demo)">
-<meta property="og:description" content="A voice agent that answers customer calls and talks with callers in Egyptian Arabic. Demo with sample data.">
+<meta property="og:title" content="Voice AI agent that takes orders (demo)">
+<meta property="og:description" content="A voice agent that answers a restaurant's calls, takes the order in Egyptian Arabic, and sends it to the back-end page the staff work from. Demo with sample data.">
 <meta property="og:image" content="https://marwankhater.github.io/assets/og/voice.jpg">
 <meta property="og:url" content="https://marwankhater.github.io/demos/voice-agent/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310161F'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='16' font-weight='700' fill='%23C9A55F' text-anchor='middle'%3EMK%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../../assets/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://marwankhater.github.io/demos/voice-agent/#page","url":"https://marwankhater.github.io/demos/voice-agent/","name":"Voice AI agent for customer calls (demo) | Marwan Khater","inLanguage":"en","about":{"@id":"https://marwankhater.github.io/demos/voice-agent/#work"},"breadcrumb":{"@id":"https://marwankhater.github.io/demos/voice-agent/#crumbs"}},{"@type":"CreativeWork","@id":"https://marwankhater.github.io/demos/voice-agent/#work","name":"Voice AI agent for customer calls (demo)","description":"This agent answers customer calls and handles general questions by voice in Egyptian Arabic, such as opening hours and where a branch is.","abstract":"This agent answers customer calls and handles general questions by voice in Egyptian Arabic, such as opening hours and where a branch is. Speech is turned into text as the caller talks, the model works out what the caller needs and asks for anything missing, and the answer is read back in Egyptian Arabic. The real agent reached production at a client, so its calls stay private; this page replays one sample call as a transcript, with sample data.","author":{"@id":"https://marwankhater.github.io/#me"},"inLanguage":"en","isAccessibleForFree":true,"workTranslation":{"@id":"https://marwankhater.github.io/ar/demos/voice-agent/#work"}},{"@type":"BreadcrumbList","@id":"https://marwankhater.github.io/demos/voice-agent/#crumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Marwan Khater","item":"https://marwankhater.github.io/"},{"@type":"ListItem","position":2,"name":"Voice AI agent for customer calls","item":"https://marwankhater.github.io/demos/voice-agent/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://marwankhater.github.io/demos/voice-agent/#page","url":"https://marwankhater.github.io/demos/voice-agent/","name":"Voice AI agent that takes orders (demo) | Marwan Khater","inLanguage":"en","about":{"@id":"https://marwankhater.github.io/demos/voice-agent/#work"},"breadcrumb":{"@id":"https://marwankhater.github.io/demos/voice-agent/#crumbs"}},{"@type":"CreativeWork","@id":"https://marwankhater.github.io/demos/voice-agent/#work","name":"Voice AI agent that takes orders (demo)","description":"This agent is the customer service line for a restaurant: it answers the call, takes the order by voice in Egyptian Arabic, and sends it to a back-end page the staff work from.","abstract":"This agent is the customer service line for a restaurant: it answers the call, takes the order by voice in Egyptian Arabic, and sends it to a back-end page the staff work from. Speech is turned into text as the caller talks, the model works out the order and asks for anything missing, the order is read back so the caller can confirm it, and the confirmed order goes to the page the staff prepare it from. The real agent is taking orders at a restaurant, so its calls stay private; this page replays one sample call as a transcript, with sample data.","author":{"@id":"https://marwankhater.github.io/#me"},"inLanguage":"en","isAccessibleForFree":true,"workTranslation":{"@id":"https://marwankhater.github.io/ar/demos/voice-agent/#work"}},{"@type":"BreadcrumbList","@id":"https://marwankhater.github.io/demos/voice-agent/#crumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Marwan Khater","item":"https://marwankhater.github.io/"},{"@type":"ListItem","position":2,"name":"Voice AI agent that takes orders","item":"https://marwankhater.github.io/demos/voice-agent/"}]}]}</script>
 <style>#tr:empty { display: none; }</style>
 </head>
 <body>
@@ -29,9 +29,9 @@
 <main class="wrap">
 <div class="demo-head">
   <a class="back" href="../../#demos">← All demos</a>
-  <h1>Voice AI agent for customer calls</h1>
-  <p>The agent picks up customer calls, understands what the caller asks and answers by voice in Egyptian Arabic. Press “Play sample call” to follow one call as a transcript.</p>
-  <p class="scripted"><span><b>Transcript of a sample call, with sample data.</b> There is no audio on this page: it replays the conversation. The real agent reached production at a client, so its calls and data stay private.</span></p>
+  <h1>Voice AI agent that takes orders</h1>
+  <p>The agent is the customer service line for a restaurant: it answers the call, takes the order by voice in Egyptian Arabic, and sends it to a back-end page the staff work from to prepare it. Press “Play sample call” to follow one call as a transcript.</p>
+  <p class="scripted"><span><b>Transcript of a sample call, with sample data.</b> There is no audio on this page: it replays the conversation. The real agent is taking orders at a restaurant, so its calls and data stay private.</span></p>
 </div>
 <div class="stage">
   <div class="phone"><div class="screen" style="background:#0F2A3A;height:auto">
@@ -48,7 +48,7 @@
     <div class="panel">
       <h2>Call log</h2>
       <div class="tbl" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table><thead><tr><th>Time</th><th class="hide-s">Caller</th><th>Topic</th><th>Result</th></tr></thead>
-      <tbody id="calls"><tr><td>10:14 AM</td><td class="hide-s">+20 1•• ••• 4821</td><td>Payment options</td><td><span class="pill ok">Answered</span></td></tr></tbody></table></div>
+      <tbody id="calls"><tr><td>10:14 AM</td><td class="hide-s">+20 1•• ••• 4821</td><td>Order</td><td><span class="pill ok">Order placed</span></td></tr></tbody></table></div>
     </div>
   </div>
 </div>
@@ -60,15 +60,16 @@
       <h3>One call, step by step</h3>
       <ol>
         <li>The call is answered by the voice agent. Speech is turned into text as the caller talks.</li>
-        <li>The model decides what the caller needs and asks for anything that is missing.</li>
-        <li>The answer is read back in Egyptian Arabic.</li>
+        <li>The model works out the order and asks for anything that is missing, such as the address.</li>
+        <li>The order is read back in Egyptian Arabic so the caller can confirm it.</li>
+        <li>The confirmed order goes to a back-end page the restaurant works from to prepare it.</li>
         <li>In this sample, the call is logged with its topic and result when it ends.</li>
       </ol>
     </div>
     <div>
       <h3>What this page shows</h3>
       <ul>
-        <li>The transcript of one sample call, with an English line under each turn.</li>
+        <li>The transcript of one sample order call, with an English line under each turn.</li>
         <li>The call log row written when the call ends.</li>
         <li>Replaying the call updates the same log row instead of adding another.</li>
       </ul>
@@ -77,7 +78,7 @@
 </section>
 <section class="how" aria-labelledby="sum-h">
   <h2 id="sum-h">What problem does this solve?</h2>
-  <p class="ans">This agent answers customer calls and handles general questions by voice in Egyptian Arabic, such as opening hours and where a branch is. Speech is turned into text as the caller talks, the model works out what the caller needs and asks for anything missing, and the answer is read back in Egyptian Arabic. The real agent reached production at a client, so its calls stay private; this page replays one sample call as a transcript, with sample data.</p>
+  <p class="ans">This agent is the customer service line for a restaurant. It answers the call, takes the order by voice in Egyptian Arabic, asks for anything missing such as the address, reads the order back so the caller can confirm it, and sends the confirmed order to a back-end page the staff work from to prepare it. The real agent is taking orders at a restaurant, so its calls stay private; this page replays one sample call as a transcript, with sample data.</p>
   <p class="ans"><b>Stack:</b> Speech-to-text, a language model, speech synthesis in Egyptian Arabic.</p>
   <p class="ans">Short version: <a href="../../case-studies/voice-agent/">the case study</a>.</p>
 </section>
