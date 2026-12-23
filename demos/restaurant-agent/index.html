@@ -23,14 +23,14 @@
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="../../">Marwan Khater</a>
-  <nav class="nav" aria-label="Sections"><a href="../../#demos">Demos</a><a href="../../#work">Work</a><a href="../../#contact">Contact</a><a href="../../ar/demos/restaurant-agent/" lang="ar" hreflang="ar">العربية</a><a href="../../assets/Marwan_Khater_CV.pdf" target="_blank" rel="noopener">CV</a></nav>
+  <nav class="nav" aria-label="Sections"><a href="../../#demos">Demos</a><a href="../../#work">Work</a><a href="../../#experience">Experience</a><a href="../../#contact">Contact</a><a href="../../ar/demos/restaurant-agent/" lang="ar" hreflang="ar">العربية</a><a href="../../assets/Marwan_Khater_AI_Solutions_Engineer_CV.pdf" target="_blank" rel="noopener">CV</a></nav>
 </div></header>
 <main class="wrap">
 <div class="demo-head">
   <a class="back" href="../../#demos">← All demos</a>
   <h1>AI ordering agent for a restaurant</h1>
-  <p>Customers order on WhatsApp in plain Arabic. The agent confirms the items, total and address, then sends the order straight to the kitchen screen. Try placing an order.</p>
-  <p class="scripted"><span><b>Scripted demo with sample data.</b> It runs in your browser with simple rules, not the production model, so it understands orders from this menu and a few questions. The real agent reached production at a client, so its data stays private.</span></p>
+  <p>Customers order on WhatsApp in plain Arabic. The agent confirms the items, total and address, then sends the order straight to the kitchen screen. This is the chat channel; the phone version is <a href="../voice-agent/">the voice agent</a>.</p>
+  <p class="scripted"><span><b>Scripted demo with sample data:</b> simple rules in your browser, not the production model, so it handles orders from this menu and a few questions. The real agent is live at a client, so its data stays private.</span></p>
 </div>
 <div class="stage">
   <div class="phone" id="phone"><div class="screen">
@@ -76,16 +76,14 @@
     <div>
       <h3>What this page shows</h3>
       <ul>
-        <li>Quantities and items are read from what you type, including “شيل” to remove and “الغي” to cancel.</li>
         <li>The kitchen ticket always matches the confirmed basket, and the status moves New, Cooking, Out for delivery, Delivered.</li>
-        <li>Every reply carries an English line under the Arabic.</li>
       </ul>
     </div>
   </div>
 </section>
 <section class="how" aria-labelledby="sum-h">
   <h2 id="sum-h">What problem does this solve?</h2>
-  <p class="ans">This agent takes a restaurant’s customer orders on WhatsApp in plain Arabic and sends them to the kitchen, so no one has to read, total and retype each message. The model reads each message with the conversation so far. Prices and totals come from the menu data, never from the model, and nothing reaches the kitchen until the customer confirms the summary. The real agent reached production at a restaurant; this page rebuilds it with a sample menu and simple rules.</p>
+  <p class="ans">The agent takes a restaurant’s WhatsApp orders in plain Arabic and sends them to the kitchen, so no one has to read, total and retype each message. Prices and totals come from the menu data, never from the model, and nothing reaches the kitchen until the customer confirms the summary. The real agent reached production at a restaurant; this page rebuilds it with a sample menu and simple rules.</p>
   <p class="ans"><b>Stack:</b> A language model, WhatsApp through a webhook, the restaurant’s own ordering system.</p>
   <p class="ans">Short version: <a href="../../case-studies/restaurant-agent/">the case study</a>.</p>
 </section>

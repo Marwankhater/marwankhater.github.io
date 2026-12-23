@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دراسة حالة: إجابات من مستندات الشركة، وبس من اللي المتسائل مسموح له يقراه | مروان خاطر</title>
+<meta name="description" content="محرك RAG مفتوح المصدر: الصلاحيات داخل استعلام البحث نفسه، وكل إجابة لها مصادرها ويتم التحقق منها، وبوابة تقييم من 62 حالة في الـ CI.">
+<link rel="canonical" href="https://marwankhater.github.io/ar/case-studies/rag-engine/">
+<link rel="alternate" hreflang="ar" href="https://marwankhater.github.io/ar/case-studies/rag-engine/">
+<link rel="alternate" hreflang="en" href="https://marwankhater.github.io/case-studies/rag-engine/">
+<link rel="alternate" hreflang="x-default" href="https://marwankhater.github.io/case-studies/rag-engine/">
+<meta name="theme-color" content="#10161F">
+<meta property="og:type" content="article">
+<meta property="og:title" content="دراسة حالة: إجابات من مستندات الشركة، وبس من اللي المتسائل مسموح له يقراه">
+<meta property="og:description" content="محرك RAG مفتوح المصدر: الصلاحيات داخل استعلام البحث نفسه، وكل إجابة لها مصادرها ويتم التحقق منها، وبوابة تقييم من 62 حالة في الـ CI.">
+<meta property="og:image" content="https://marwankhater.github.io/assets/og/home.jpg">
+<meta property="og:url" content="https://marwankhater.github.io/ar/case-studies/rag-engine/">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310161F'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='16' font-weight='700' fill='%23C9A55F' text-anchor='middle'%3EMK%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://marwankhater.github.io/ar/case-studies/rag-engine/#page","url":"https://marwankhater.github.io/ar/case-studies/rag-engine/","name":"دراسة حالة: إجابات من مستندات الشركة، وبس من اللي المتسائل مسموح له يقراه | مروان خاطر","inLanguage":"ar","mainEntity":{"@id":"https://marwankhater.github.io/ar/case-studies/rag-engine/#work"},"breadcrumb":{"@id":"https://marwankhater.github.io/ar/case-studies/rag-engine/#crumbs"}},{"@type":"Article","@id":"https://marwankhater.github.io/ar/case-studies/rag-engine/#work","headline":"إجابات من مستندات الشركة، وبس من اللي المتسائل مسموح له يقراه","description":"محرك RAG مفتوح المصدر: الصلاحيات داخل استعلام البحث نفسه، وكل إجابة لها مصادرها ويتم التحقق منها، وبوابة تقييم من 62 حالة في الـ CI.","author":{"@id":"https://marwankhater.github.io/#me"},"inLanguage":"ar","datePublished":"2026-12-23","isAccessibleForFree":true,"translationOfWork":{"@id":"https://marwankhater.github.io/case-studies/rag-engine/#work"}},{"@type":"BreadcrumbList","@id":"https://marwankhater.github.io/ar/case-studies/rag-engine/#crumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"مروان خاطر","item":"https://marwankhater.github.io/ar/"},{"@type":"ListItem","position":2,"name":"محرك RAG: دراسة حالة","item":"https://marwankhater.github.io/ar/case-studies/rag-engine/"}]}]}</script>
+<style>
+  .kick { margin: 0 0 8px; color: var(--gold); font-weight: 650; font-size: 14px; letter-spacing: .02em; }
+  .demo-head h1 { max-width: 26ch; }
+  .demo-head .lede { font-size: 18px; color: var(--page-ink); max-width: 62ch; }
+  .facts { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 1080px; }
+  .facts li { border: 1px solid var(--page-rule); border-radius: 14px; padding: 16px; }
+  .facts b { display: block; font-size: 24px; line-height: 1.25; color: var(--gold); font-variant-numeric: tabular-nums; }
+  .facts span { font-size: 14.5px; }
+  .flow-h { margin: 36px 0 12px; font-size: 15px; color: var(--page-muted); font-weight: 600; }
+  .flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; max-width: 1080px; }
+  .flow li { position: relative; border: 1px solid var(--page-rule); border-radius: 12px; padding: 12px; color: var(--page-ink); font-weight: 600; font-size: 14.5px; line-height: 1.35; }
+  .flow li + li::before { content: ""; position: absolute; inset-inline-start: -10px; top: 50%; width: 10px; height: 1px; background: var(--gold); }
+  .flow .n { display: block; color: var(--gold); font-size: 12.5px; margin-bottom: 4px; }
+  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 28px 0 0; max-width: 1080px; }
+  .cols.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .col { border: 1px solid var(--page-rule); border-radius: 14px; padding: 18px; }
+  .col h2 { margin: 0 0 10px; font-size: 17px; color: var(--page-ink); }
+  .col h3 { margin: 0 0 8px; font-size: 16px; color: var(--page-ink); }
+  .col p { margin: 0; font-size: 15px; line-height: 1.55; }
+  .col ul { margin: 0; padding-inline-start: 18px; display: grid; gap: 8px; font-size: 15px; }
+  .col li::marker { color: var(--gold); }
+  .sect { max-width: 1080px; margin: 44px 0 0; }
+  .sect h2 { font-size: 22px; margin: 0 0 6px; }
+  .sect .sub { margin: 0 0 16px; color: var(--page-muted); font-size: 15px; }
+  .strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; max-width: 1080px; margin: 4px 0 0; }
+  .strip div { border: 1px solid var(--page-rule); border-radius: 12px; padding: 14px 16px; }
+  .strip b { display: block; font-size: 22px; line-height: 1.2; color: var(--gold); font-variant-numeric: tabular-nums; }
+  .strip span { font-size: 14px; color: var(--page-muted); }
+  .limits { max-width: 1080px; margin: 0; padding-inline-start: 18px; display: grid; gap: 6px; font-size: 15px; }
+  .limits li::marker { color: var(--gold); }
+  .note { max-width: 1080px; margin: 16px 0 0; font-size: 14.5px; color: var(--page-muted); }
+  .end { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; margin: 36px 0 56px; max-width: 1080px; }
+  .cta { display: inline-flex; align-items: center; min-height: 48px; padding: 10px 22px; border-radius: 10px; background: var(--gold); color: var(--bg); font-weight: 650; text-decoration: none; }
+  .cta:hover { filter: brightness(1.08); }
+  .end p { margin: 0; font-size: 14.5px; color: var(--page-muted); }
+  .end p b { color: var(--page-ink); font-weight: 600; }
+  @media (max-width: 900px) { .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); } .flow li:nth-child(4)::before { display: none; } .cols, .cols.two { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 560px) { .facts { grid-template-columns: minmax(0, 1fr); gap: 8px; } .facts li { padding: 12px; } .facts b { font-size: 20px; } .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } .flow li:nth-child(odd)::before { display: none; } .flow li:nth-child(4)::before { display: block; } .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } .strip b { font-size: 19px; } }
+  .col p, .col ul, .note, .limits, .facts span, .strip span { line-height: 1.75; }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../../">مروان خاطر</a>
+  <nav class="nav" aria-label="الأقسام"><a href="../../#demos">العروض</a><a href="../../#work">الأعمال</a><a href="../../#experience">الخبرة</a><a href="../../#contact">تواصل</a><a href="../../../case-studies/rag-engine/" lang="en" hreflang="en">English</a><a href="../../../assets/Marwan_Khater_AI_Solutions_Engineer_CV.pdf" target="_blank" rel="noopener">CV</a></nav>
+</div></header>
+<main class="wrap">
+<div class="demo-head">
+  <a class="back" href="../../#code">→ كل الأعمال</a>
+  <p class="kick">دراسة حالة · استرجاع · وكلاء LLM</p>
+  <h1>إجابات من مستندات الشركة، وبس من اللي المتسائل مسموح له يقراه</h1>
+  <p class="lede">محرك مفتوح المصدر بيجاوب من المستندات ومن قاعدة بيانات SQL في نفس المحادثة، والصلاحيات جوه استعلام البحث نفسه، وكل إجابة بتتحقق من مصادرها.</p>
+</div>
+<ul class="facts">
+  <li><b>0</b><span>تسريب صلاحيات: ولا مستند مش مسموح للمتسائل يقراه ظهر في أول 30 نتيجة، في الـ 62 حالة كلها</span></li>
+  <li><b>0.964</b><span>faithfulness من Ragas على عينة الـ 24 حالة اللي بوابة الجودة بتقيّمها</span></li>
+  <li><b>1.000</b><span>hit@5 مع الـ reranker، و0.737 لـ hit@1 على 38 حالة استرجاع ليها إجابة</span></li>
+</ul>
+<section class="sect">
+  <h2>ثلاثة قرارات</h2>
+  <ul class="limits">
+    <li><b>الصلاحيات جوه البحث، مش بعده.</b> الاستعلامين بيفلتروا بالإدارة ومستوى التصريح في WHERE، لأن الفلترة بعد الترتيب بترجع نتائج أقل وبتخلي الترتيب نفسه يتشكّل بمستندات مش مسموح للمتسائل يقراها.</li>
+    <li><b>التحقق مرحلتين، والمسودة المرفوضة بتتسحب.</b> كل رقم لازم يكون في المصادر، وبعدها كل جملة بتتحقق؛ والمسودة اللي تفشل بتتسحب أثناء البث، فالجملة اللي اتسحبت عمرها ما تكون هي اللي مع العميل.</li>
+    <li><b>الـ reranker كان هو الوقت.</b> 8.34 ثانية لـ 30 مرشح مقابل 3.35 ثانية لـ 12 على نواة واحدة، والبحث نفسه من 30 لـ 55 مللي ثانية، فالقائمة اتقلّت لـ 12.</li>
+  </ul>
+</section>
+<section class="sect">
+  <h2>اللي مش بيعمله</h2>
+  <ul class="limits">
+    <li>عينة المستندات تسع مستندات، فالأرقام أحسن مما تكون على مستندات شركة حقيقية؛ وملفات PDF الممسوحة بترجع برسالة واضحة، مفيش OCR.</li>
+    <li>الـ reranker المدرّب مش مكسب واضح على 38 حالة، فالموديل الأساسي هو الافتراضي.</li>
+  </ul>
+</section>
+<div class="end">
+  <a class="cta" href="../../writing/evaluation-gate/">إزاي بختبره</a>
+  <a class="cta" href="https://github.com/Marwankhater/enterprise-rag-engine">اقرا الكود</a>
+  <p><b>التقنيات:</b> Python وFastAPI وpgvector وLangGraph وRedis وCelery وRagas. بدأ من مشروع بترخيص MIT واتبنى من جديد.</p>
+</div>
+</main>
+<footer class="site"><div class="wrap">
+  <span>مروان خاطر، القاهرة، مصر</span>
+  <span class="links"><a href="mailto:marwanashraf410@gmail.com">البريد</a><a href="https://wa.me/201202853088">واتساب</a><a href="https://www.linkedin.com/in/marwan-khater-811660219/">LinkedIn</a><a href="https://github.com/Marwankhater">GitHub</a></span>
+</div></footer>
+</body>
+</html>

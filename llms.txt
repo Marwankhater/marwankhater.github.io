@@ -31,14 +31,16 @@ Each demo runs with sample data. All but MK CRM, my own product, are rebuilt fro
 ## Case studies
 
 - [One HR, attendance and payroll system for a supermarket chain](https://marwankhater.github.io/case-studies/supermarket-erp/): live for nine branches and a head office on Odoo 19 ([in Arabic](https://marwankhater.github.io/ar/case-studies/supermarket-erp/)).
-- [Payroll approval cut from 15 minutes to 44 seconds](https://marwankhater.github.io/case-studies/payroll-approval-speed/): how the cause was found in an Odoo 19 loop, the fix, and how the same net pay was proven ([in Arabic](https://marwankhater.github.io/ar/case-studies/payroll-approval-speed/)).
+- [Payroll approval cut from 15 minutes to 44 seconds](https://marwankhater.github.io/case-studies/payroll-approval-speed/): how the cause was found in an Odoo 19 loop, the fix, how the same net pay was proven, and why no model touches the payroll of 186 staff ([in Arabic](https://marwankhater.github.io/ar/case-studies/payroll-approval-speed/)).
 - [Sales analytics that match the point of sale](https://marwankhater.github.io/case-studies/sales-analytics/): 1M+ invoice lines for nine branches, each day checked against the till before it is saved ([in Arabic](https://marwankhater.github.io/ar/case-studies/sales-analytics/)).
 - [A CRM for teams that sell on WhatsApp](https://marwankhater.github.io/case-studies/mk-crm/): how MK CRM records customer details from the chat and what a person must approve ([in Arabic](https://marwankhater.github.io/ar/case-studies/mk-crm/)).
-- [Why I kept AI out of a payroll system](https://marwankhater.github.io/case-studies/payroll-without-ai/): the payroll of 186 staff runs on fixed rules, every deduction has a written reason, and a person approves the month ([in Arabic](https://marwankhater.github.io/ar/case-studies/payroll-without-ai/)).
 - [A WhatsApp agent that answers management from the ERP](https://marwankhater.github.io/case-studies/management-agent/): managers ask on WhatsApp and get figures read live from Odoo 16; reached production ([in Arabic](https://marwankhater.github.io/ar/case-studies/management-agent/)).
 - [A WhatsApp ordering agent for a restaurant](https://marwankhater.github.io/case-studies/restaurant-agent/): confirmed WhatsApp orders reach the kitchen screen with no retyping; reached production ([in Arabic](https://marwankhater.github.io/ar/case-studies/restaurant-agent/)).
 - [A WhatsApp booking agent connected to the ERP](https://marwankhater.github.io/case-studies/booking-agent/): customers pick a free slot on WhatsApp and the booking is created in the ERP; reached production ([in Arabic](https://marwankhater.github.io/ar/case-studies/booking-agent/)).
-- [A voice agent for customer calls in Egyptian Arabic](https://marwankhater.github.io/case-studies/voice-agent/): general questions on customer calls answered by voice; reached production ([in Arabic](https://marwankhater.github.io/ar/case-studies/voice-agent/)).
+- [A voice agent that takes orders by phone in Egyptian Arabic](https://marwankhater.github.io/case-studies/voice-agent/): the caller orders, the agent confirms, and the order lands on a back-end page the restaurant works from; live at a restaurant ([in Arabic](https://marwankhater.github.io/ar/case-studies/voice-agent/)).
+- [A chat bot that writes in Odoo only after a yes](https://marwankhater.github.io/case-studies/odoo-bot/): an Odoo 16 module that turns a Discuss message into a record, shows the matched record and the real total, and saves only after the user confirms ([in Arabic](https://marwankhater.github.io/ar/case-studies/odoo-bot/)).
+- [Deepfake detection, one verdict per video](https://marwankhater.github.io/case-studies/deepfake-detection/): 16 frames a clip, MTCNN face crops scored by a fine-tuned EfficientNet-B0, split by source video, 0.967 AUC on held-out DFDC videos ([in Arabic](https://marwankhater.github.io/ar/case-studies/deepfake-detection/)).
+- [An enterprise RAG engine](https://marwankhater.github.io/case-studies/rag-engine/): answers from company documents and a sales database, with permissions inside the retrieval query, citations checked before the answer is kept, and a 62-case evaluation gate in CI ([in Arabic](https://marwankhater.github.io/ar/case-studies/rag-engine/)).
 
 ## Open source
 
@@ -46,11 +48,13 @@ Each demo runs with sample data. All but MK CRM, my own product, are rebuilt fro
 - [OdooBot AI for Odoo 16](https://github.com/Marwankhater/AI_bot_for_odoo16): turns chat requests into Odoo quotations, saved only after the user confirms.
 - [Deepfake detection](https://github.com/Marwankhater/DEEP-FAKE-DETECTION): MTCNN face detection and a fine-tuned CNN, per-video AUC 0.967 on held-out DFDC videos.
 
+- [What my evaluation gate actually checks](https://marwankhater.github.io/writing/evaluation-gate/): the four thresholds, the hard fail on an access leak, what the gate caught in practice, and what it does not cover ([in Arabic](https://marwankhater.github.io/ar/writing/evaluation-gate/)).
+
 ## Profile
 
 - [Portfolio, English](https://marwankhater.github.io/)
 - [Portfolio, Arabic](https://marwankhater.github.io/ar/)
-- [CV (PDF)](https://marwankhater.github.io/assets/Marwan_Khater_CV.pdf)
+- [CV (PDF)](https://marwankhater.github.io/assets/Marwan_Khater_AI_Solutions_Engineer_CV.pdf)
 - [LinkedIn](https://www.linkedin.com/in/marwan-khater-811660219/)
 - [GitHub](https://github.com/Marwankhater)
 
