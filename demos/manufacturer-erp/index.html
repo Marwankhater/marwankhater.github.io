@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Odoo 19 ERP for a manufacturer (demo) | Marwan Khater</title>
+<meta name="description" content="Receive a batch from an outside factory, hold it until quality passes it, then sell it. Interactive demo of a manufacturer’s Odoo 19 ERP, with sample data.">
+<link rel="canonical" href="https://marwankhater.github.io/demos/manufacturer-erp/">
+<link rel="alternate" hreflang="en" href="https://marwankhater.github.io/demos/manufacturer-erp/">
+<link rel="alternate" hreflang="ar" href="https://marwankhater.github.io/ar/demos/manufacturer-erp/">
+<link rel="alternate" hreflang="x-default" href="https://marwankhater.github.io/demos/manufacturer-erp/">
+<meta name="theme-color" content="#10161F">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Odoo 19 ERP for a manufacturer (demo)">
+<meta property="og:description" content="Receive a batch from an outside factory, hold it until quality passes it, then sell it. Interactive demo of a manufacturer’s Odoo 19 ERP, with sample data.">
+<meta property="og:image" content="https://marwankhater.github.io/assets/og/mfg.jpg">
+<meta property="og:url" content="https://marwankhater.github.io/demos/manufacturer-erp/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310161F'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='16' font-weight='700' fill='%23C9A55F' text-anchor='middle'%3EMK%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://marwankhater.github.io/demos/manufacturer-erp/#page","url":"https://marwankhater.github.io/demos/manufacturer-erp/","name":"Odoo 19 ERP for a manufacturer (demo) | Marwan Khater","inLanguage":"en","about":{"@id":"https://marwankhater.github.io/demos/manufacturer-erp/#work"},"breadcrumb":{"@id":"https://marwankhater.github.io/demos/manufacturer-erp/#crumbs"}},{"@type":"CreativeWork","@id":"https://marwankhater.github.io/demos/manufacturer-erp/#work","name":"Odoo 19 ERP for a manufacturer (demo)","description":"Receive a batch from an outside factory, hold it until quality passes it, then sell it. Interactive demo of a manufacturer’s Odoo 19 ERP, with sample data.","abstract":"When goods come from several outside factories, an unchecked batch can be sold by mistake. Here every batch is held on arrival, and its units join the stock for sale only after quality releases them. The same system runs warehouses, field sales, HR, payroll and full accounting on Odoo Community: bank reconciliation, assets, budgets and Egyptian tax forms.","author":{"@id":"https://marwankhater.github.io/#me"},"inLanguage":"en","isAccessibleForFree":true,"workTranslation":{"@id":"https://marwankhater.github.io/ar/demos/manufacturer-erp/#work"}},{"@type":"BreadcrumbList","@id":"https://marwankhater.github.io/demos/manufacturer-erp/#crumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Marwan Khater","item":"https://marwankhater.github.io/"},{"@type":"ListItem","position":2,"name":"Odoo 19 ERP for a manufacturer and distributor","item":"https://marwankhater.github.io/demos/manufacturer-erp/"}]}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../../">Marwan Khater</a>
+  <nav class="nav" aria-label="Sections"><a href="../../#demos">Demos</a><a href="../../#work">Work</a><a href="../../#contact">Contact</a><a href="../../ar/demos/manufacturer-erp/" lang="ar" hreflang="ar">العربية</a><a href="../../assets/Marwan_Khater_CV.pdf" target="_blank" rel="noopener">CV</a></nav>
+</div></header>
+<main class="wrap">
+<div class="demo-head">
+  <a class="back" href="../../#demos">← All demos</a>
+  <h1>Odoo 19 ERP for a manufacturer and distributor</h1>
+  <p>Outside factories make the goods, and no batch can be sold before it passes quality. Follow one from the factory to a sales rep’s order.</p>
+  <p class="scripted"><span><b>Interactive demo with sample data.</b> It shows one path through the system in a simplified form. The real one reached production at a client, so its data stays private.</span></p>
+</div>
+<div class="factory">
+  <div class="odoo"><div class="o-nav" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M1 1h4v4H1zM6 1h4v4H6zM11 1h4v4h-4zM1 6h4v4H1zM6 6h4v4H6zM11 6h4v4h-4zM1 11h4v4H1zM6 11h4v4H6zM11 11h4v4h-4z"/></svg><b>Manufacturing</b><span class="on">Outside production</span><span>Quality</span><span>Reports</span><em>M</em></div><div class="o-cp"><div class="o-title"><h2>Batches from outside factories</h2></div></div><div class="tbl" tabindex="0" role="region" aria-label="Batches from outside factories"><table><thead><tr><th>Batch</th><th class="odoo-hide">Factory</th><th>Product</th><th class=num>Units</th><th>State</th></tr></thead><tbody id="lots"></tbody></table></div>
+    <p class="note" id="said" role="status">Press Receive on the first batch.</p></div>
+  <div class="odoo"><div class="o-nav" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M1 1h4v4H1zM6 1h4v4H6zM11 1h4v4h-4zM1 6h4v4H1zM6 6h4v4H6zM11 6h4v4h-4zM1 11h4v4H1zM6 11h4v4H6zM11 11h4v4h-4z"/></svg><b>Inventory</b><span class="on">Stock</span><span>Transfers</span><em>M</em></div><div class="o-cp"><div class="o-title"><h2>Stock</h2></div></div><div class="tbl" tabindex="0" role="region" aria-label="Stock"><table><thead><tr><th>Product</th><th class=num>On hold</th><th class=num>Can be sold</th></tr></thead><tbody id="stock"></tbody></table></div>
+    <p class="note">Units on hold are in the warehouse, but outside what anyone can sell.</p></div>
+  <div class="odoo"><div class="o-nav" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M1 1h4v4H1zM6 1h4v4H6zM11 1h4v4h-4zM1 6h4v4H1zM6 6h4v4H6zM11 6h4v4h-4zM1 11h4v4H1zM6 11h4v4H6zM11 11h4v4h-4z"/></svg><b>Manufacturing</b><span class="on">Quality</span><em>M</em></div><div class="o-cp"><div class="o-title"><h2>Quality hold</h2></div></div><div id="checks"></div>
+    <p class="note">Release opens only when every check has passed.</p></div>
+  <div class="odoo"><div class="o-nav" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M1 1h4v4H1zM6 1h4v4H6zM11 1h4v4h-4zM1 6h4v4H1zM6 6h4v4H6zM11 6h4v4h-4zM1 11h4v4H1zM6 11h4v4H6zM11 11h4v4h-4z"/></svg><b>Field sales</b><span class="on">New order</span><span>Visits</span><em>M</em></div><div class="o-cp"><div class="o-title"><h2>New order from a rep</h2></div></div>
+    <form class="sale" id="sale"><label>Product<select id="product"></select></label><label>Units<input id="qty" type="number" min="1" step="1" value="3000" inputmode="numeric"></label><button class="o-btn">Confirm order</button></form>
+    <p class="note" id="answer" role="status">Try 3,000 units before the batch is released, then after.</p><ul class="sold" id="orders"></ul></div>
+</div>
+<section class="how" aria-labelledby="sum-h">
+  <h2 id="sum-h">What problem does this solve?</h2>
+  <p class="ans">When goods come from several outside factories, an unchecked batch can be sold by mistake. Here every batch is held on arrival, and its units join the stock for sale only after quality releases them.</p>
+  <p class="ans">The same system runs warehouses, field sales, HR, payroll and full accounting on Odoo Community: bank reconciliation, assets, budgets and Egyptian tax forms.</p>
+  <p class="ans"><b>Stack:</b> Odoo 19, Python, PostgreSQL.</p>
+</section>
+</main>
+<footer class="site"><div class="wrap">
+  <span>Marwan Khater, Cairo, Egypt</span>
+  <span class="links"><a href="mailto:marwanashraf410@gmail.com">Email</a><a href="https://wa.me/201202853088">WhatsApp</a><a href="https://www.linkedin.com/in/marwan-khater-811660219/">LinkedIn</a><a href="https://github.com/Marwankhater">GitHub</a></span>
+</div></footer>
+<script src="../../demos/manufacturer-erp/demo.js"></script>
+</body>
+</html>

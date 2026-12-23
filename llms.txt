@@ -17,6 +17,7 @@ Each demo runs with sample data. All but MK CRM, my own product, are rebuilt fro
 
 - [Supermarket chain ERP on Odoo 19](https://marwankhater.github.io/demos/supermarket-erp/): the manager's tasks with a rule-based assistant, the sales board, the general manager's daily brief, fingerprint attendance and Egyptian payroll for a supermarket chain.
 - [MK CRM](https://marwankhater.github.io/demos/mk-crm/): the product's own screens in the browser: reply to a customer, accept the detail found in the chat, move a deal and ask about the figures.
+- [Odoo 19 ERP for a manufacturer](https://marwankhater.github.io/demos/manufacturer-erp/): a batch from an outside factory is held until quality passes it, and only then can a sales rep sell it.
 - [WhatsApp AI agent for management](https://marwankhater.github.io/demos/management-agent/): managers ask about a branch on WhatsApp and get the figure from the ERP, plus a morning summary and alerts.
 - [AI ordering agent for a restaurant](https://marwankhater.github.io/demos/restaurant-agent/): customers order on WhatsApp in plain Arabic and the confirmed order reaches the kitchen screen.
 - [WhatsApp booking agent](https://marwankhater.github.io/demos/booking-agent/): customers pick a free slot on WhatsApp and the booking is created in the ERP after they confirm.
@@ -25,7 +26,7 @@ Each demo runs with sample data. All but MK CRM, my own product, are rebuilt fro
 ## Other systems
 
 - [MK CRM](https://marwankhater.github.io/#mk-crm): a CRM for teams that sell on WhatsApp. It records customer details from the chat with the message each came from, and nothing is sent without a person.
-- [Odoo 19 ERP for a manufacturer and distributor](https://marwankhater.github.io/#work): outsourced production, batch quarantine, field sales, HR, payroll and full accounting on Odoo Community.
+- [Odoo 19 ERP for a manufacturer and distributor](https://marwankhater.github.io/demos/manufacturer-erp/): outsourced production, batch quarantine, field sales, HR, payroll and full accounting on Odoo Community.
 
 ## Case studies
 
