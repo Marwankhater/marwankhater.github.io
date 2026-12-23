@@ -202,3 +202,22 @@ footer.site .links a { display: inline-flex; align-items: center; min-height: 44
 .app-open { margin: 20px 0 8px; }
 .app-open a { color: var(--page-ink); font-weight: 600; text-underline-offset: 3px; display: inline-block; padding: 12px 0; }
 .app-frame { display: block; width: 100%; height: min(800px, 86vh); border: 1px solid var(--page-rule); border-radius: 14px; margin: 0 0 32px; }
+
+/* Manufacturer demo */
+.factory { margin: 24px 0 32px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.factory .odoo { margin: 0; }
+.lot { margin: 0; padding: 12px 16px 16px; border: 0; border-bottom: 1px solid var(--rule); display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.lot legend { float: inline-start; width: 100%; padding: 0; font-weight: 600; }
+.lot label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+.lot input { width: 20px; height: 20px; accent-color: var(--o); }
+.lot .acts { width: 100%; display: flex; gap: 8px; }
+.o-btn.plain { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px var(--rule); }
+.o-btn.plain:hover { background: var(--soft); }
+.sale { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; padding: 16px; }
+.sale label { display: grid; gap: 4px; font-size: 13px; flex: 1 1 140px; }
+.sale select, .sale input { font: 400 16px var(--sans); min-height: 44px; width: 100%; padding: 8px 12px; color: var(--ink); background: #fff; border: 1px solid #8A929C; border-radius: 4px; }
+[dir="rtl"] .sale select { font-family: var(--ar); }
+.odoo .note.warn { color: var(--warn); background: var(--warn-t); }
+.sold { list-style: none; margin: 0; padding: 0; }
+.sold li { padding: 8px 16px; border-top: 1px solid var(--rule); color: var(--muted); } .sold b { display: block; color: var(--ink); }
+@media (max-width: 860px) { .factory { grid-template-columns: minmax(0, 1fr); } }

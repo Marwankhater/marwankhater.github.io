@@ -146,9 +146,11 @@
   .repos li:last-child { border-bottom: 1px solid var(--rule); }
   .repos li > div { flex: 1 1 420px; min-width: 0; }
   .repos p { margin: 2px 0 0; font-size: 16px; color: var(--body); }
-  .faq h3 { margin: 0 0 4px; font-size: 17px; }
-  .faq p { margin: 0; font-size: 16px; color: var(--body); }
-  .faq > div + div { margin-top: 20px; }
+  .about .tools { margin-top: 20px; }
+  .faq h3 { font-size: 17px; }
+  .faq details { border-top: 1px solid var(--rule); } .faq details:last-child { border-bottom: 1px solid var(--rule); }
+  .faq summary { cursor: pointer; padding: 14px 0; min-height: 44px; } .faq summary h3 { display: inline; }
+  .faq details p { margin: 0 0 16px; font-size: 16px; color: var(--body); }
   .repos a.go { font-weight: 600; font-size: 16px; white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px; }
 
   /* contact */
@@ -241,7 +243,8 @@
       <p class="lede">Rebuilt from systems that reached production, plus my own product, MK CRM. All run on sample data. Each one explains how the real system works, and the chats carry an English line under every message.</p>
       <div class="cards">
         <a class="card wide" href="demos/supermarket-erp/"><div class="shot"><img src="assets/img/erp.webp" width="880" height="500" loading="lazy" decoding="async" alt="The system's tasks screen: today's attendance, the cards waiting for the manager, and Zaki, the assistant that explains each number"></div><div class="txt"><h3>Supermarket chain ERP</h3><p>Tasks with a built-in assistant, the sales board, fingerprint attendance and Egyptian payroll.</p><i>Open demo</i></div></a>
-        <a class="card wide" href="demos/mk-crm/"><div class="shot"><img src="assets/img/crm-card.webp" width="880" height="500" loading="lazy" decoding="async" alt="A WhatsApp chat in MK CRM, with the customer’s budget found in it waiting for a yes"></div><div class="txt"><h3>MK CRM</h3><p>Reply to a customer, accept the detail found in the chat, and move the deal.</p><i>Open demo</i></div></a>
+        <a class="card" href="demos/mk-crm/"><div class="shot"><img src="assets/img/crm-card.webp" width="880" height="500" loading="lazy" decoding="async" alt="A WhatsApp chat in MK CRM, with the customer’s budget found in it waiting for a yes"></div><div class="txt"><h3>MK CRM</h3><p>Reply to a customer, accept the detail found in the chat, and move the deal.</p><i>Open demo</i></div></a>
+        <a class="card" href="demos/manufacturer-erp/"><div class="shot"><img src="assets/img/mfg.webp" width="880" height="500" loading="lazy" decoding="async" alt="Batches from outside factories, held until quality releases them"></div><div class="txt"><h3>Manufacturer ERP</h3><p>Hold a batch until quality passes it, then sell it.</p><i>Open demo</i></div></a>
         <a class="card" href="demos/management-agent/"><div class="shot"><img src="assets/img/mgmt.webp" width="880" height="500" loading="lazy" decoding="async" alt="WhatsApp chat with the management agent next to live ERP figures by branch"></div><div class="txt"><h3>WhatsApp agent for management</h3><p>Ask about a branch and get the figure from the ERP.</p><i>Open demo</i></div></a>
         <a class="card" href="demos/restaurant-agent/"><div class="shot"><img src="assets/img/restaurant.webp" width="880" height="500" loading="lazy" decoding="async" alt="A customer orders in Arabic on WhatsApp and the order appears on the kitchen screen"></div><div class="txt"><h3>Restaurant ordering agent</h3><p>Order in Arabic and watch it reach the kitchen screen.</p><i>Open demo</i></div></a>
         <a class="card" href="demos/booking-agent/"><div class="shot"><img src="assets/img/booking.webp" width="880" height="500" loading="lazy" decoding="async" alt="A booking made on WhatsApp appears in the ERP schedule"></div><div class="txt"><h3>Booking agent</h3><p>Pick a free slot and the booking appears in the ERP.</p><i>Open demo</i></div></a>
@@ -278,34 +281,23 @@
       <article class="case">
         <div class="top"><h3>Odoo 19 ERP for a manufacturer and distributor</h3><span class="meta">Manufacturing, AR-Corporates</span></div>
         <p>Production at outside factories, a quality hold on every batch until it passes, warehouses, field sales, HR and payroll. Full accounting on Odoo Community: bank reconciliation, assets, budgets and Egyptian tax forms. Live GPS for delivery vehicles and sales reps ran in its first phase.</p>
-        <p class="stack">Odoo 19, Python, PostgreSQL</p>
+        <p class="stack"><a href="demos/manufacturer-erp/">Open demo</a></p><p class="stack">Odoo 19, Python, PostgreSQL</p>
       </article>
       <article class="case" id="mk-crm">
         <div class="top"><h3>MK CRM</h3><span class="meta">Product</span></div>
-        <p>A CRM for teams that sell on WhatsApp. Reps keep their own number while it records the customer’s details from the chat, each with the message it came from. Every day it shows who is waiting for a reply, what was promised and which deals have stalled. Nothing is sent without a person, and each company sees only its own data.</p>
-        <a class="pic" href="case-studies/mk-crm/"><img src="assets/img/crm-chat-en.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The conversation. The budget the customer wrote sits next to the chat with the sentence it came from. The rep accepts it or rejects it."></a><p class="stack"><a href="demos/mk-crm/">Live demo</a> · <a href="case-studies/mk-crm/">Case study</a></p><p class="stack">Python, PostgreSQL row level security, WhatsApp, web app for Android and iPhone</p>
+        <p>A CRM for teams that sell on WhatsApp. It records the customer’s details from the chat, each with the message it came from, and shows every day who is waiting for a reply. Nothing is sent without a person.</p>
+        <p class="stack"><a href="demos/mk-crm/">Live demo</a> · <a href="case-studies/mk-crm/">Case study</a></p><p class="stack">Python, PostgreSQL row level security, WhatsApp, web app for Android and iPhone</p>
       </article>
       <article class="case">
-        <div class="top"><h3>WhatsApp agent for management</h3><span class="meta">EISAC Automation</span></div>
-        <p>Managers get their figures on WhatsApp without opening the ERP, plus a morning summary and an alert when a number looks off. Also an AI assistant inside Odoo 16 that turns Arabic and English requests into checked ERP actions.</p>
-        <p class="stack"><a href="demos/management-agent/">Open demo</a> · <a href="case-studies/management-agent/">Case study</a></p>
-        <p class="stack">LLMs, WhatsApp, Odoo 16</p>
-      </article>
-      <article class="case">
-        <div class="top"><h3>Ordering, booking and voice agents</h3><span class="meta">Client projects</span></div>
-        <p>WhatsApp agents that take orders and bookings and write them into the client’s system, and a voice agent that talks with customers. All of them reached production, including one that takes a restaurant’s customer orders.</p>
-        <p class="stack"><a href="demos/restaurant-agent/">Open demo</a> · <a href="case-studies/restaurant-agent/">Ordering case study</a> · <a href="case-studies/booking-agent/">Booking case study</a> · <a href="case-studies/voice-agent/">Voice case study</a></p>
-        <p class="stack">LLMs, voice AI, WhatsApp, ERP integration</p>
-      </article>
-      <article class="case">
-        <div class="top"><h3>ERP systems for smaller businesses</h3><span class="meta">Client projects</span></div>
-        <p>A cinema, a library and retail shops, each running its daily work on a system built for it: sales, stock, bookings and accounting, from the first requirements meeting to go-live.</p>
-        <p class="stack">Odoo, Python, PostgreSQL</p>
+        <div class="top"><h3>WhatsApp and voice agents</h3><span class="meta">EISAC Automation and client projects</span></div>
+        <p>One gives managers their figures from the ERP, with a morning summary and alerts. Others take orders and bookings and write them into the client’s system, and one talks with customers on calls. All of them reached production.</p>
+        <p class="stack"><a href="case-studies/management-agent/">Management case study</a> · <a href="case-studies/restaurant-agent/">Ordering</a> · <a href="case-studies/booking-agent/">Booking</a> · <a href="case-studies/voice-agent/">Voice</a></p>
+        <p class="stack">LLMs, voice AI, WhatsApp, Odoo 16</p>
       </article>
       <article class="case" id="web-apps">
-        <div class="top"><h3>Egyptian tax accounting, websites and apps</h3><span class="meta">Various</span></div>
-        <p>Odoo accounting on the Egyptian localization with VAT (Form 10) and withholding tax (Form 41). Arabic and English company websites in Next.js. Android and iPhone apps, including a services marketplace and a ride booking app.</p>
-        <p class="stack">Odoo 20 Accounting, Next.js, React, TypeScript</p>
+        <div class="top"><h3>Smaller ERPs, websites and apps</h3><span class="meta">Client projects</span></div>
+        <p>ERPs for a cinema, a library and retail shops. Odoo accounting with Egyptian VAT (Form 10) and withholding tax (Form 41). Company websites in Next.js, and Android and iPhone apps, including a services marketplace and a ride booking app.</p>
+        <p class="stack">Odoo, Python, PostgreSQL, Next.js, React, TypeScript</p>
       </article>
     </div>
   </div></section>
@@ -328,9 +320,9 @@
     <h2 id="h-code">Open source</h2>
     <div class="body">
       <ul class="repos">
-        <li><div><h3>Enterprise RAG engine</h3><p>Answers questions from company documents and a sales database together, using only what the person asking is allowed to see. Vector and keyword search in PostgreSQL, a cross-encoder reranker, and a LangGraph agent that checks its evidence and verifies its claims before answering. With the reranker, the right passage is in the top five for every answerable test question. End to end, Ragas faithfulness is 0.96 with no access leaks, and an evaluation gate runs in <a href="https://github.com/Marwankhater/enterprise-rag-engine/actions" rel="noopener">CI</a>. FastAPI, pgvector, Redis, Celery, LangGraph.</p></div><a class="go" href="https://github.com/Marwankhater/enterprise-rag-engine" rel="noopener">View code</a></li>
+        <li><div><h3>Enterprise RAG engine</h3><p>Answers questions from company documents and a sales database together, using only what the person asking is allowed to see. Ragas faithfulness is 0.96 with no access leaks, and an evaluation gate runs in <a href="https://github.com/Marwankhater/enterprise-rag-engine/actions" rel="noopener">CI</a>. FastAPI, pgvector, LangGraph.</p></div><a class="go" href="https://github.com/Marwankhater/enterprise-rag-engine" rel="noopener">View code</a></li>
         <li><div><h3>OdooBot AI for Odoo 16</h3><p>Type “create a quotation for Ahmed, 5 units” in Odoo chat. It finds the real customer and product, shows the total with tax, and saves only after you confirm. Automated tests run in <a href="https://github.com/Marwankhater/AI_bot_for_odoo16/actions" rel="noopener">CI</a>. Odoo 16.</p></div><a class="go" href="https://github.com/Marwankhater/AI_bot_for_odoo16" rel="noopener">View code</a></li>
-        <li><div><h3>Restaurant reservation assistant</h3><p>Books a table and checks availability, in Arabic and English. Rasa 3, Python, SQLite.</p></div><a class="go" href="https://github.com/Marwankhater/restaurant_Chatbot_assistant" rel="noopener">View code</a></li>
+        <li><div><h3>Restaurant reservation assistant</h3><p>Books, looks up and cancels tables in Arabic, Egyptian dialect included, and in English. Rasa 3, Python, SQLite.</p></div><a class="go" href="https://github.com/Marwankhater/restaurant_Chatbot_assistant" rel="noopener">View code</a></li>
         <li><div><h3>Deepfake detection</h3><p>MTCNN face detection and a fine-tuned CNN (EfficientNet-B0). Per-video AUC 0.967 on held-out DFDC videos, with tests and <a href="https://github.com/Marwankhater/DEEP-FAKE-DETECTION/actions" rel="noopener">CI</a>. Graduation project, graded Excellent.</p></div><a class="go" href="https://github.com/Marwankhater/DEEP-FAKE-DETECTION" rel="noopener">View code</a></li>
       </ul>
     </div>
@@ -349,13 +341,13 @@
   <section class="sec" id="faq" aria-labelledby="h-faq"><div class="wrap">
     <h2 id="h-faq">Questions people ask</h2>
     <div class="body faq">
-        <div><h3>What does an AI Solutions Engineer do?</h3><p>An AI Solutions Engineer turns what a business needs into a working system, from the first meeting to go-live. I gather the requirements with the client’s team, write a spec they can check, then build and deliver Odoo ERPs and AI agents that work with them.</p></div>
-        <div><h3>Can you build a WhatsApp AI agent connected to Odoo?</h3><p>Yes, I build WhatsApp AI agents that read from and write to Odoo, and they reached production. One answers managers with figures from the ERP and sends a morning summary and alerts; others take orders and bookings and write them into the client’s system, saving a change only after the customer confirms. Try them in the <a href="#demos">demos</a>.</p></div>
-        <div><h3>Do you build voice AI agents that speak Egyptian Arabic?</h3><p>Yes, I built a voice agent that answers customer calls and talks with callers in Egyptian Arabic, and it reached production at a client. You can follow a sample call on the <a href="demos/voice-agent/">voice agent demo</a>.</p></div>
-        <div><h3>Which Odoo versions do you work with?</h3><p>I work with Odoo 16 to 20. That covers custom modules built by inheritance only, OWL screens, implementation, data migration and porting modules to Odoo 20, accounting with Egyptian VAT (Form 10) and withholding tax (Form 41), and HR, attendance and payroll.</p></div>
-        <div><h3>How do you keep AI agents safe and monitored in production?</h3><p>Every agent saves a change only after the person confirms, and figures and prices come from the client’s system, never from the model. Each agent connects with its own key, and every action is logged.</p></div>
-        <div><h3>Are you available for remote work?</h3><p>Yes, I am open to remote work and to relocating anywhere. I have worked remotely for companies in the US and Kuwait.</p></div>
-        <div><h3>How can I contact you?</h3><p>Email <a href="mailto:marwanashraf410@gmail.com">marwanashraf410@gmail.com</a> or message me on WhatsApp at +20 120 285 3088. I am based in Cairo, Egypt, and my <a href="assets/Marwan_Khater_CV.pdf" target="_blank" rel="noopener">CV</a> is a PDF on this page.</p></div>
+        <details><summary><h3>What does an AI Solutions Engineer do?</h3></summary><p>An AI Solutions Engineer turns what a business needs into a working system, from the first meeting to go-live. I gather the requirements with the client’s team, write a spec they can check, then build and deliver Odoo ERPs and AI agents that work with them.</p></details>
+        <details><summary><h3>Can you build a WhatsApp AI agent connected to Odoo?</h3></summary><p>Yes, I build WhatsApp AI agents that read from and write to Odoo, and they reached production. One answers managers with figures from the ERP and sends a morning summary and alerts; others take orders and bookings and write them into the client’s system, saving a change only after the customer confirms. Try them in the <a href="#demos">demos</a>.</p></details>
+        <details><summary><h3>Do you build voice AI agents that speak Egyptian Arabic?</h3></summary><p>Yes, I built a voice agent that answers customer calls and talks with callers in Egyptian Arabic, and it reached production at a client. You can follow a sample call on the <a href="demos/voice-agent/">voice agent demo</a>.</p></details>
+        <details><summary><h3>Which Odoo versions do you work with?</h3></summary><p>I work with Odoo 16 to 20. That covers custom modules built by inheritance only, OWL screens, implementation, data migration and porting modules to Odoo 20, accounting with Egyptian VAT (Form 10) and withholding tax (Form 41), and HR, attendance and payroll.</p></details>
+        <details><summary><h3>How do you keep AI agents safe and monitored in production?</h3></summary><p>Every agent saves a change only after the person confirms, and figures and prices come from the client’s system, never from the model. Each agent connects with its own key, and every action is logged.</p></details>
+        <details><summary><h3>Are you available for remote work?</h3></summary><p>Yes, I am open to remote work and to relocating anywhere. I have worked remotely for companies in the US and Kuwait.</p></details>
+        <details><summary><h3>How can I contact you?</h3></summary><p>Email <a href="mailto:marwanashraf410@gmail.com">marwanashraf410@gmail.com</a> or message me on WhatsApp at +20 120 285 3088. I am based in Cairo, Egypt, and my <a href="assets/Marwan_Khater_CV.pdf" target="_blank" rel="noopener">CV</a> is a PDF on this page.</p></details>
     </div>
   </div></section>
 </main>
