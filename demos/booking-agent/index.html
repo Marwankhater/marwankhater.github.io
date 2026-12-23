@@ -29,8 +29,8 @@
 <div class="demo-head">
   <a class="back" href="../../#demos">← All demos</a>
   <h1>WhatsApp booking agent, connected to the ERP</h1>
-  <p>The agent answers customers, offers the free slots and confirms the booking in the same chat. The booking is created in the ERP with no typing. Try booking a slot.</p>
-  <p class="scripted"><span><b>Scripted demo with sample data.</b> It runs in your browser with simple rules, not the production model, so it understands days, times, changes and cancellations for this schedule. The real agent reached production at a client, so its data stays private.</span></p>
+  <p>The agent answers customers, offers the free slots and confirms the booking in the same chat. The booking is created in the ERP with no typing.</p>
+  <p class="scripted"><span><b>Scripted demo with sample data:</b> simple rules in your browser, not the production model, so it handles days, times, changes and cancellations for this schedule. The real agent is live at a client, so its data stays private.</span></p>
 </div>
 <div class="stage">
   <div class="phone" id="phone"><div class="screen">
@@ -75,16 +75,15 @@
     <div>
       <h3>What this page shows</h3>
       <ul>
-        <li>Thursday, Friday and Saturday, each with its own free slots. A taken time is refused with the free ones listed. The demo’s today is Wednesday, so “بكرة” (tomorrow) means Thursday and “بعد بكرة” means Friday.</li>
+        <li>Thursday, Friday and Saturday, each with its own free slots. The demo’s today is Wednesday, so “بكرة” means Thursday and “بعد بكرة” means Friday.</li>
         <li>Change or cancel a booking: the same ERP row updates, and a cancelled slot becomes free again.</li>
-        <li>The chat and the ERP table always show the same day and time.</li>
       </ul>
     </div>
   </div>
 </section>
 <section class="how" aria-labelledby="sum-h">
   <h2 id="sum-h">What problem does this solve?</h2>
-  <p class="ans">This agent books customers on WhatsApp and creates the booking in the ERP, so no one has to check the schedule and type each booking by hand. It works out the day and time the customer means, reads the free slots from the ERP schedule at that moment so it never offers a taken slot, and creates the booking only after the customer confirms. Reminders go out from the same record. The real agent reached production at a client; this page rebuilds it with a sample three-day schedule.</p>
+  <p class="ans">The agent books customers on WhatsApp and creates the booking in the ERP, so no one has to check the schedule and type each booking by hand. It works out the day and time the customer means, reads the free slots at that moment so it never offers a taken slot, and creates the booking only after the customer confirms. Reminders go out from the same record. The real agent reached production at a client; this page rebuilds it with a sample three-day schedule.</p>
   <p class="ans"><b>Stack:</b> A language model, WhatsApp through a webhook, the business’s ERP.</p>
   <p class="ans">Short version: <a href="../../case-studies/booking-agent/">the case study</a>.</p>
 </section>

@@ -29,8 +29,8 @@
 <div class="demo-head">
   <a class="back" href="../../#demos">← All demos</a>
   <h1>WhatsApp AI agent for management</h1>
-  <p>Managers ask on WhatsApp about a branch’s sales, margin, attendance or stock and get the answer from the ERP. They also get a morning summary and an alert as soon as something looks off. Try it: tap a question or type your own.</p>
-  <p class="scripted"><span><b>Scripted demo with sample data.</b> It runs in your browser with simple rules, not the production model, so it understands questions about these six branches and a few topics. The real agent reached production at a client, so its data stays private.</span></p>
+  <p>Managers ask on WhatsApp about a branch’s sales, margin, attendance or stock and get the answer from the ERP. They also get a morning summary and an alert as soon as something looks off.</p>
+  <p class="scripted"><span><b>Scripted demo with sample data:</b> simple rules in your browser, not the production model, so it handles these six branches and a few topics. The real agent is live at a client, so its data stays private.</span></p>
 </div>
 <div class="stage">
   <div class="phone" id="phone"><div class="screen">
@@ -71,8 +71,7 @@
 <section class="how" aria-labelledby="how-h">
   <h2 id="how-h">How the production agent works</h2>
   <p>The same conversation, with a language model and the company’s ERP behind it.</p>
-  <div class="split">
-    <div>
+  <div>
       <h3>One question, step by step</h3>
       <ol>
         <li>A manager’s WhatsApp message reaches the agent through a webhook. Only registered numbers get an answer.</li>
@@ -82,19 +81,10 @@
         <li>Anything that changes data, like a purchase order, is shown first and created only after a yes, as a draft for approval.</li>
       </ol>
     </div>
-    <div>
-      <h3>What this page shows</h3>
-      <ul>
-        <li>Any branch from 1 to 6, by number, with sales, margin, attendance or returns. Sales and margin cover today, yesterday, this month and last month, and it can name the best or worst branch. Branch 7 gets “we only have 6”.</li>
-        <li>The purchase order flow: low stock, a proposed order, then a draft only after you confirm.</li>
-        <li>The table on the right highlights exactly the rows each answer is about.</li>
-      </ul>
-    </div>
-  </div>
 </section>
 <section class="how" aria-labelledby="sum-h">
   <h2 id="sum-h">What problem does this solve?</h2>
-  <p class="ans">This agent lets managers get their figures from the ERP on WhatsApp, without opening the system. It answers questions about a branch’s sales, margin, attendance, stock or returns from the ERP, sends a morning summary on a schedule, and sends an alert as soon as a figure looks off. Anything that changes data, like a purchase order, is created only after a yes, as a draft for approval. The real agent reached production at a client; this page replays it in your browser with sample data for six branches.</p>
+  <p class="ans">Managers get a branch’s sales, margin, attendance, stock or returns from the ERP on WhatsApp, without opening the system, with a morning summary and an alert when a figure looks off. Anything that changes data, like a purchase order, is created only after a yes, as a draft for approval. The real agent reached production at a client; this page replays it with sample data for six branches.</p>
   <p class="ans"><b>Stack:</b> A language model, WhatsApp through a webhook, Odoo 16.</p>
   <p class="ans">Short version: <a href="../../case-studies/management-agent/">the case study</a>.</p>
 </section>
