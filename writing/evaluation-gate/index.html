@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What my evaluation gate actually checks | Marwan Khater</title>
+<meta name="description" content="A 62-case evaluation gate runs on every push of my RAG engine. The four thresholds, why each one, what fails the build, and what the gate does not cover.">
+<link rel="canonical" href="https://marwankhater.github.io/writing/evaluation-gate/">
+<link rel="alternate" hreflang="en" href="https://marwankhater.github.io/writing/evaluation-gate/">
+<link rel="alternate" hreflang="ar" href="https://marwankhater.github.io/ar/writing/evaluation-gate/">
+<link rel="alternate" hreflang="x-default" href="https://marwankhater.github.io/writing/evaluation-gate/">
+<meta name="theme-color" content="#10161F">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What my evaluation gate actually checks">
+<meta property="og:description" content="A 62-case evaluation gate runs on every push of my RAG engine. The four thresholds, why each one, what fails the build, and what the gate does not cover.">
+<meta property="og:image" content="https://marwankhater.github.io/assets/og/home.jpg">
+<meta property="og:url" content="https://marwankhater.github.io/writing/evaluation-gate/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310161F'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='16' font-weight='700' fill='%23C9A55F' text-anchor='middle'%3EMK%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://marwankhater.github.io/writing/evaluation-gate/#page","url":"https://marwankhater.github.io/writing/evaluation-gate/","name":"What my evaluation gate actually checks | Marwan Khater","inLanguage":"en","mainEntity":{"@id":"https://marwankhater.github.io/writing/evaluation-gate/#work"},"breadcrumb":{"@id":"https://marwankhater.github.io/writing/evaluation-gate/#crumbs"}},{"@type":"Article","@id":"https://marwankhater.github.io/writing/evaluation-gate/#work","headline":"What my evaluation gate actually checks","description":"A 62-case evaluation gate runs on every push of my RAG engine. The four thresholds, why each one, what fails the build, and what the gate does not cover.","author":{"@id":"https://marwankhater.github.io/#me"},"inLanguage":"en","datePublished":"2026-12-23","isAccessibleForFree":true,"workTranslation":{"@id":"https://marwankhater.github.io/ar/writing/evaluation-gate/#work"}},{"@type":"BreadcrumbList","@id":"https://marwankhater.github.io/writing/evaluation-gate/#crumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Marwan Khater","item":"https://marwankhater.github.io/"},{"@type":"ListItem","position":2,"name":"What my evaluation gate checks","item":"https://marwankhater.github.io/writing/evaluation-gate/"}]}]}</script>
+<style>
+  .kick { margin: 0 0 8px; color: var(--gold); font-weight: 650; font-size: 14px; letter-spacing: .02em; }
+  .post { max-width: 720px; }
+  .post h1 { font-size: clamp(28px, 4.4vw, 40px); line-height: 1.15; margin: 0 0 12px; }
+  .post .lede { font-size: 18px; color: var(--page-ink); margin: 0 0 8px; line-height: 1.55; }
+  .post h2 { font-size: 21px; margin: 32px 0 8px; }
+  .post p { margin: 0 0 14px; font-size: 16.5px; line-height: 1.65; }
+  .post ul { margin: 0 0 14px; padding-inline-start: 20px; display: grid; gap: 8px; font-size: 16.5px; line-height: 1.6; }
+  .post li::marker { color: var(--gold); }
+  .post b { font-weight: 650; }
+  .post code { font-size: 15px; }
+  .post .meta { color: var(--page-muted); font-size: 14.5px; margin: 0 0 24px; }
+  .post .end { margin: 34px 0 60px; display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; }
+  .cta { display: inline-flex; align-items: center; min-height: 48px; padding: 10px 22px; border-radius: 10px; background: var(--gold); color: var(--bg); font-weight: 650; text-decoration: none; }
+  .cta:hover { filter: brightness(1.08); }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../../">Marwan Khater</a>
+  <nav class="nav" aria-label="Sections"><a href="../../#demos">Demos</a><a href="../../#work" class="hide-xs">Work</a><a href="../../#experience" class="hide-s">Experience</a><a href="../../#contact" class="hide-s">Contact</a><a href="../../ar/writing/evaluation-gate/" lang="ar" hreflang="ar">العربية</a><a href="../../assets/Marwan_Khater_AI_Solutions_Engineer_CV.pdf" target="_blank" rel="noopener">CV</a></nav>
+</div></header>
+<main class="wrap">
+<article class="post">
+  <a class="back" href="../../#code">← All work</a>
+  <p class="kick" style="margin-top:14px">Writing · Evaluation</p>
+  <h1>What my evaluation gate actually checks</h1>
+  <p class="meta">Marwan Khater · December 2026 · three minutes</p>
+  <p class="lede">Every push to my RAG engine runs 62 questions I wrote by hand, and the build fails if the answers get worse. Not a warning in the log: the job stops and nothing merges.</p>
+
+  <h2>What the gate is</h2>
+  <p>The set covers single-hop questions, multi-hop questions across two documents, exact technical tokens, questions with no answer, questions the asker is not allowed to see, SQL-only questions, SQL plus a document, Arabic, and follow-ups that need the turn before. Every reference passage and every SQL value is checked against the real data, so a wrong expectation fails as a test rather than quietly shifting a score.</p>
+  <p>Two jobs run on every push: retrieval on the 38 answerable cases, comparing dense, sparse, hybrid and hybrid with the reranker and counting access-control leaks; then the whole agent, scored with Ragas. A manual run scores all 62. The default sample is 24, because a free-tier key runs out long before 62.</p>
+
+  <h2>The four thresholds, and why each one</h2>
+  <ul>
+    <li><b>Faithfulness 0.85.</b> Is every claim supported by the passages it cites? This is the one that protects the reader. It sits below the 0.964 I actually get, because the judge model is not deterministic and I did not want the build failing on noise.</li>
+    <li><b>Context recall 0.80.</b> Did retrieval bring back the passage the answer needed? Faithfulness can look fine on a thin answer, so this is the check that the system found the evidence instead of dodging.</li>
+    <li><b>Refusal accuracy 0.85.</b> Unanswerable and restricted questions must be refused, and answerable ones must not be. A system that refuses everything would pass the first two checks and be useless.</li>
+    <li><b>Answer rate 0.60.</b> Of the questions that should be answered, how many were? I added this after a run that passed while answering almost nothing.</li>
+  </ul>
+  <p>And one hard fail with no threshold: <b>any access-control leak</b>. If a document the asker cannot read appears in the top 30 results or is cited in an answer, the run fails whatever the other numbers say. That is the mistake a client would not forgive, so it is not traded against a score.</p>
+
+  <h2>What a failure looks like</h2>
+  <p>The step exits non-zero and the job goes red. The last real failure on main was context recall at 0.798 against the 0.80 floor, with faithfulness 0.944, refusal accuracy 1.0 and zero leaks. Everything else looked healthy; retrieval had slipped just enough that answers were being built on thinner evidence, and the build stopped until it was looked at.</p>
+
+  <h2>What it caught that I did not expect</h2>
+  <p>The gate had two holes, and using it found both. A run where the provider hit its daily token limit returned NaN for faithfulness and context recall and answered only 4 of 18 answerable questions, and it passed, because NaN compares false against every threshold. It now fails when a metric could not be scored, and the answer-rate floor exists for that run.</p>
+  <p>The other was quieter: the result was piped through <code>tee</code> so it could be read in the log, the exit code was swallowed, and a failed gate could leave the step green.</p>
+
+  <h2>What the gate does not cover</h2>
+  <ul>
+    <li>Nine documents in the corpus, so the scores are a floor for the pipeline, not a promise for a real one.</li>
+    <li>24 of 62 cases by default; the full set needs a paid key or a quiet day on the free tier.</li>
+    <li>Nothing about speed or cost, which I measured separately.</li>
+    <li>Whether the answer helped a person. The scores move between runs (0.964, 0.933, 0.944, 0.964 on the last four), so a gate is a floor, not a measurement of quality. That needs real feedback, which is why ratings are stored and used to train the reranker.</li>
+  </ul>
+
+  <div class="end">
+    <a class="cta" href="../../case-studies/rag-engine/">The RAG engine case study</a>
+    <a class="cta" style="background:transparent;border:1px solid var(--page-rule);color:var(--page-ink)" href="https://github.com/Marwankhater/enterprise-rag-engine">Read the code</a>
+  </div>
+</article>
+
+</main>
+<footer class="site"><div class="wrap">
+  <span>Marwan Khater, Cairo, Egypt</span>
+  <span class="links"><a href="mailto:marwanashraf410@gmail.com">Email</a><a href="https://wa.me/201202853088">WhatsApp</a><a href="https://www.linkedin.com/in/marwan-khater-811660219/">LinkedIn</a><a href="https://github.com/Marwankhater">GitHub</a></span>
+</div></footer>
+</body>
+</html>

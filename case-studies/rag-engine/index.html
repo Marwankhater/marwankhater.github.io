@@ -77,66 +77,25 @@
   <li><b>0.964</b><span>Ragas faithfulness on the 24-case sample the quality gate scores</span></li>
   <li><b>1.000</b><span>hit@5 with the reranker, and 0.737 hit@1 on the 38 answerable retrieval cases</span></li>
 </ul>
-<p class="flow-h">From a question to an answer that can be checked</p>
-<ol class="flow">
-  <li><span class="n">1</span>Question</li>
-  <li><span class="n">2</span>Rewrite and route</li>
-  <li><span class="n">3</span>Hybrid search, RBAC in WHERE</li>
-  <li><span class="n">4</span>Rerank</li>
-  <li><span class="n">5</span>Answer with citations</li>
-  <li><span class="n">6</span>Verify, or refuse</li>
-</ol>
-<div class="cols">
-  <div class="col"><h2>The problem</h2><ul>
-    <li>Answers are split between documents and a database, and one question needs both</li>
-    <li>A confident wrong answer is worse than none</li>
-    <li>Filtering permissions after ranking is leaky, and it skews the ranking</li>
-  </ul></div>
-  <div class="col"><h2>What I built</h2><ul>
-    <li>Layout-aware ingestion with parent and child chunks: small chunks are searched, the section around them is read</li>
-    <li>Hybrid retrieval in one SQL query, both retrievers filtered on department and clearance in WHERE</li>
-    <li>A LangGraph agent that routes, grades, retries, cites and verifies, with read-only Text-to-SQL behind four layers</li>
-  </ul></div>
-  <div class="col"><h2>The result</h2><ul>
-    <li>hit@1 0.737 with the reranker, up from 0.684 dense only, and hit@5 1.000</li>
-    <li>Faithfulness 0.964, context recall 0.878, a citation on every answer</li>
-    <li>Refusal accuracy 1.000, and no restricted document in the top 30</li>
-  </ul></div>
-</div>
-
 <section class="sect">
-  <h2>Decisions that mattered</h2>
-  <div class="cols two">
-    <div class="col"><h3>Access control inside retrieval, not after it</h3><p>Post-filtering returns fewer results than asked for and lets invisible documents shape the ranking. pgvector's iterative scan keeps the search going until enough rows pass.</p></div>
-    <div class="col"><h3>Verification is two checks, and a rejected draft is retracted</h3><p>Numbers must appear in the sources, then claims are checked. A failing streamed draft is withdrawn, so the client never keeps a claim that was retracted.</p></div>
-    <div class="col"><h3>Text-to-SQL never trusts the model</h3><p>One SELECT over allow-listed tables, a read-only role, a read-only transaction and a timeout. The tests attack the parser.</p></div>
-    <div class="col"><h3>The reranker was the latency</h3><p>8.34 s for 30 candidates against 3.35 s for 12 on one core, and 30 to 55 ms for the search itself. The candidate list was cut to 12.</p></div>
-  </div>
+  <h2>Three decisions</h2>
+  <ul class="limits">
+    <li><b>Access control inside retrieval, not after it.</b> Both retrievers filter on department and clearance in WHERE, because post-filtering returns fewer results and lets invisible documents shape the ranking.</li>
+    <li><b>Verification is two checks, and a rejected draft is retracted.</b> Numbers must appear in the sources, then claims are checked; a failing streamed draft is withdrawn, so the client never keeps it.</li>
+    <li><b>The reranker was the latency.</b> 8.34 s for 30 candidates against 3.35 s for 12 on one core, while the search itself took 30 to 55 ms, so the candidate list was cut to 12.</li>
+  </ul>
 </section>
-
-<section class="sect">
-  <h2>The retrieval numbers in one line</h2>
-  <div class="strip">
-    <div><b>0.684</b><span>hit@1, dense only</span></div>
-    <div><b>0.711</b><span>hit@1, hybrid</span></div>
-    <div><b>0.737</b><span>hit@1, hybrid plus the reranker</span></div>
-    <div><b>1.000</b><span>hit@5 with the reranker</span></div>
-  </div>
-  <p class="note">Retrieval on 38 answerable cases. End to end on 24: faithfulness 0.964, context recall 0.878, refusal accuracy 1.000. The build fails below 0.85, below 0.80, or on any leak.</p>
-</section>
-
 <section class="sect">
   <h2>What it does not do</h2>
   <ul class="limits">
-    <li>Nine sample documents, so the scores are better than a real corpus would give</li>
-    <li>Scanned PDFs are rejected; there is no OCR</li>
-    <li>The fine-tuned reranker was not a clear win on 38 cases, so the base model stays</li>
+    <li>Nine sample documents, so the scores are better than a real corpus would give; scanned PDFs are rejected, with no OCR.</li>
+    <li>The fine-tuned reranker was not a clear win on 38 cases, so the base model stays the default.</li>
   </ul>
 </section>
-
 <div class="end">
+  <a class="cta" href="../../writing/evaluation-gate/">How I test it</a>
   <a class="cta" href="https://github.com/Marwankhater/enterprise-rag-engine">Read the code</a>
-  <p><b>Stack:</b> Python, FastAPI, PostgreSQL with pgvector, LangGraph, Redis, Celery, Ragas. Built on an MIT-licensed starter, then rebuilt.</p>
+  <p><b>Stack:</b> Python, FastAPI, pgvector, LangGraph, Redis, Celery, Ragas. Built on an MIT-licensed starter, then rebuilt.</p>
 </div>
 </main>
 <footer class="site"><div class="wrap">
