@@ -9,12 +9,12 @@ function animate(on) {
 }
 // [side, Arabic, English, speaker, effect]
 const lines = [
-  ['out', 'ألو، السلام عليكم. انتو فاتحين النهارده لحد إمتى؟', 'Hello. How late are you open today?', 'Caller'],
-  ['in', 'وعليكم السلام، أهلاً بحضرتك. فاتحين النهارده لحد 12 بالليل، ويوم الجمعة من 1 الضهر.', 'Hello and welcome. We are open until midnight today, and from 1 pm on Fridays.', 'Voice agent'],
-  ['out', 'طب الفرع اللي في مدينة نصر فين بالظبط؟', 'And where exactly is the Nasr City branch?', 'Caller'],
-  ['in', 'فرع مدينة نصر في شارع عباس العقاد، قدام النادي الأهلي.', 'The Nasr City branch is on Abbas El Akkad Street, opposite Al Ahly Club.', 'Voice agent'],
-  ['out', 'تمام، شكراً', 'Great, thanks.', 'Caller'],
-  ['in', 'العفو، في خدمتك في أي وقت 🙏', "You’re welcome, any time.", 'Voice agent', 'end'],
+  ['out', 'ألو، مساء الخير. عايز أطلب أوردر.', 'Hello, good evening. I would like to place an order.', 'Caller'],
+  ['in', 'مساء النور، أهلاً بحضرتك. اطلب براحتك.', 'Good evening, welcome. Go ahead.', 'Voice agent'],
+  ['out', 'عايز اتنين شاورما فراخ وواحد كولا، والتوصيل على مدينة نصر.', 'Two chicken shawarma and one cola, delivered to Nasr City.', 'Caller'],
+  ['in', 'تمام: اتنين شاورما فراخ وكولا لمدينة نصر. تأكدلي العنوان بالتفصيل لو سمحت.', 'Got it: two chicken shawarma and a cola, to Nasr City. Could you confirm the full address?', 'Voice agent'],
+  ['out', 'شارع عباس العقاد، عمارة 12، الدور التالت.', 'Abbas El Akkad Street, building 12, third floor.', 'Caller'],
+  ['in', 'تم يا فندم، الأوردر اتسجل وراح للمطعم يجهزوه على طول.', 'All set. The order is placed and has gone to the restaurant, they will prepare it now.', 'Voice agent', 'end'],
 ];
 const tr = document.getElementById('tr'), btn = document.getElementById('startCall'), st = document.getElementById('callState');
 function bubble([k, ar, en, who]) {
@@ -32,7 +32,7 @@ function effect(name) {
     // The log runs oldest first, so the row goes in by its time of day (usually at the bottom).
     let row = document.getElementById('demoCall');
     if (!row) { row = document.createElement('tr'); row.id = 'demoCall'; }
-    row.innerHTML = '<td></td><td class="hide-s">+20 1•• ••• 7730</td><td>' + (AR ? 'المواعيد والفرع' : 'Hours and branch') + '</td><td><span class="pill ok">' + (AR ? 'تم الرد' : 'Answered') + '</span></td>';
+    row.innerHTML = '<td></td><td class="hide-s">+20 1•• ••• 7730</td><td>' + (AR ? 'طلب' : 'Order') + '</td><td><span class="pill ok">' + (AR ? 'الأوردر اتسجل' : 'Order placed') + '</span></td>';
     const mins = s => { const m = /(\d+):(\d+)\s*([AP]M|ص|م)/i.exec(s); return m ? (m[1] % 12) * 60 + +m[2] + (/p|م/i.test(m[3]) ? 720 : 0) : 0; };
     const body = document.getElementById('calls');
     const later = [...body.rows].find(r => r !== row && mins(r.cells[0].textContent) > mins(now));
