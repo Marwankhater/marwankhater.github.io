@@ -38,25 +38,27 @@
   .col { border: 1px solid var(--page-rule); border-radius: 14px; padding: 18px; }
   .col h2 { margin: 0 0 10px; font-size: 17px; color: var(--page-ink); }
   .col h3 { margin: 0 0 8px; font-size: 16px; color: var(--page-ink); }
-  .col p { margin: 0; font-size: 15px; line-height: 1.7; }
-  .col ul { margin: 0; padding-inline-start: 18px; display: grid; gap: 8px; font-size: 15px; line-height: 1.7; }
+  .col p { margin: 0; font-size: 15px; line-height: 1.55; }
+  .col ul { margin: 0; padding-inline-start: 18px; display: grid; gap: 8px; font-size: 15px; }
   .col li::marker { color: var(--gold); }
   .sect { max-width: 1080px; margin: 44px 0 0; }
   .sect h2 { font-size: 22px; margin: 0 0 6px; }
   .sect .sub { margin: 0 0 16px; color: var(--page-muted); font-size: 15px; }
-  .results { width: 100%; border-collapse: collapse; font-size: 15px; max-width: 1080px; }
-  .results th, .results td { text-align: start; padding: 10px 12px; border-bottom: 1px solid var(--page-rule); }
-  .results th { color: var(--page-muted); font-weight: 600; font-size: 14px; }
-  .results td b { color: var(--gold); font-variant-numeric: tabular-nums; }
-  .results td.num { font-variant-numeric: tabular-nums; }
-  .note { max-width: 1080px; margin: 16px 0 0; font-size: 14.5px; color: var(--page-muted); line-height: 1.7; }
+  .strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; max-width: 1080px; margin: 4px 0 0; }
+  .strip div { border: 1px solid var(--page-rule); border-radius: 12px; padding: 14px 16px; }
+  .strip b { display: block; font-size: 22px; line-height: 1.2; color: var(--gold); font-variant-numeric: tabular-nums; }
+  .strip span { font-size: 14px; color: var(--page-muted); }
+  .limits { max-width: 1080px; margin: 0; padding-inline-start: 18px; display: grid; gap: 6px; font-size: 15px; }
+  .limits li::marker { color: var(--gold); }
+  .note { max-width: 1080px; margin: 16px 0 0; font-size: 14.5px; color: var(--page-muted); }
   .end { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; margin: 36px 0 56px; max-width: 1080px; }
   .cta { display: inline-flex; align-items: center; min-height: 48px; padding: 10px 22px; border-radius: 10px; background: var(--gold); color: var(--bg); font-weight: 650; text-decoration: none; }
   .cta:hover { filter: brightness(1.08); }
   .end p { margin: 0; font-size: 14.5px; color: var(--page-muted); }
   .end p b { color: var(--page-ink); font-weight: 600; }
   @media (max-width: 900px) { .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); } .flow li:nth-child(4)::before { display: none; } .cols, .cols.two { grid-template-columns: minmax(0, 1fr); } }
-  @media (max-width: 560px) { .facts { grid-template-columns: minmax(0, 1fr); gap: 8px; } .facts li { padding: 12px; } .facts b { font-size: 20px; } .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } .flow li:nth-child(odd)::before { display: none; } .flow li:nth-child(4)::before { display: block; } .results { font-size: 13.5px; } .results th, .results td { padding: 8px 6px; } }
+  @media (max-width: 560px) { .facts { grid-template-columns: minmax(0, 1fr); gap: 8px; } .facts li { padding: 12px; } .facts b { font-size: 20px; } .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } .flow li:nth-child(odd)::before { display: none; } .flow li:nth-child(4)::before { display: block; } .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } .strip b { font-size: 19px; } }
+  .col p, .col ul, .note, .limits, .facts span, .strip span { line-height: 1.75; }
 </style>
 </head>
 <body>
@@ -69,7 +71,7 @@
   <a class="back" href="../../#code">→ كل الأعمال</a>
   <p class="kick">دراسة حالة · استرجاع · وكلاء LLM</p>
   <h1>إجابات من مستندات الشركة، وبس من اللي المتسائل مسموح له يقراه</h1>
-  <p class="lede">محرك مفتوح المصدر بيجاوب من المستندات ومن قاعدة بيانات SQL في نفس المحادثة. الصلاحيات جزء من استعلام البحث نفسه، وكل إجابة لها مصادرها ويتم التحقق منها، وبوابة تقييم من 62 حالة بتشتغل مع كل push.</p>
+  <p class="lede">محرك مفتوح المصدر بيجاوب من المستندات ومن قاعدة بيانات SQL في نفس المحادثة، والصلاحيات جوه استعلام البحث نفسه، وكل إجابة بتتحقق من مصادرها.</p>
 </div>
 <ul class="facts">
   <li><b>0</b><span>تسريب صلاحيات: ولا مستند مش مسموح للمتسائل يقراه ظهر في أول 30 نتيجة، في الـ 62 حالة كلها</span></li>
@@ -87,71 +89,55 @@
 </ol>
 <div class="cols">
   <div class="col"><h2>المشكلة</h2><ul>
-    <li>إجابات الشركة متفرقة بين مستندات وقاعدة بيانات، والناس بتسأل سؤال واحد محتاج الاتنين</li>
-    <li>إجابة واثقة غلط أسوأ من مفيش إجابة، فلازم كل جملة تكون قابلة للتحقق من مصدرها</li>
-    <li>مش كل واحد مسموح له يقرا كل مستند، وفلترة الصلاحيات بعد الترتيب بتسرّب وبترجع نتائج أقل من المطلوب، وكمان الترتيب نفسه بيتشكّل بمستندات المتسائل مش شايفها</li>
+    <li>الإجابات متفرقة بين مستندات وقاعدة بيانات، والسؤال الواحد بيحتاج الاتنين</li>
+    <li>إجابة واثقة غلط أسوأ من مفيش إجابة</li>
+    <li>الفلترة بعد الترتيب بتسرّب، وكمان بتحرّف الترتيب نفسه</li>
   </ul></div>
   <div class="col"><h2>ما بنيته</h2><ul>
-    <li>إدخال مستندات واعي بالتنسيق لـ PDF وWord وMarkdown والنصوص، بتقسيم أب وابن: الأبناء حوالي 300 توكن هي اللي بتتدور، وقسم الأب حوالي 1500 توكن هو اللي النموذج بيقراه</li>
-    <li>بحث هجين في استعلام SQL واحد: pgvector HNSW مع البحث النصي في PostgreSQL، مدموجين بـ Reciprocal Rank Fusion، والاتنين مفلترين بالإدارة ومستوى التصريح في WHERE</li>
-    <li>وكيل LangGraph بيعيد صياغة الأسئلة التابعة، ويوجّه بين المستندات وSQL، ويقيّم الأدلة، ويعيد المحاولة باستعلام جديد، ويضع المصادر، ويتحقق من كلامه</li>
-    <li>Text-to-SQL للقراءة فقط ورا أربع طبقات مستقلة، وكاش دلالي مقسّم حسب الصلاحيات، وبث SSE، وسيرفر MCP بيقرا بمفتاح اللي بيسأل</li>
+    <li>إدخال واعي بتنسيق المستند، بتقسيم أب وابن: الأجزاء الصغيرة بتتدور، والقسم حواليها هو اللي بيتقرا</li>
+    <li>بحث هجين في استعلام SQL واحد، والاستعلامين مفلترين بالإدارة ومستوى التصريح في WHERE</li>
+    <li>وكيل LangGraph بيوجّه ويقيّم ويعيد المحاولة ويضع المصادر ويتحقق، مع Text-to-SQL للقراءة فقط ورا أربع طبقات</li>
   </ul></div>
   <div class="col"><h2>النتيجة</h2><ul>
-    <li>hit@1 طلع من 0.684 للبحث الكثيف لوحده لـ 0.737 بالبحث الهجين مع الـ reranker، وhit@5 وصل 1.000</li>
-    <li>faithfulness 0.964، وcontext recall 0.878، وanswer relevancy 0.911 على العينة المقيّمة، وكل إجابة ليها مصدر</li>
-    <li>دقة الرفض 1.000: كل سؤال مش ليه إجابة وكل سؤال مقيّد بالصلاحيات اترفض، ولا مستند مقيّد ظهر في أول 30 نتيجة</li>
+    <li>hit@1 بقى 0.737 مع الـ reranker بدل 0.684، وhit@5 وصل 1.000</li>
+    <li>faithfulness 0.964 وcontext recall 0.878، وكل إجابة ليها مصدر</li>
+    <li>دقة الرفض 1.000، ولا مستند مقيّد في أول 30 نتيجة</li>
   </ul></div>
 </div>
 
 <section class="sect">
   <h2>قرارات فرقت فعلاً</h2>
-  <p class="sub">الأجزاء اللي خدت تفكير، مش كتابة كود.</p>
   <div class="cols two">
-    <div class="col"><h3>الصلاحيات جوه البحث، مش بعده</h3><p>كل جزء صغير من المستند شايل الإدارة ومستوى التصريح بتاع مستنده، والاستعلامين (الكثيف والنصي) بيفلتروا عليهم في <code>WHERE</code>. الفلترة بعد الترتيب بترجع نتائج أقل من اللي اتطلب، وبتخلي الترتيب نفسه يتشكّل بمستندات المتسائل مش شايفها. وiterative scan في pgvector بتخلي مسح HNSW يكمل لحد ما يعدّي عدد كافٍ من الصفوف.</p></div>
-    <div class="col"><h3>الرفض مش بيقول إن فيه مستند موجود</h3><p>السؤال عن حاجة مش مسموح لك تقراها بيرجع نفس رد السؤال عن حاجة مش موجودة في المستندات أصلاً. غير كده، الرفض نفسه يبقى هو التسريب.</p></div>
-    <div class="col"><h3>التحقق مرحلتين، والمسودة المرفوضة بتتسحب</h3><p>أولاً كل رقم في الإجابة لازم يكون موجود في المصادر، وبعدها كل جملة بتتحقق بنموذج. الجملة اللي ملهاش مصدر بتعمل إعادة توليد واحدة والجمل بتتسمّى، والفشل التاني يبقى رفض. وبما إن الإجابة بتتبث وهي بتتكتب، المسودة اللي تفشل بتتسحب بـ reset event، والعميل بياخد الإجابة من الحدث الأخير، فالجملة اللي اتسحبت عمرها ما تكون هي اللي معاه.</p></div>
-    <div class="col"><h3>Text-to-SQL مش بيثق في النموذج</h3><p>sqlglot بيحلل الاستعلام، ومش بيعدي غير SELECT واحدة على جداول البيع المسموحة، مع LIMIT إجباري. وبيتشغل بدور يقدر يقرا الـ schema دي بس، في معاملة للقراءة فقط، وبمهلة للاستعلام. والاختبارات بتشغّل قائمة هجمات على المحلل، وبتتأكد إن الدور لوحده بيرفض الكتابة.</p></div>
-    <div class="col"><h3>الـ reranker كان هو الوقت</h3><p>بالقياس مش بالتخمين: على نواة CPU واحدة الـ cross-encoder خد 8.34 ثانية لـ 30 مرشح و3.35 ثانية لـ 12، بينما البحث الهجين نفسه خد من 30 لـ 55 مللي ثانية، وتضمين السؤال 110 مللي ثانية. تقليل القائمة المدموجة لـ 12 مرشح قبل الـ cross-encoder كان أكبر مكسب، وتخطي الـ grader لما الـ reranker يكون جاوب سؤاله شال رحلة نموذج كاملة.</p></div>
-    <div class="col"><h3>البوابة في الـ CI، وبتفشّل البيلد</h3><p>الـ 62 حالة بتشتغل مع كل push: مقاييس الاسترجاع، وبعدها الوكيل من أوله لآخره. والبيلد بيفشل لو faithfulness نزل تحت 0.85، أو context recall تحت 0.80، أو دقة الرفض تحت 0.85، أو لو أي مصدر جه من مستند مش مسموح للمتسائل يقراه.</p></div>
+    <div class="col"><h3>الصلاحيات جوه البحث، مش بعده</h3><p>الفلترة بعد الترتيب بترجع نتائج أقل وبتخلي الترتيب نفسه يتشكّل بمستندات مش مسموح للمتسائل يقراها. وiterative scan في pgvector بتخلي البحث يكمل لحد ما يعدّي عدد كافٍ من الصفوف.</p></div>
+    <div class="col"><h3>التحقق مرحلتين، والمسودة المرفوضة بتتسحب</h3><p>كل رقم لازم يكون في المصادر، وبعدها كل جملة بتتحقق. والمسودة اللي تفشل بتتسحب أثناء البث، فالجملة اللي اتسحبت عمرها ما تكون هي اللي مع العميل.</p></div>
+    <div class="col"><h3>Text-to-SQL مش بيثق في النموذج</h3><p>SELECT واحدة على الجداول المسموحة، ودور للقراءة فقط، ومعاملة للقراءة فقط، ومهلة للاستعلام. والاختبارات بتهاجم المحلل.</p></div>
+    <div class="col"><h3>الـ reranker كان هو الوقت</h3><p>8.34 ثانية لـ 30 مرشح مقابل 3.35 ثانية لـ 12 على نواة واحدة، والبحث نفسه من 30 لـ 55 مللي ثانية. فالقائمة اتقلّت لـ 12.</p></div>
   </div>
 </section>
 
 <section class="sect">
-  <h2>الأرقام بتقول إيه</h2>
-  <p class="sub">الاسترجاع على 38 حالة استرجاع ليها إجابة من الـ golden set. الـ hit معناه إن القسم اللي فيه المقطع المرجعي اتجاب.</p>
-  <table class="results">
-    <thead><tr><th>طريقة الاسترجاع</th><th>hit@1</th><th>hit@5</th><th>MRR@10</th></tr></thead>
-    <tbody>
-      <tr><td>كثيف فقط (pgvector)</td><td class="num">0.684</td><td class="num">0.974</td><td class="num">0.811</td></tr>
-      <tr><td>نصي فقط (full text)</td><td class="num">0.632</td><td class="num">0.974</td><td class="num">0.789</td></tr>
-      <tr><td>هجين (RRF)</td><td class="num">0.711</td><td class="num">0.974</td><td class="num">0.835</td></tr>
-      <tr><td>هجين مع cross-encoder reranker</td><td class="num"><b>0.737</b></td><td class="num"><b>1.000</b></td><td class="num"><b>0.850</b></td></tr>
-    </tbody>
-  </table>
-  <p class="note">من أوله لآخره، على عينة الـ 24 حالة اللي بوابة الجودة بتقيّمها: faithfulness 0.964، وcontext recall 0.878، وanswer relevancy 0.911، ودقة الرفض 1.000، ونسبة المصادر 1.000، وأسئلة البيانات اللي طلعت الرقم الصح 4 من 5، وصفر تسريب صلاحيات. الوقت قبل شغل السرعة كان p50 10.7 ثانية وp95 29.1 ثانية على حدود النماذج المجانية.</p>
+  <h2>أرقام الاسترجاع في سطر واحد</h2>
+  <div class="strip">
+    <div><b>0.684</b><span>hit@1، كثيف فقط</span></div>
+    <div><b>0.711</b><span>hit@1، هجين</span></div>
+    <div><b>0.737</b><span>hit@1، هجين مع الـ reranker</span></div>
+    <div><b>1.000</b><span>hit@5 مع الـ reranker</span></div>
+  </div>
+  <p class="note">الاسترجاع على 38 حالة ليها إجابة. ومن أوله لآخره على 24: faithfulness 0.964، وcontext recall 0.878، ودقة الرفض 1.000. والبيلد بيفشل تحت 0.85، أو تحت 0.80، أو لو حصل أي تسريب.</p>
 </section>
 
 <section class="sect">
   <h2>اللي مش بيعمله</h2>
-  <div class="cols">
-    <div class="col"><ul>
-      <li>ملفات PDF الممسوحة بترجع برسالة واضحة، مفيش خطوة OCR</li>
-      <li>عينة المستندات تسع مستندات، فمقاييس الاسترجاع أعلى مما تكون على مستندات شركة كبيرة</li>
-    </ul></div>
-    <div class="col"><ul>
-      <li>الـ reranker المدرّب مش مكسب واضح عن الموديل الأساسي على 38 حالة، فالأساسي هو الافتراضي</li>
-      <li>بدأ من مشروع مفتوح بترخيص MIT لـ FastAPI وpgvector، واتبنى من جديد للنظام الموصوف هنا</li>
-    </ul></div>
-    <div class="col"><ul>
-      <li>الأرقام بتتحرك بين التشغيلات لأن النماذج بترد بشكل مختلف؛ faithfulness كانت 0.964 و0.933 و0.944 و0.964 في آخر أربع تشغيلات صحيحة</li>
-    </ul></div>
-  </div>
+  <ul class="limits">
+    <li>عينة المستندات تسع مستندات، فالأرقام أحسن مما تكون على مستندات شركة حقيقية</li>
+    <li>ملفات PDF الممسوحة بترجع برسالة واضحة، مفيش OCR</li>
+    <li>الـ reranker المدرّب مش مكسب واضح على 38 حالة، فالأساسي هو الافتراضي</li>
+  </ul>
 </section>
 
 <div class="end">
   <a class="cta" href="https://github.com/Marwankhater/enterprise-rag-engine">اقرا الكود</a>
-  <p><b>التقنيات:</b> Python وFastAPI وPostgreSQL بـ pgvector وLangGraph وRedis وCelery وRagas وOpenTelemetry. التضمين والـ reranker بيشتغلوا محلياً، ونموذج المحادثة أي endpoint متوافق مع OpenAI.</p>
+  <p><b>التقنيات:</b> Python وFastAPI وPostgreSQL بـ pgvector وLangGraph وRedis وCelery وRagas. بدأ من مشروع بترخيص MIT واتبنى من جديد.</p>
 </div>
 </main>
 <footer class="site"><div class="wrap">
