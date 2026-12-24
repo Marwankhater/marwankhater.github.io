@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Case study: a voice agent that takes orders by phone | Marwan Khater</title>
-<meta name="description" content="A voice agent acts as a restaurant's customer service line: it answers calls, takes the order in Egyptian Arabic and sends it to the back-end page the staff work from. The problem, what was built and the result.">
+<title>A voice agent that takes orders by phone | Marwan Khater</title>
+<meta name="description" content="A voice agent that answers a restaurant's calls, takes the order in Egyptian Arabic and sends it to the kitchen, then delivery, with permissions per role.">
 <link rel="canonical" href="https://marwankhater.github.io/case-studies/voice-agent/">
 <link rel="alternate" hreflang="en" href="https://marwankhater.github.io/case-studies/voice-agent/">
 <link rel="alternate" hreflang="ar" href="https://marwankhater.github.io/ar/case-studies/voice-agent/">
 <link rel="alternate" hreflang="x-default" href="https://marwankhater.github.io/case-studies/voice-agent/">
 <meta name="theme-color" content="#10161F">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Case study: a voice agent that takes orders by phone">
-<meta property="og:description" content="A voice agent acts as a restaurant's customer service line: it answers calls, takes the order in Egyptian Arabic and sends it to the back-end page the staff work from. The problem, what was built and the result.">
+<meta property="og:title" content="A voice agent that takes orders by phone">
+<meta property="og:description" content="A voice agent that answers a restaurant's calls, takes the order in Egyptian Arabic and sends it to the kitchen, then delivery, with permissions per role.">
 <meta property="og:image" content="https://marwankhater.github.io/assets/og/voice.jpg">
 <meta property="og:url" content="https://marwankhater.github.io/case-studies/voice-agent/">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310161F'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='16' font-weight='700' fill='%23C9A55F' text-anchor='middle'%3EMK%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../../assets/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://marwankhater.github.io/case-studies/voice-agent/#page","url":"https://marwankhater.github.io/case-studies/voice-agent/","name":"Case study: a voice agent that takes orders by phone | Marwan Khater","inLanguage":"en","mainEntity":{"@id":"https://marwankhater.github.io/case-studies/voice-agent/#work"},"breadcrumb":{"@id":"https://marwankhater.github.io/case-studies/voice-agent/#crumbs"}},{"@type":"Article","@id":"https://marwankhater.github.io/case-studies/voice-agent/#work","headline":"Case study: a voice agent that takes orders by phone","description":"A voice agent acts as a restaurant's customer service line: it answers calls, takes the order in Egyptian Arabic and sends it to the back-end page the staff work from. The problem, what was built and the result.","author":{"@id":"https://marwankhater.github.io/#me"},"inLanguage":"en","datePublished":"2026-12-14","isAccessibleForFree":true,"workTranslation":{"@id":"https://marwankhater.github.io/ar/case-studies/voice-agent/#work"}},{"@type":"BreadcrumbList","@id":"https://marwankhater.github.io/case-studies/voice-agent/#crumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Marwan Khater","item":"https://marwankhater.github.io/"},{"@type":"ListItem","position":2,"name":"Voice agent that takes orders: case study","item":"https://marwankhater.github.io/case-studies/voice-agent/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://marwankhater.github.io/case-studies/voice-agent/#page","url":"https://marwankhater.github.io/case-studies/voice-agent/","name":"A voice agent that takes orders by phone | Marwan Khater","inLanguage":"en","mainEntity":{"@id":"https://marwankhater.github.io/case-studies/voice-agent/#work"},"breadcrumb":{"@id":"https://marwankhater.github.io/case-studies/voice-agent/#crumbs"}},{"@type":"Article","@id":"https://marwankhater.github.io/case-studies/voice-agent/#work","headline":"A voice agent that takes orders by phone","description":"A voice agent that answers a restaurant's calls, takes the order in Egyptian Arabic and sends it to the kitchen, then delivery, with permissions per role.","author":{"@id":"https://marwankhater.github.io/#me"},"inLanguage":"en","datePublished":"2026-12-14","isAccessibleForFree":true,"workTranslation":{"@id":"https://marwankhater.github.io/ar/case-studies/voice-agent/#work"}},{"@type":"BreadcrumbList","@id":"https://marwankhater.github.io/case-studies/voice-agent/#crumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Marwan Khater","item":"https://marwankhater.github.io/"},{"@type":"ListItem","position":2,"name":"Voice agent that takes orders: case study","item":"https://marwankhater.github.io/case-studies/voice-agent/"}]}]}</script>
 <style>
   .kick { margin: 0 0 8px; color: var(--gold); font-weight: 650; font-size: 14px; letter-spacing: .02em; }
   .demo-head h1 { max-width: 22ch; }
@@ -57,12 +57,12 @@
   <a class="back" href="../../#work">← All work</a>
   <p class="kick">Case study · Restaurant orders · Voice</p>
   <h1>Orders taken by phone, in Egyptian Arabic</h1>
-  <p class="lede">Live at a restaurant. The agent answers the call, takes the order in Egyptian Arabic and sends it to the back-end page the staff work from to prepare it.</p>
+  <p class="lede">Live at a restaurant. The agent answers the call, takes the order in Egyptian Arabic and sends it to the kitchen; from there it goes to delivery. The whole cycle runs in one system, and each role sees its own part.</p>
 </div>
 <ul class="facts"><li><b>Live</b><span>at a restaurant</span></li><li><b>Egyptian Arabic</b><span>the order is taken in the caller's own dialect</span></li><li><b>Asks first</b><span>when something is missing, it asks the caller</span></li></ul>
-<p class="flow-h">From ring to the restaurant's page</p>
-<ol class="flow"><li><span class="n">1</span>Call</li><li><span class="n">2</span>Speech to text</li><li><span class="n">3</span>Work out the order</li><li><span class="n">4</span>Ask what is missing</li><li><span class="n">5</span>Confirm the order</li><li><span class="n">6</span>Send it to the page</li></ol>
-<div class="cols"><div class="col"><h2>The problem</h2><ul><li>Someone at the restaurant has to answer the phone and write each order down</li><li>Callers speak Egyptian Arabic, so the order has to be taken in it too</li><li>An order with a missing item or address cannot be prepared</li></ul></div><div class="col"><h2>What I built</h2><ul><li>A voice agent that answers the call and turns speech into text as the caller talks</li><li>A language model that works out the order and asks for anything missing</li><li>The order read back for the caller to confirm, then sent to the restaurant's back-end page</li></ul></div></div>
+<p class="flow-h">From ring to delivery</p>
+<ol class="flow"><li><span class="n">1</span>Call</li><li><span class="n">2</span>Speech to text</li><li><span class="n">3</span>Work out the order</li><li><span class="n">4</span>Ask what is missing</li><li><span class="n">5</span>Confirm the order</li><li><span class="n">6</span>Kitchen and delivery</li></ol>
+<div class="cols"><div class="col"><h2>The problem</h2><ul><li>Someone at the restaurant has to answer the phone and write each order down</li><li>Callers speak Egyptian Arabic, so the order has to be taken in it too</li><li>An order with a missing item or address cannot be prepared</li></ul></div><div class="col"><h2>What I built</h2><ul><li>A voice agent that answers the call and turns speech into text as the caller talks</li><li>A language model that works out the order and asks for anything missing</li><li>The order read back for the caller to confirm, then sent to the kitchen and on to delivery</li><li>A back office with permissions for each role; the restaurant manager sees everything</li></ul></div></div>
 <div class="end">
   <a class="cta" href="../../demos/voice-agent/">Follow the sample call</a>
   <p><b>Sample, not a recording:</b> the call on the demo page is a written sample transcript; real calls stay with the restaurant.</p>

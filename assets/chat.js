@@ -31,6 +31,7 @@
   const egp = n => AR ? n.toLocaleString('en-US') + ' ج.م' : 'EGP ' + n.toLocaleString('en-US');
   const time = () => new Date().toLocaleTimeString(AR ? 'ar-EG-u-nu-latn' : 'en-US', { hour: 'numeric', minute: '2-digit' });
 
+  const arabic = /[\u0600-\u06FF]/;
   window.DemoText = { norm, num, NUM, has, egp, time, AR };
 
   function el(tag, cls, text) {
@@ -46,11 +47,14 @@
     const form = root.querySelector('.input');
     const input = form && form.querySelector('input');
     let busy = false;
+    chat.tabIndex = 0; chat.setAttribute('role', 'log'); chat.setAttribute('aria-label', AR ? 'المحادثة' : 'Chat');
 
     function scroll() { chat.scrollTop = chat.scrollHeight; }
     function add(kind, ar, en) {
       const m = el('div', 'm ' + kind);
-      m.append(el('span', 'ar', ar));
+      const a = el('span', 'ar', ar);
+      if (!AR && arabic.test(ar)) { a.lang = 'ar'; a.dir = 'rtl'; }
+      m.append(a);
       if (en) m.append(el('span', 'en', en));
       m.append(el('span', 't', time()));
       chat.appendChild(m); scroll();
@@ -58,7 +62,7 @@
     function typing(ms) {
       return new Promise(res => {
         const t = el('div', 'typing'); t.append(el('span'), el('span'), el('span'));
-        t.setAttribute('aria-label', AR ? 'بيكتب' : 'typing');
+        t.setAttribute('role', 'status'); t.setAttribute('aria-label', AR ? 'بيكتب' : 'typing');
         chat.appendChild(t); scroll();
         setTimeout(() => { t.remove(); res(); }, ms);
       });
@@ -66,9 +70,11 @@
     function setChips() {
       chipsBox.innerHTML = '';
       (cfg.chips() || []).forEach(c => {
-        const b = el('button', '', c.ar);
+        const b = el('button'), a = el('span', 'ar', c.ar);
+        if (!AR && arabic.test(c.ar)) { a.lang = 'ar'; a.dir = 'rtl'; }
+        b.append(a);
         b.type = 'button';
-        if (c.en && !AR) b.title = c.en;
+        if (c.en && !AR) { const e = el('span', 'en', c.en); e.dir = 'ltr'; b.append(e); }
         b.addEventListener('click', () => send(c.ar, c.en));
         chipsBox.appendChild(b);
       });

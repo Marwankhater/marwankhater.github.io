@@ -14,15 +14,15 @@ const lines = [
   ['out', 'عايز اتنين شاورما فراخ وواحد كولا، والتوصيل على مدينة نصر.', 'Two chicken shawarma and one cola, delivered to Nasr City.', 'Caller'],
   ['in', 'تمام: اتنين شاورما فراخ وكولا لمدينة نصر. تأكدلي العنوان بالتفصيل لو سمحت.', 'Got it: two chicken shawarma and a cola, to Nasr City. Could you confirm the full address?', 'Voice agent'],
   ['out', 'شارع عباس العقاد، عمارة 12، الدور التالت.', 'Abbas El Akkad Street, building 12, third floor.', 'Caller'],
-  ['in', 'تم يا فندم، الأوردر اتسجل وراح للمطعم يجهزوه على طول.', 'All set. The order is placed and has gone to the restaurant, they will prepare it now.', 'Voice agent', 'end'],
+  ['in', 'تم يا فندم، الأوردر اتسجل وراح للمطبخ يجهزوه على طول.', 'All set. The order is placed and has gone to the kitchen, they will prepare it now.', 'Voice agent', 'end'],
 ];
 const tr = document.getElementById('tr'), btn = document.getElementById('startCall'), st = document.getElementById('callState');
 function bubble([k, ar, en, who]) {
   const m = document.createElement('div'); m.className = 'm ' + k;
   m.style.cssText = k === 'in' ? 'background:rgba(255,255,255,.1);color:#fff;box-shadow:none' : 'background:rgba(92,246,232,.16);color:#fff;box-shadow:none';
-  const a = document.createElement('span'); a.className = 'ar'; a.textContent = ar; m.append(a);
+  const a = document.createElement('span'); a.className = 'ar'; a.textContent = ar; if (!AR) { a.lang = 'ar'; a.dir = 'rtl'; } m.append(a);
   if (en !== ar) { const e = document.createElement('span'); e.className = 'en'; e.style.cssText = 'color:rgba(255,255,255,.7);border-top-color:rgba(255,255,255,.15)'; e.textContent = en; m.append(e); }
-  const t = document.createElement('span'); t.className = 't'; t.style.color = 'rgba(255,255,255,.55)'; t.textContent = AR ? WHO[who] : who; m.append(t);
+  const t = document.createElement('span'); t.className = 't'; t.style.color = 'rgba(255,255,255,.75)'; t.textContent = AR ? WHO[who] : who; m.append(t);
   tr.append(m); tr.scrollTop = tr.scrollHeight;
 }
 function effect(name) {

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>What my evaluation gate actually checks | Marwan Khater</title>
-<meta name="description" content="A 62-case evaluation gate runs on every push of my RAG engine. The four thresholds, why each one, what fails the build, and what the gate does not cover.">
+<meta name="description" content="The 62-case evaluation gate of my RAG engine. The four thresholds, why each one, what fails the build, and what the gate does not cover.">
 <link rel="canonical" href="https://marwankhater.github.io/writing/evaluation-gate/">
 <link rel="alternate" hreflang="en" href="https://marwankhater.github.io/writing/evaluation-gate/">
 <link rel="alternate" hreflang="ar" href="https://marwankhater.github.io/ar/writing/evaluation-gate/">
@@ -12,14 +12,14 @@
 <meta name="theme-color" content="#10161F">
 <meta property="og:type" content="article">
 <meta property="og:title" content="What my evaluation gate actually checks">
-<meta property="og:description" content="A 62-case evaluation gate runs on every push of my RAG engine. The four thresholds, why each one, what fails the build, and what the gate does not cover.">
+<meta property="og:description" content="The 62-case evaluation gate of my RAG engine. The four thresholds, why each one, what fails the build, and what the gate does not cover.">
 <meta property="og:image" content="https://marwankhater.github.io/assets/og/home.jpg">
 <meta property="og:url" content="https://marwankhater.github.io/writing/evaluation-gate/">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310161F'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='16' font-weight='700' fill='%23C9A55F' text-anchor='middle'%3EMK%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../../assets/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://marwankhater.github.io/writing/evaluation-gate/#page","url":"https://marwankhater.github.io/writing/evaluation-gate/","name":"What my evaluation gate actually checks | Marwan Khater","inLanguage":"en","mainEntity":{"@id":"https://marwankhater.github.io/writing/evaluation-gate/#work"},"breadcrumb":{"@id":"https://marwankhater.github.io/writing/evaluation-gate/#crumbs"}},{"@type":"Article","@id":"https://marwankhater.github.io/writing/evaluation-gate/#work","headline":"What my evaluation gate actually checks","description":"A 62-case evaluation gate runs on every push of my RAG engine. The four thresholds, why each one, what fails the build, and what the gate does not cover.","author":{"@id":"https://marwankhater.github.io/#me"},"inLanguage":"en","datePublished":"2026-12-23","isAccessibleForFree":true,"workTranslation":{"@id":"https://marwankhater.github.io/ar/writing/evaluation-gate/#work"}},{"@type":"BreadcrumbList","@id":"https://marwankhater.github.io/writing/evaluation-gate/#crumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Marwan Khater","item":"https://marwankhater.github.io/"},{"@type":"ListItem","position":2,"name":"What my evaluation gate checks","item":"https://marwankhater.github.io/writing/evaluation-gate/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://marwankhater.github.io/writing/evaluation-gate/#page","url":"https://marwankhater.github.io/writing/evaluation-gate/","name":"What my evaluation gate actually checks | Marwan Khater","inLanguage":"en","mainEntity":{"@id":"https://marwankhater.github.io/writing/evaluation-gate/#work"},"breadcrumb":{"@id":"https://marwankhater.github.io/writing/evaluation-gate/#crumbs"}},{"@type":"Article","@id":"https://marwankhater.github.io/writing/evaluation-gate/#work","headline":"What my evaluation gate actually checks","description":"The 62-case evaluation gate of my RAG engine. The four thresholds, why each one, what fails the build, and what the gate does not cover.","author":{"@id":"https://marwankhater.github.io/#me"},"inLanguage":"en","datePublished":"2026-12-23","isAccessibleForFree":true,"workTranslation":{"@id":"https://marwankhater.github.io/ar/writing/evaluation-gate/#work"}},{"@type":"BreadcrumbList","@id":"https://marwankhater.github.io/writing/evaluation-gate/#crumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Marwan Khater","item":"https://marwankhater.github.io/"},{"@type":"ListItem","position":2,"name":"What my evaluation gate checks","item":"https://marwankhater.github.io/writing/evaluation-gate/"}]}]}</script>
 <style>
   .kick { margin: 0 0 8px; color: var(--gold); font-weight: 650; font-size: 14px; letter-spacing: .02em; }
   .post { max-width: 720px; }
@@ -48,14 +48,14 @@
   <p class="kick" style="margin-top:14px">Writing · Evaluation</p>
   <h1>What my evaluation gate actually checks</h1>
   <p class="meta">Marwan Khater · December 2026 · two minutes</p>
-  <p class="lede">Every push to my RAG engine runs 62 questions I wrote by hand, and the build fails if the answers get worse. Not a warning in the log: the job stops and nothing merges.</p>
+  <p class="lede">My RAG engine is tested on 62 questions I wrote by hand. Every push checks retrieval and access rights on them. The gate that scores the answers is run by hand, because it needs more model calls than a free provider allows in a day. Either one fails the job, not just a warning in the log.</p>
 
   <h2>What the gate is</h2>
   <p>62 questions I wrote by hand, across single-hop, multi-hop, exact-token, unanswerable, restricted, SQL, Arabic and follow-up cases. Every reference passage and SQL value is checked against the real data, so a wrong expectation fails as a test.</p>
 
   <h2>The four thresholds</h2>
   <ul>
-    <li><b>Faithfulness 0.85.</b> Is every claim supported by the passages it cites? It sits below the 0.964 I actually get, because the judge model is not deterministic and I did not want the build failing on noise.</li>
+    <li><b>Faithfulness 0.85.</b> Is every claim supported by the passages it cites? It sits below the 0.93–0.96 I actually get, because the judge model is not deterministic and I did not want the build failing on noise.</li>
     <li><b>Context recall 0.80.</b> Did retrieval bring back the passage the answer needed? Faithfulness can look fine on a thin answer.</li>
     <li><b>Refusal accuracy 0.85.</b> Unanswerable and restricted questions must be refused, and answerable ones must not be.</li>
     <li><b>Answer rate 0.60.</b> Of the questions that should be answered, how many were? I added this after a run that passed while answering almost nothing.</li>
@@ -63,7 +63,7 @@
   <p>And one hard fail: <b>any access-control leak</b>. A document the asker cannot read in the top 30 results, or cited in an answer, fails the run whatever the other numbers say.</p>
 
   <h2>What a failure looks like</h2>
-  <p>The last real failure on main was context recall at 0.798 against the 0.80 floor, with faithfulness 0.944, refusal accuracy 1.0 and zero leaks (<a href="https://github.com/Marwankhater/enterprise-rag-engine/actions/runs/50763450849">run</a>). The build stopped until retrieval was fixed.</p>
+  <p>One real failure on main was context recall at 0.798 against the 0.80 floor, with faithfulness 0.944, refusal accuracy 1.0 and zero leaks (<a href="https://github.com/Marwankhater/enterprise-rag-engine/actions/runs/50763450849">run</a>). The job failed, as it should.</p>
 
   <h2>What it caught that I did not expect</h2>
   <p>The gate had two holes, and using it found both. A run where the provider hit its daily token limit returned NaN for faithfulness and context recall and answered 4 of 18 answerable questions, and it passed, because NaN compares false against every threshold. It now fails when a metric could not be scored, and the answer-rate floor exists for that run.</p>

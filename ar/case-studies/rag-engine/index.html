@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>دراسة حالة: إجابات من مستندات الشركة، وبس من اللي المتسائل مسموح له يقراه | مروان خاطر</title>
-<meta name="description" content="محرك RAG مفتوح المصدر: الصلاحيات داخل استعلام البحث نفسه، وكل إجابة لها مصادرها ويتم التحقق منها، وبوابة تقييم من 62 حالة في الـ CI.">
+<title>إجابات من المستندات المسموح لك تقراها بس | مروان خاطر</title>
+<meta name="description" content="محرك RAG مفتوح المصدر: الصلاحيات داخل استعلام البحث، و62 حالة اختبار مع فحص الاسترجاع والصلاحيات في الـ CI، وتقييم الإجابات بيتشغّل يدوياً.">
 <link rel="canonical" href="https://marwankhater.github.io/ar/case-studies/rag-engine/">
 <link rel="alternate" hreflang="ar" href="https://marwankhater.github.io/ar/case-studies/rag-engine/">
 <link rel="alternate" hreflang="en" href="https://marwankhater.github.io/case-studies/rag-engine/">
 <link rel="alternate" hreflang="x-default" href="https://marwankhater.github.io/case-studies/rag-engine/">
 <meta name="theme-color" content="#10161F">
 <meta property="og:type" content="article">
-<meta property="og:title" content="دراسة حالة: إجابات من مستندات الشركة، وبس من اللي المتسائل مسموح له يقراه">
-<meta property="og:description" content="محرك RAG مفتوح المصدر: الصلاحيات داخل استعلام البحث نفسه، وكل إجابة لها مصادرها ويتم التحقق منها، وبوابة تقييم من 62 حالة في الـ CI.">
+<meta property="og:title" content="إجابات من المستندات المسموح لك تقراها بس">
+<meta property="og:description" content="محرك RAG مفتوح المصدر: الصلاحيات داخل استعلام البحث، و62 حالة اختبار مع فحص الاسترجاع والصلاحيات في الـ CI، وتقييم الإجابات بيتشغّل يدوياً.">
 <meta property="og:image" content="https://marwankhater.github.io/assets/og/home.jpg">
 <meta property="og:url" content="https://marwankhater.github.io/ar/case-studies/rag-engine/">
 <meta property="og:locale" content="ar_EG">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310161F'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='16' font-weight='700' fill='%23C9A55F' text-anchor='middle'%3EMK%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../../../assets/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://marwankhater.github.io/ar/case-studies/rag-engine/#page","url":"https://marwankhater.github.io/ar/case-studies/rag-engine/","name":"دراسة حالة: إجابات من مستندات الشركة، وبس من اللي المتسائل مسموح له يقراه | مروان خاطر","inLanguage":"ar","mainEntity":{"@id":"https://marwankhater.github.io/ar/case-studies/rag-engine/#work"},"breadcrumb":{"@id":"https://marwankhater.github.io/ar/case-studies/rag-engine/#crumbs"}},{"@type":"Article","@id":"https://marwankhater.github.io/ar/case-studies/rag-engine/#work","headline":"إجابات من مستندات الشركة، وبس من اللي المتسائل مسموح له يقراه","description":"محرك RAG مفتوح المصدر: الصلاحيات داخل استعلام البحث نفسه، وكل إجابة لها مصادرها ويتم التحقق منها، وبوابة تقييم من 62 حالة في الـ CI.","author":{"@id":"https://marwankhater.github.io/#me"},"inLanguage":"ar","datePublished":"2026-12-23","isAccessibleForFree":true,"translationOfWork":{"@id":"https://marwankhater.github.io/case-studies/rag-engine/#work"}},{"@type":"BreadcrumbList","@id":"https://marwankhater.github.io/ar/case-studies/rag-engine/#crumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"مروان خاطر","item":"https://marwankhater.github.io/ar/"},{"@type":"ListItem","position":2,"name":"محرك RAG: دراسة حالة","item":"https://marwankhater.github.io/ar/case-studies/rag-engine/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://marwankhater.github.io/ar/case-studies/rag-engine/#page","url":"https://marwankhater.github.io/ar/case-studies/rag-engine/","name":"إجابات من المستندات المسموح لك تقراها بس | مروان خاطر","inLanguage":"ar","mainEntity":{"@id":"https://marwankhater.github.io/ar/case-studies/rag-engine/#work"},"breadcrumb":{"@id":"https://marwankhater.github.io/ar/case-studies/rag-engine/#crumbs"}},{"@type":"Article","@id":"https://marwankhater.github.io/ar/case-studies/rag-engine/#work","headline":"إجابات من المستندات المسموح لك تقراها بس","description":"محرك RAG مفتوح المصدر: الصلاحيات داخل استعلام البحث، و62 حالة اختبار مع فحص الاسترجاع والصلاحيات في الـ CI، وتقييم الإجابات بيتشغّل يدوياً.","author":{"@id":"https://marwankhater.github.io/#me"},"inLanguage":"ar","datePublished":"2026-12-23","isAccessibleForFree":true,"translationOfWork":{"@id":"https://marwankhater.github.io/case-studies/rag-engine/#work"}},{"@type":"BreadcrumbList","@id":"https://marwankhater.github.io/ar/case-studies/rag-engine/#crumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"مروان خاطر","item":"https://marwankhater.github.io/ar/"},{"@type":"ListItem","position":2,"name":"محرك RAG: دراسة حالة","item":"https://marwankhater.github.io/ar/case-studies/rag-engine/"}]}]}</script>
 <style>
   .kick { margin: 0 0 8px; color: var(--gold); font-weight: 650; font-size: 14px; letter-spacing: .02em; }
   .demo-head h1 { max-width: 26ch; }
@@ -86,7 +86,7 @@
 </div>
 <ul class="facts">
   <li><b>0</b><span>تسريب صلاحيات: ولا مستند مش مسموح للمتسائل يقراه ظهر في أول 30 نتيجة، في الـ 62 حالة كلها</span></li>
-  <li><b>0.964</b><span>faithfulness من Ragas على عينة الـ 24 حالة اللي بوابة الجودة بتقيّمها (<a href="https://github.com/Marwankhater/enterprise-rag-engine/actions/runs/46378980464">التشغيل</a>)</span></li>
+  <li><b>0.93–0.96</b><span>faithfulness من Ragas عبر تشغيلات التقييم، على عينة 24 حالة (<a href="https://github.com/Marwankhater/enterprise-rag-engine/actions/runs/46378980464">التشغيل</a>)</span></li>
   <li><b>1.000</b><span>hit@5 مع الـ reranker، و0.737 لـ hit@1 على 38 حالة استرجاع ليها إجابة (<a href="https://github.com/Marwankhater/enterprise-rag-engine/actions/runs/45409205200">التشغيل</a>)</span></li>
 </ul>
 <section class="sect">
@@ -113,6 +113,7 @@
 <div class="end">
   <a class="cta" href="../../writing/evaluation-gate/">إزاي بختبره</a>
   <a class="cta" href="https://github.com/Marwankhater/enterprise-rag-engine">اقرا الكود</a>
+  <p><a href="https://github.com/Marwankhater/enterprise-rag-engine/actions/runs/51630973963"><img src="https://github.com/Marwankhater/enterprise-rag-engine/actions/workflows/ci_eval.yml/badge.svg" alt="CI: tests and retrieval gate" style="height:20px;vertical-align:middle"></a></p>
   <p><b>التقنيات:</b> Python وFastAPI وpgvector وLangGraph وRedis وCelery وRagas. بدأ من مشروع بترخيص MIT واتبنى من جديد.</p>
 </div>
 </main>

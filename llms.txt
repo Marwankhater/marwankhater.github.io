@@ -21,7 +21,7 @@ Each demo runs with sample data. All but MK CRM, my own product, are rebuilt fro
 - [WhatsApp AI agent for management](https://marwankhater.github.io/demos/management-agent/): managers ask about a branch on WhatsApp and get the figure from the ERP, plus a morning summary and alerts.
 - [AI ordering agent for a restaurant](https://marwankhater.github.io/demos/restaurant-agent/): customers order on WhatsApp in plain Arabic and the confirmed order reaches the kitchen screen.
 - [WhatsApp booking agent](https://marwankhater.github.io/demos/booking-agent/): customers pick a free slot on WhatsApp and the booking is created in the ERP after they confirm.
-- [Voice AI agent for customer calls](https://marwankhater.github.io/demos/voice-agent/): a sample call where the agent answers general questions by voice in Egyptian Arabic.
+- [Voice AI agent for customer calls](https://marwankhater.github.io/demos/voice-agent/): a sample call where the agent takes a restaurant order by voice in Egyptian Arabic and sends it to the kitchen, then delivery.
 
 ## Other systems
 
@@ -37,16 +37,22 @@ Each demo runs with sample data. All but MK CRM, my own product, are rebuilt fro
 - [A WhatsApp agent that answers management from the ERP](https://marwankhater.github.io/case-studies/management-agent/): managers ask on WhatsApp and get figures read live from Odoo 16; reached production ([in Arabic](https://marwankhater.github.io/ar/case-studies/management-agent/)).
 - [A WhatsApp ordering agent for a restaurant](https://marwankhater.github.io/case-studies/restaurant-agent/): confirmed WhatsApp orders reach the kitchen screen with no retyping; reached production ([in Arabic](https://marwankhater.github.io/ar/case-studies/restaurant-agent/)).
 - [A WhatsApp booking agent connected to the ERP](https://marwankhater.github.io/case-studies/booking-agent/): customers pick a free slot on WhatsApp and the booking is created in the ERP; reached production ([in Arabic](https://marwankhater.github.io/ar/case-studies/booking-agent/)).
-- [A voice agent that takes orders by phone in Egyptian Arabic](https://marwankhater.github.io/case-studies/voice-agent/): the caller orders, the agent confirms, and the order lands on a back-end page the restaurant works from; live at a restaurant ([in Arabic](https://marwankhater.github.io/ar/case-studies/voice-agent/)).
+- [A voice agent that takes orders by phone in Egyptian Arabic](https://marwankhater.github.io/case-studies/voice-agent/): the caller orders, the agent confirms, and the order goes to the kitchen and then to delivery, with a back office with permissions per role where the restaurant manager sees everything; live at a restaurant ([in Arabic](https://marwankhater.github.io/ar/case-studies/voice-agent/)).
 - [A chat bot that writes in Odoo only after a yes](https://marwankhater.github.io/case-studies/odoo-bot/): an Odoo 16 module that turns a Discuss message into a record, shows the matched record and the real total, and saves only after the user confirms ([in Arabic](https://marwankhater.github.io/ar/case-studies/odoo-bot/)).
 - [Deepfake detection, one verdict per video](https://marwankhater.github.io/case-studies/deepfake-detection/): 16 frames a clip, MTCNN face crops scored by a fine-tuned EfficientNet-B0, split by source video, 0.967 AUC on held-out DFDC videos ([in Arabic](https://marwankhater.github.io/ar/case-studies/deepfake-detection/)).
-- [An enterprise RAG engine](https://marwankhater.github.io/case-studies/rag-engine/): answers from company documents and a sales database, with permissions inside the retrieval query, citations checked before the answer is kept, and a 62-case evaluation gate in CI ([in Arabic](https://marwankhater.github.io/ar/case-studies/rag-engine/)).
+- [An enterprise RAG engine](https://marwankhater.github.io/case-studies/rag-engine/): answers from company documents and a sales database, with permissions inside the retrieval query, citations checked before the answer is kept, and a 62-case test set, with retrieval and access checks in CI and answer scoring run by hand ([in Arabic](https://marwankhater.github.io/ar/case-studies/rag-engine/)).
+- [Group accounting on Odoo Community](https://marwankhater.github.io/case-studies/group-accounting/): Enterprise-level group accounting on Odoo Community, with modules I built myself and no subscription. In production and in use ([in Arabic](https://marwankhater.github.io/ar/case-studies/group-accounting/)).
+- [Fleet and field sales](https://marwankhater.github.io/case-studies/fleet-field-sales/): A live vehicle map with route and speed alerts, sales visits checked by GPS, and commissions ([in Arabic](https://marwankhater.github.io/ar/case-studies/fleet-field-sales/)).
+- [A clinic assistant for questions and bookings](https://marwankhater.github.io/case-studies/clinic-assistant/): Takes typed and spoken questions and booking requests; medical questions go to the doctor ([in Arabic](https://marwankhater.github.io/ar/case-studies/clinic-assistant/)).
 
 ## Open source
 
-- [Enterprise RAG engine](https://github.com/Marwankhater/enterprise-rag-engine): answers from company documents and a sales database, only from what the person asking may see; Ragas faithfulness 0.96 on a 24-case sample, no access leaks across 62 cases.
+- [Enterprise RAG engine](https://github.com/Marwankhater/enterprise-rag-engine): answers from company documents and a sales database, only from what the person asking may see; Ragas faithfulness 0.93–0.96 on a 24-case sample, no access leaks across 62 cases.
+- [View-only access for Odoo 19](https://github.com/Marwankhater/odoo-view-only-access): a role that opens every app, reads everything and changes nothing; tests in CI.
 - [OdooBot AI for Odoo 16](https://github.com/Marwankhater/AI_bot_for_odoo16): turns chat requests into Odoo quotations, saved only after the user confirms.
 - [Deepfake detection](https://github.com/Marwankhater/DEEP-FAKE-DETECTION): MTCNN face detection and a fine-tuned CNN, per-video AUC 0.967 on held-out DFDC videos.
+
+## Writing
 
 - [What my evaluation gate actually checks](https://marwankhater.github.io/writing/evaluation-gate/): the four thresholds, the hard fail on an access leak, what the gate caught in practice, and what it does not cover ([in Arabic](https://marwankhater.github.io/ar/writing/evaluation-gate/)).
 

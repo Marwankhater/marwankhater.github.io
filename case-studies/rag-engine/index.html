@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Case study: answers from company documents, only from what the asker may read | Marwan Khater</title>
-<meta name="description" content="An open-source RAG engine: permissions enforced inside the retrieval query, every answer cited and checked against its sources, and a 62-case evaluation gate in CI.">
+<title>Answers only from documents you may read | Marwan Khater</title>
+<meta name="description" content="Open-source RAG: permissions inside retrieval, checked citations, a 62-case test set with retrieval and access checks in CI; answer scoring run by hand.">
 <link rel="canonical" href="https://marwankhater.github.io/case-studies/rag-engine/">
 <link rel="alternate" hreflang="en" href="https://marwankhater.github.io/case-studies/rag-engine/">
 <link rel="alternate" hreflang="ar" href="https://marwankhater.github.io/ar/case-studies/rag-engine/">
 <link rel="alternate" hreflang="x-default" href="https://marwankhater.github.io/case-studies/rag-engine/">
 <meta name="theme-color" content="#10161F">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Case study: answers from company documents, only from what the asker may read">
-<meta property="og:description" content="An open-source RAG engine: permissions enforced inside the retrieval query, every answer cited and checked against its sources, and a 62-case evaluation gate in CI.">
+<meta property="og:title" content="Answers only from documents you may read">
+<meta property="og:description" content="Open-source RAG: permissions inside retrieval, checked citations, a 62-case test set with retrieval and access checks in CI; answer scoring run by hand.">
 <meta property="og:image" content="https://marwankhater.github.io/assets/og/home.jpg">
 <meta property="og:url" content="https://marwankhater.github.io/case-studies/rag-engine/">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310161F'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='16' font-weight='700' fill='%23C9A55F' text-anchor='middle'%3EMK%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../../assets/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://marwankhater.github.io/case-studies/rag-engine/#page","url":"https://marwankhater.github.io/case-studies/rag-engine/","name":"Case study: answers from company documents, only from what the asker may read | Marwan Khater","inLanguage":"en","mainEntity":{"@id":"https://marwankhater.github.io/case-studies/rag-engine/#work"},"breadcrumb":{"@id":"https://marwankhater.github.io/case-studies/rag-engine/#crumbs"}},{"@type":"Article","@id":"https://marwankhater.github.io/case-studies/rag-engine/#work","headline":"Answers from company documents, only from what the asker may read","description":"An open-source RAG engine: permissions enforced inside the retrieval query, every answer cited and checked against its sources, and a 62-case evaluation gate in CI.","author":{"@id":"https://marwankhater.github.io/#me"},"inLanguage":"en","datePublished":"2026-12-23","isAccessibleForFree":true,"workTranslation":{"@id":"https://marwankhater.github.io/ar/case-studies/rag-engine/#work"}},{"@type":"BreadcrumbList","@id":"https://marwankhater.github.io/case-studies/rag-engine/#crumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Marwan Khater","item":"https://marwankhater.github.io/"},{"@type":"ListItem","position":2,"name":"Enterprise RAG engine: case study","item":"https://marwankhater.github.io/case-studies/rag-engine/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://marwankhater.github.io/case-studies/rag-engine/#page","url":"https://marwankhater.github.io/case-studies/rag-engine/","name":"Answers only from documents you may read | Marwan Khater","inLanguage":"en","mainEntity":{"@id":"https://marwankhater.github.io/case-studies/rag-engine/#work"},"breadcrumb":{"@id":"https://marwankhater.github.io/case-studies/rag-engine/#crumbs"}},{"@type":"Article","@id":"https://marwankhater.github.io/case-studies/rag-engine/#work","headline":"Answers only from documents you may read","description":"Open-source RAG: permissions inside retrieval, checked citations, a 62-case test set with retrieval and access checks in CI; answer scoring run by hand.","author":{"@id":"https://marwankhater.github.io/#me"},"inLanguage":"en","datePublished":"2026-12-23","isAccessibleForFree":true,"workTranslation":{"@id":"https://marwankhater.github.io/ar/case-studies/rag-engine/#work"}},{"@type":"BreadcrumbList","@id":"https://marwankhater.github.io/case-studies/rag-engine/#crumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Marwan Khater","item":"https://marwankhater.github.io/"},{"@type":"ListItem","position":2,"name":"Enterprise RAG engine: case study","item":"https://marwankhater.github.io/case-studies/rag-engine/"}]}]}</script>
 <style>
   .kick { margin: 0 0 8px; color: var(--gold); font-weight: 650; font-size: 14px; letter-spacing: .02em; }
   .demo-head h1 { max-width: 26ch; }
@@ -85,7 +85,7 @@
 </div>
 <ul class="facts">
   <li><b>0</b><span>access-control leaks: no document the asker cannot read reached the top 30, across all 62 cases</span></li>
-  <li><b>0.964</b><span>Ragas faithfulness on the 24-case sample the quality gate scores (<a href="https://github.com/Marwankhater/enterprise-rag-engine/actions/runs/46378980464">run</a>)</span></li>
+  <li><b>0.93–0.96</b><span>Ragas faithfulness across scored runs, 24-case sample (<a href="https://github.com/Marwankhater/enterprise-rag-engine/actions/runs/46378980464">run</a>)</span></li>
   <li><b>1.000</b><span>hit@5 with the reranker, and 0.737 hit@1 on the 38 answerable retrieval cases (<a href="https://github.com/Marwankhater/enterprise-rag-engine/actions/runs/45409205200">run</a>)</span></li>
 </ul>
 <section class="sect">
@@ -112,6 +112,7 @@
 <div class="end">
   <a class="cta" href="../../writing/evaluation-gate/">How I test it</a>
   <a class="cta" href="https://github.com/Marwankhater/enterprise-rag-engine">Read the code</a>
+  <p><a href="https://github.com/Marwankhater/enterprise-rag-engine/actions/runs/51630973963"><img src="https://github.com/Marwankhater/enterprise-rag-engine/actions/workflows/ci_eval.yml/badge.svg" alt="CI: tests and retrieval gate" style="height:20px;vertical-align:middle"></a></p>
   <p><b>Stack:</b> Python, FastAPI, pgvector, LangGraph, Redis, Celery, Ragas. Built on an MIT-licensed starter, then rebuilt.</p>
 </div>
 </main>
