@@ -241,7 +241,7 @@
 <a class="skip" href="#main">انتقل إلى المحتوى</a>
 <header class="bar"><div class="wrap">
   <a class="me" href="./">مروان خاطر</a>
-  <nav aria-label="الأقسام"><a href="#demos">العروض</a><a href="#work" class="hide-xs">الأعمال</a><a href="#experience" class="hide-s">الخبرة</a><a href="#contact" class="hide-s">تواصل</a><a href="../" lang="en" hreflang="en">English</a><a class="cv" href="../assets/Marwan_Khater_AI_Solutions_Engineer_CV.pdf" target="_blank" rel="noopener">CV</a></nav>
+  <nav aria-label="الأقسام"><a href="#work" class="hide-xs">الأعمال</a><a href="#demos">العروض</a><a href="#experience" class="hide-s">الخبرة</a><a href="#contact" class="hide-s">تواصل</a><a href="../" lang="en" hreflang="en">English</a><a class="cv" href="../assets/Marwan_Khater_AI_Solutions_Engineer_CV.pdf" target="_blank" rel="noopener">CV</a></nav>
   <details class="menu">
     <summary>القائمة</summary>
     <div class="panel" onclick="if(event.target.closest('a'))this.closest('details').removeAttribute('open')"><a href="#code">الأنظمة</a><a href="#demos">العروض</a><a href="#work">الأعمال</a><a href="#experience">الخبرة</a><a href="#contact">تواصل</a><a href="../" lang="en" hreflang="en">English</a><a href="../assets/Marwan_Khater_AI_Solutions_Engineer_CV.pdf" target="_blank" rel="noopener">السيرة الذاتية</a></div>
@@ -257,8 +257,8 @@
       <p class="role">مهندس حلول ذكاء اصطناعي <span class="sep">· </span><span class="nw">وكلاء LLM وأودو ERP</span></p>
       <p class="where">القاهرة، مصر.</p>
       <p class="pitch">وكلاء على واتساب وفي المكالمات بيجاوبوا من الـ ERP، مش من النموذج</p>
-      <p class="summary">أربعة أنظمة شغالة: الرواتب في أربع شركات، ومبيعات تسعة فروع، وERP لمصنع، وأربعة وكلاء.</p>
-      <ul class="nums"><li><b>4</b> شركات على نظام الرواتب اللي بنيته</li><li><b>186</b> موظف و<b>9</b> فروع في واحدة</li><li>الحضور والرواتب: من <b>أيام</b> إلى <b>أقل من دقيقة</b></li></ul>
+      <p class="summary">شغّال فعليًا: الرواتب في أربع شركات، وتحليلات مبيعات لتسعة فروع، وERP لمصنع، ووكلاء واتساب ومكالمات.</p>
+      <ul class="nums"><li><b>4</b> شركات على نظام الرواتب اللي بنيته</li><li><b>186</b> موظف و<b>9</b> فروع في شركة منهم</li><li>الحضور والرواتب: من <b>أيام</b> إلى <b>أقل من دقيقة</b></li></ul>
     </div>
     <div class="links">
         <div class="actions">
@@ -270,15 +270,15 @@
       </div>
   </section>
 
-  <section class="sec" id="code" aria-labelledby="h-code"><div class="wrap">
-    <h2 id="h-code">أنظمة بنيتها</h2>
+  <section class="sec" id="work" aria-labelledby="h-work"><div class="wrap">
+    <h2 id="h-work">أعمال مختارة</h2>
     <div class="body">
-      <ul class="repos">
-        <li><div><h3>Enterprise RAG engine</h3><p>بيجاوب من مستندات وقاعدة بيانات المبيعات، وبس اللي يحق للسائل يشوفه: Ragas faithfulness ‏0.96، ولا تسريب صلاحيات، والمقطع الصح في الخمسة الأولى، وبوابة 62 حالة في <a href="https://github.com/Marwankhater/enterprise-rag-engine/actions/runs/46378980464" rel="noopener">CI</a>. <span dir="ltr">FastAPI, pgvector, LangGraph.</span></p></div><a class="go" href="case-studies/rag-engine/">دراسة الحالة</a> <a class="go" href="writing/evaluation-gate/">إزاي بختبره</a> <a class="go" href="https://github.com/Marwankhater/enterprise-rag-engine" rel="noopener">الكود</a></li>
-        <li><div><h3>OdooBot AI لأودو 16</h3><p>اكتب في شات أودو “اعمل عرض سعر لأحمد”: بيلاقي العميل، ويعرض الإجمالي بالضريبة، ومايحفظش غير بعد تأكيدك. اختبارات في <a href="https://github.com/Marwankhater/AI_bot_for_odoo16/actions/runs/51391950206" rel="noopener">CI</a>.</p></div><a class="go" href="case-studies/odoo-bot/">دراسة الحالة</a> <a class="go" href="https://github.com/Marwankhater/AI_bot_for_odoo16" rel="noopener">الكود</a></li>
-        <li><div><h3>مساعد حجز المطاعم</h3><p>بيحجز الطاولات ويستعلم عنها ويلغيها، بالمصري والإنجليزي. Rasa 3 وPython وSQLite.</p></div><a class="go" href="https://github.com/Marwankhater/restaurant_Chatbot_assistant" rel="noopener">الكود</a></li>
-        <li><div><h3>كشف التزييف العميق (Deepfake)</h3><p>كشف الوجوه بـ MTCNN وشبكة مضبوطة (EfficientNet-B0)، وAUC لكل فيديو 0.967 على فيديوهات DFDC ما شفهاش، مع <a href="https://github.com/Marwankhater/DEEP-FAKE-DETECTION/actions/runs/51391947100" rel="noopener">CI</a>. مشروع التخرج، بتقدير امتياز.</p></div><a class="go" href="case-studies/deepfake-detection/">دراسة الحالة</a> <a class="go" href="https://github.com/Marwankhater/DEEP-FAKE-DETECTION" rel="noopener">الكود</a></li>
-      </ul>
+      <p class="lede">في الإنتاج. أسماء العملاء سرية.</p>
+      <article class="case"><div class="top"><h3>أودو 19 ERP لسلسلة سوبر ماركت</h3><span class="meta">تجزئة، AR-Corporates</span></div><p>كل بصمة قسيمة راتب بالقانون المصري، والرواتب شغالة في أربع شركات.</p><ul class="nums"><li>إقفال الشهر: من <b>أيام</b> إلى <b>أقل من دقيقة</b></li><li>قسيمة واحدة: من <b>7.2</b> إلى <b>0.27</b> ثانية</li></ul><p class="stack"><a href="demos/supermarket-erp/">عرض</a> · <a href="case-studies/supermarket-erp/">دراسة الحالة</a> · <a href="case-studies/payroll-approval-speed/">سرعة الرواتب</a> · <a href="case-studies/payroll-approval-speed/#no-ai">بلا ذكاء اصطناعي</a></p><p class="stack ltr">Odoo 19, Python, PostgreSQL, Docker, GitHub Actions</p></article>
+      <article class="case"><div class="top"><h3>تحليلات مبيعات لسلسلة تجزئة</h3><span class="meta">تجزئة، AR-Corporates</span></div><p>تسعة فروع على شاشة واحدة، واليوم مايتحفظش غير لو طابق الكاشير.</p><ul class="nums"><li>أكثر من <b>مليون</b> سطر فاتورة</li><li>أثقل استعلام: من <b>12</b> إلى <b>1.9</b> ثانية</li></ul><p class="stack"><a href="case-studies/sales-analytics/">دراسة الحالة</a></p><p class="stack ltr">SQL Server, PostgreSQL, Python, Odoo 19</p></article>
+      <article class="case"><div class="top"><h3>أودو 19 ERP لمصنع وموزّع</h3><span class="meta">تصنيع، AR-Corporates</span></div><p>مصانع برة، وحجز لحد ما تعدي الجودة، ومخازن، ومبيعات ميدانية، ورواتب، ونماذج الضريبة المصرية.</p><p class="stack"><a href="demos/manufacturer-erp/">عرض</a></p><p class="stack ltr">Odoo 19, Python, PostgreSQL</p></article>
+      <article class="case" id="mk-crm"><div class="top"><h3>MK CRM</h3><span class="meta">منتج</span></div><p>متابعة عملاء لفرق البيع على واتساب، ومافيش رسالة بتطلع من غير موافقة شخص.</p><p class="stack"><a href="demos/mk-crm/">عرض</a> · <a href="case-studies/mk-crm/">دراسة الحالة</a></p><p class="stack ltr">Python, PostgreSQL row level security, WhatsApp, web app for Android and iPhone</p></article>
+      <article class="case"><div class="top"><h3>وكلاء واتساب والمكالمات</h3><span class="meta">EISAC Automation ومشاريع عملاء</span></div><p>المديرين بياخدوا أرقام الـ ERP على واتساب، والطلبات والمكالمات بتتسجل في نظام العميل.</p><p class="stack"><a href="case-studies/management-agent/">الإدارة</a> · <a href="case-studies/restaurant-agent/">الطلبات</a> · <a href="case-studies/booking-agent/">الحجوزات</a> · <a href="case-studies/voice-agent/">المكالمات</a></p><p class="stack ltr">LLMs, voice AI, WhatsApp, Odoo 16</p></article>
     </div>
   </div></section>
 
@@ -300,15 +300,15 @@
   </div></section>
 
 
-  <section class="sec" id="work" aria-labelledby="h-work"><div class="wrap">
-    <h2 id="h-work">أعمال مختارة</h2>
+  <section class="sec" id="code" aria-labelledby="h-code"><div class="wrap">
+    <h2 id="h-code">أنظمة بنيتها</h2>
     <div class="body">
-      <p class="lede">في الإنتاج. أسماء العملاء سرية.</p>
-      <article class="case"><div class="top"><h3>أودو 19 ERP لسلسلة سوبر ماركت</h3><span class="meta">تجزئة، AR-Corporates</span></div><p>كل بصمة قسيمة راتب بالقانون المصري، والرواتب شغالة في أربع شركات.</p><ul class="nums"><li>إقفال الشهر: من <b>أيام</b> إلى <b>أقل من دقيقة</b></li><li>قسيمة واحدة: من <b>7.2</b> إلى <b>0.27</b> ثانية</li></ul><p class="stack"><a href="demos/supermarket-erp/">عرض</a> · <a href="case-studies/supermarket-erp/">دراسة الحالة</a> · <a href="case-studies/payroll-approval-speed/">سرعة الرواتب</a> · <a href="case-studies/payroll-approval-speed/#no-ai">بلا ذكاء اصطناعي</a></p><p class="stack ltr">Odoo 19, Python, PostgreSQL, Docker, GitHub Actions</p></article>
-      <article class="case"><div class="top"><h3>تحليلات مبيعات لسلسلة تجزئة</h3><span class="meta">تجزئة، AR-Corporates</span></div><p>تسعة فروع على شاشة واحدة، واليوم مايتحفظش غير لو طابق الكاشير.</p><ul class="nums"><li>أكثر من <b>مليون</b> سطر فاتورة</li><li>أثقل استعلام: من <b>12</b> إلى <b>1.9</b> ثانية</li></ul><p class="stack"><a href="case-studies/sales-analytics/">دراسة الحالة</a></p><p class="stack ltr">SQL Server, PostgreSQL, Python, Odoo 19</p></article>
-      <article class="case"><div class="top"><h3>أودو 19 ERP لمصنع وموزّع</h3><span class="meta">تصنيع، AR-Corporates</span></div><p>مصانع برة، وحجز لحد ما تعدي الجودة، ومخازن، ومبيعات ميدانية، ورواتب، ونماذج الضريبة المصرية.</p><p class="stack"><a href="demos/manufacturer-erp/">عرض</a></p><p class="stack ltr">Odoo 19, Python, PostgreSQL</p></article>
-      <article class="case" id="mk-crm"><div class="top"><h3>MK CRM</h3><span class="meta">منتج</span></div><p>متابعة عملاء لفرق البيع على واتساب، ومافيش رسالة بتطلع من غير موافقة شخص.</p><p class="stack"><a href="demos/mk-crm/">عرض</a> · <a href="case-studies/mk-crm/">دراسة الحالة</a></p><p class="stack ltr">Python, PostgreSQL row level security, WhatsApp, web app for Android and iPhone</p></article>
-      <article class="case"><div class="top"><h3>وكلاء واتساب والمكالمات</h3><span class="meta">EISAC Automation ومشاريع عملاء</span></div><p>المديرين بياخدوا أرقام الـ ERP على واتساب، والطلبات والمكالمات بتتسجل في نظام العميل.</p><p class="stack"><a href="case-studies/management-agent/">الإدارة</a> · <a href="case-studies/restaurant-agent/">الطلبات</a> · <a href="case-studies/booking-agent/">الحجوزات</a> · <a href="case-studies/voice-agent/">المكالمات</a></p><p class="stack ltr">LLMs, voice AI, WhatsApp, Odoo 16</p></article>
+      <ul class="repos">
+        <li><div><h3>Enterprise RAG engine</h3><p>بيجاوب من مستندات وقاعدة بيانات المبيعات، وبس اللي يحق للسائل يشوفه: Ragas faithfulness ‏0.96، ولا تسريب صلاحيات، والمقطع الصح في الخمسة الأولى، وبوابة 62 حالة في <a href="https://github.com/Marwankhater/enterprise-rag-engine/actions/runs/46378980464" rel="noopener">CI</a>. <span dir="ltr">FastAPI, pgvector, LangGraph.</span></p></div><a class="go" href="case-studies/rag-engine/">دراسة الحالة</a> <a class="go" href="writing/evaluation-gate/">إزاي بختبره</a> <a class="go" href="https://github.com/Marwankhater/enterprise-rag-engine" rel="noopener">الكود</a></li>
+        <li><div><h3>OdooBot AI لأودو 16</h3><p>اكتب في شات أودو “اعمل عرض سعر لأحمد”: بيلاقي العميل، ويعرض الإجمالي بالضريبة، ومايحفظش غير بعد تأكيدك. اختبارات في <a href="https://github.com/Marwankhater/AI_bot_for_odoo16/actions/runs/51391950206" rel="noopener">CI</a>.</p></div><a class="go" href="case-studies/odoo-bot/">دراسة الحالة</a> <a class="go" href="https://github.com/Marwankhater/AI_bot_for_odoo16" rel="noopener">الكود</a></li>
+        <li><div><h3>مساعد حجز المطاعم</h3><p>بيحجز الطاولات ويستعلم عنها ويلغيها، بالمصري والإنجليزي. Rasa 3 وPython وSQLite.</p></div><a class="go" href="https://github.com/Marwankhater/restaurant_Chatbot_assistant" rel="noopener">الكود</a></li>
+        <li><div><h3>كشف التزييف العميق (Deepfake)</h3><p>كشف الوجوه بـ MTCNN وشبكة مضبوطة (EfficientNet-B0)، وAUC لكل فيديو 0.967 على فيديوهات DFDC ما شفهاش، مع <a href="https://github.com/Marwankhater/DEEP-FAKE-DETECTION/actions/runs/51391947100" rel="noopener">CI</a>. مشروع التخرج، بتقدير امتياز.</p></div><a class="go" href="case-studies/deepfake-detection/">دراسة الحالة</a> <a class="go" href="https://github.com/Marwankhater/DEEP-FAKE-DETECTION" rel="noopener">الكود</a></li>
+      </ul>
     </div>
   </div></section>
 
