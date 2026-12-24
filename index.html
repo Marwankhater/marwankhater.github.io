@@ -260,7 +260,7 @@
       <article class="case">
         <div class="top"><h3>Odoo 19 ERP for a supermarket chain</h3><span class="meta">Retail, AR-Corporates</span></div>
         <p>Fingerprint to payslip; payroll at four companies.</p>
-        <ul class="nums"><li>Month close: <b>days</b> to <b>under a minute</b></li><li>One payslip: <b>7.2 s</b> to <b>0.27 s</b></li></ul>
+        <ul class="nums"><li>Payroll prep: <b>days</b> to <b>under a minute</b></li><li>Approval cycle: <b>half an hour</b> to <b>a few minutes</b></li></ul>
         <p class="stack"><a href="demos/supermarket-erp/">Demo</a> · <a href="case-studies/supermarket-erp/">Case study</a> · <a href="case-studies/payroll-approval-speed/">Payroll speed</a> · <a href="case-studies/payroll-approval-speed/#no-ai">No AI</a></p>
         <p class="stack">Odoo 19, Python, PostgreSQL, Docker, GitHub Actions</p>
       </article>
@@ -311,7 +311,8 @@
     <h2 id="h-code">Systems I built</h2>
     <div class="body">
       <ul class="repos">
-        <li><div><h3>Enterprise RAG engine</h3><p>Answers from documents and a sales database, only what the asker may read: faithfulness 0.96, no access leaks, right passage in the top five, 62-case gate in <a href="https://github.com/Marwankhater/enterprise-rag-engine/actions/runs/46378980464" rel="noopener">CI</a>. FastAPI, pgvector, LangGraph.</p></div><a class="go" href="case-studies/rag-engine/">Case study</a> <a class="go" href="writing/evaluation-gate/">How I test it</a> <a class="go" href="https://github.com/Marwankhater/enterprise-rag-engine" rel="noopener">View code</a></li>
+        <li><div><h3>Enterprise RAG engine</h3><p>Answers from documents and a sales database, only what the asker may read: faithfulness 0.96 on a 24-case sample, no access leaks across 62 cases, right passage in the top five, checked by an evaluation gate. FastAPI, pgvector, LangGraph.</p></div><a class="go" href="case-studies/rag-engine/">Case study</a> <a class="go" href="writing/evaluation-gate/">How I test it</a> <a class="go" href="https://github.com/Marwankhater/enterprise-rag-engine" rel="noopener">View code</a></li>
+        <li><div><h3>View-only access for Odoo 19</h3><p>A role that opens every app and reads everything, and changes nothing. Tests in <a href="https://github.com/Marwankhater/odoo-view-only-access/actions/runs/51567382961" rel="noopener">CI</a>.</p></div><a class="go" href="https://github.com/Marwankhater/odoo-view-only-access" rel="noopener">View code</a></li>
         <li><div><h3>OdooBot AI for Odoo 16</h3><p>Type a quotation in Odoo chat: finds the customer, shows the total, saves after a yes. Tests in <a href="https://github.com/Marwankhater/AI_bot_for_odoo16/actions/runs/51391950206" rel="noopener">CI</a>.</p></div><a class="go" href="case-studies/odoo-bot/">Case study</a> <a class="go" href="https://github.com/Marwankhater/AI_bot_for_odoo16" rel="noopener">View code</a></li>
         <li><div><h3>Restaurant reservation assistant</h3><p>Books, looks up and cancels tables in Egyptian Arabic and English. Rasa 3, Python, SQLite.</p></div><a class="go" href="https://github.com/Marwankhater/restaurant_Chatbot_assistant" rel="noopener">View code</a></li>
         <li><div><h3>Deepfake detection</h3><p>MTCNN and a fine-tuned EfficientNet-B0, per-video AUC 0.967 on held-out DFDC videos, tests in <a href="https://github.com/Marwankhater/DEEP-FAKE-DETECTION/actions/runs/51391947100" rel="noopener">CI</a>. Graduation project, graded Excellent.</p></div><a class="go" href="case-studies/deepfake-detection/">Case study</a> <a class="go" href="https://github.com/Marwankhater/DEEP-FAKE-DETECTION" rel="noopener">View code</a></li>
@@ -324,10 +325,10 @@
     <div class="body">
       <ul class="jobs">
         <li class="job"><h3>Senior AI Solutions Engineer</h3><span class="when">Aug 2026–now</span><span class="at">AR-Corporates, Cairo</span><ul><li>Four companies, one with 9 branches and 186 staff; I lead every project to handover.</li></ul></li>
-        <li class="job"><h3>AI Engineer and Odoo Developer</h3><span class="when">Mar–Aug 2026</span><span class="at">EISAC Automation, a Siemens Authorized Partner, Cairo</span><ul><li>ERP answers on WhatsApp; requests became checked actions.</li></ul></li>
-        <li class="job"><h3>AI and Programming Instructor</h3><span class="when">Apr–Aug 2026</span><span class="at">iSchool, part-time</span><ul><li>Students learned programming and AI by building.</li></ul></li>
-        <li class="job"><h3>AI Code Evaluation Engineer</h3><span class="when">Nov 2024–Dec 2025</span><span class="at">Outlier, remote (US)</span><ul><li>Corrected solutions trained the models.</li></ul></li>
-        <li class="job"><h3>ML Data Quality Engineer</h3><span class="when">Jun 2024–Jan 2025</span><span class="at">On Call, remote (Kuwait)</span><ul><li>Datasets cleaned for training.</li></ul></li>
+        <li class="job"><h3>AI Engineer and Odoo Developer</h3><span class="when">Mar–Aug 2026</span><span class="at">EISAC Automation, a Siemens Authorized Partner, Cairo</span><ul><li>Built a WhatsApp agent that reached production at a client: figures read live from the ERP, purchase orders wait for approval.</li></ul></li>
+        <li class="job"><h3>AI and Programming Instructor</h3><span class="when">Apr–Aug 2026</span><span class="at">iSchool, part-time</span><ul><li>Taught beginners programming and AI; each concept became a project they built.</li></ul></li>
+        <li class="job"><h3>AI Code Evaluation Engineer</h3><span class="when">Nov 2024–Dec 2025</span><span class="at">Outlier, remote (US)</span><ul><li>Reviewed model-written code and wrote the corrected solutions the models trained on.</li></ul></li>
+        <li class="job"><h3>ML Data Quality Engineer</h3><span class="when">Jun 2024–Jan 2025</span><span class="at">On Call, remote (Kuwait)</span><ul><li>Built validation and cleaning checks that stopped bad rows before they reached a model.</li></ul></li>
       </ul>
     </div>
   </div></section>
